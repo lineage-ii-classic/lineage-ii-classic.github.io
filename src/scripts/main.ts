@@ -1,0 +1,273 @@
+import Lenis from 'lenis';
+import 'lenis/dist/lenis.css';
+
+const reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const finePointer = window.matchMedia('(pointer: fine)').matches;
+
+// ── 平滑捲動 ──
+let lenis: Lenis | null = null;
+if (!reduced) {
+  lenis = new Lenis({ lerp: 0.1 });
+  const raf = (t: number) => {
+    lenis?.raf(t);
+    requestAnimationFrame(raf);
+  };
+  requestAnimationFrame(raf);
+}
+
+// ── 標頭底色與捲動進度 ──
+const header = document.querySelector<HTMLElement>('[data-site-header]');
+const progress = document.querySelector<HTMLElement>('[data-scroll-progress]');
+const onScroll = () => {
+  const y = window.scrollY;
+  header?.setAttribute('data-scrolled', String(y > 24));
+  if (progress) {
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    progress.style.transform = `scaleX(${max > 0 ? Math.min(1, y / max) : 0})`;
+  }
+};
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+
+// ── 手機選單 ──
+const toggle = document.querySelector<HTMLButtonElement>('[data-nav-toggle]');
+const menu = document.querySelector<HTMLElement>('[data-nav-menu]');
+if (toggle && menu) {
+  const setOpen = (open: boolean) => {
+    menu.dataset.open = String(open);
+    toggle.setAttribute('aria-expanded', String(open));
+    document.body.classList.toggle('overflow-hidden', open);
+    open ? lenis?.stop() : lenis?.start();
+  };
+  toggle.addEventListener('click', () => setOpen(menu.dataset.open !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+}
+
+// ── 捲入淡入 ──
+const revealEls = document.querySelectorAll<HTMLElement>('[data-reveal]');
+if (reduced || !('IntersectionObserver' in window)) {
+  revealEls.forEach((el) => el.classList.add('is-visible'));
+} else {
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        if (e.isIntersecting) {
+          e.target.classList.add('is-visible');
+          io.unobserve(e.target);
+        }
+      }
+    },
+    { threshold: 0.12, rootMargin: '0px 0px -40px 0px' },
+  );
+  revealEls.forEach((el) => io.observe(el));
+}
+
+// ── 冰面卡片打光 ──
+if (finePointer && !reduced) {
+  document.querySelectorAll<HTMLElement>('.ice-card').forEach((card) => {
+    card.addEventListener(
+      'pointermove',
+      (e) => {
+        const r = card.getBoundingClientRect();
+        card.style.setProperty('--mx', `${(e.clientX - r.left).toFixed(1)}px`);
+        card.style.setProperty('--my', `${(e.clientY - r.top).toFixed(1)}px`);
+      },
+      { passive: true },
+    );
+  });
+}
+
+// ── 飄雪 ──
+const canvas = document.querySelector<HTMLCanvasElement>('[data-snow]');
+const ctx = canvas?.getContext('2d');
+if (canvas && ctx && !reduced) {
+  type Flake = { x: number; y: number; r: number; vy: number; vx: number; a: number; p: number };
+  let w = 0;
+  let h = 0;
+  let flakes: Flake[] = [];
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const make = (top = false): Flake => ({
+    x: Math.random() * w,
+    y: top ? -10 : Math.random() * h,
+    r: 0.6 + Math.random() * 1.8,
+    vy: 0.25 + Math.random() * 0.6,
+    vx: -0.2 + Math.random() * 0.4,
+    a: 0.25 + Math.random() * 0.5,
+    p: Math.random() * Math.PI * 2,
+  });
+  const resize = () => {
+    w = window.innerWidth;
+    h = window.innerHeight;
+    canvas.width = w * dpr;
+    canvas.height = h * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    const count = Math.round(Math.min(110, (w * h) / 14000));
+    flakes = Array.from({ length: count }, () => make());
+  };
+  resize();
+  window.addEventListener('resize', resize);
+
+  let running = true;
+  document.addEventListener('visibilitychange', () => {
+    running = !document.hidden;
+    if (running) requestAnimationFrame(tick);
+  });
+  function tick() {
+    if (!running) return;
+    ctx!.clearRect(0, 0, w, h);
+    for (const f of flakes) {
+      f.p += 0.01;
+      f.y += f.vy;
+      f.x += f.vx + Math.sin(f.p) * 0.25;
+      if (f.y > h + 10 || f.x < -10 || f.x > w + 10) Object.assign(f, make(true));
+      ctx!.beginPath();
+      ctx!.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+      ctx!.fillStyle = `rgba(227,242,255,${f.a})`;
+      ctx!.fill();
+    }
+    requestAnimationFrame(tick);
+  }
+  requestAnimationFrame(tick);
+}
+
+// ── 即時資料 status.json ──
+interface RankRow {
+  name: string;
+  value: string | number;
+  sub?: string;
+}
+interface Status {
+  updated: string | null;
+  server: 'online' | 'offline' | null;
+  online: number | null;
+  bosses: { name: string; alive: boolean | null }[];
+  ranks: Record<string, RankRow[]>;
+}
+
+const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
+const setText = (key: string, text: string) => {
+  const el = $(`[data-stat="${key}"]`);
+  if (el) el.textContent = text;
+};
+
+function countUp(el: HTMLElement, to: number) {
+  if (reduced) {
+    el.textContent = to.toLocaleString('en-US');
+    return;
+  }
+  const start = performance.now();
+  const dur = 1400;
+  const step = (now: number) => {
+    const u = Math.min(1, (now - start) / dur);
+    el.textContent = Math.round(to * (1 - Math.pow(1 - u, 4))).toLocaleString('en-US');
+    if (u < 1) requestAnimationFrame(step);
+  };
+  requestAnimationFrame(step);
+}
+
+function renderBosses(list: Status['bosses']) {
+  const ul = $('[data-boss-list]');
+  if (!ul) return;
+  ul.replaceChildren(
+    ...list.map((b) => {
+      const li = document.createElement('li');
+      li.className = 'flex items-center justify-between py-4';
+      const name = document.createElement('span');
+      name.className = 'font-display text-lg tracking-[0.1em] text-frost-100';
+      name.textContent = b.name;
+      const tag = document.createElement('span');
+      const state = b.alive === true ? ['存活', 'border-frost-400/50 text-frost-300'] : b.alive === false ? ['已擊殺', 'border-silver-500/40 text-silver-500'] : ['—', 'border-silver-600/40 text-silver-600'];
+      tag.className = `rounded-full border px-3 py-0.5 text-xs tracking-[0.18em] ${state[1]}`;
+      tag.textContent = state[0];
+      li.append(name, tag);
+      return li;
+    }),
+  );
+}
+
+let ranks: Status['ranks'] = {};
+function renderRank(key: string) {
+  const ol = $('[data-rank-list]');
+  if (!ol) return;
+  const rows = ranks[key] ?? [];
+  if (!rows.length) {
+    const li = document.createElement('li');
+    li.className = 'py-4 text-sm text-silver-500';
+    li.textContent = '資料尚未接上';
+    ol.replaceChildren(li);
+    return;
+  }
+  ol.replaceChildren(
+    ...rows.slice(0, 10).map((r, i) => {
+      const li = document.createElement('li');
+      li.className = 'grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-3';
+      const no = document.createElement('span');
+      no.className = `font-latin text-sm tabular-nums ${i < 3 ? 'text-gold-300' : 'text-silver-500'}`;
+      no.textContent = String(i + 1).padStart(2, '0');
+      const name = document.createElement('span');
+      name.className = 'truncate text-frost-100';
+      name.textContent = r.name;
+      if (r.sub) {
+        const sub = document.createElement('span');
+        sub.className = 'ml-2 text-xs text-silver-500';
+        sub.textContent = r.sub;
+        name.append(sub);
+      }
+      const val = document.createElement('span');
+      val.className = 'font-latin tabular-nums text-silver-300';
+      val.textContent = typeof r.value === 'number' ? r.value.toLocaleString('en-US') : r.value;
+      li.append(no, name, val);
+      return li;
+    }),
+  );
+}
+
+const tabs = document.querySelectorAll<HTMLButtonElement>('[data-rank-tab]');
+tabs.forEach((btn) =>
+  btn.addEventListener('click', () => {
+    tabs.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+    renderRank(btn.dataset.rankTab!);
+  }),
+);
+
+async function loadStatus() {
+  if (!$('[data-stat="online"]') && !$('[data-boss-list]')) return;
+  const base = (document.body.dataset.base || '/').replace(/\/?$/, '/');
+  try {
+    const res = await fetch(`${base}status.json?t=${Date.now()}`, { cache: 'no-store' });
+    if (!res.ok) throw new Error(String(res.status));
+    const s: Status = await res.json();
+
+    const dot = $('[data-stat-dot]');
+    if (s.server === 'online') {
+      setText('server', '運作中');
+      dot?.classList.replace('bg-silver-500', 'bg-frost-400');
+      dot?.classList.add('pulse-dot');
+    } else if (s.server === 'offline') {
+      setText('server', '維護中');
+    }
+
+    const onlineEl = $('[data-stat="online"]');
+    if (onlineEl && typeof s.online === 'number') countUp(onlineEl, s.online);
+
+    const known = s.bosses.filter((b) => b.alive !== null);
+    if (known.length) setText('bosses', `${known.filter((b) => b.alive).length} / ${s.bosses.length}`);
+
+    if (s.updated) {
+      const d = new Date(s.updated);
+      setText('updated', d.toLocaleString('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', hour: '2-digit', minute: '2-digit', hour12: false }));
+    } else {
+      setText('note', '即時資料尚未接上');
+    }
+
+    renderBosses(s.bosses);
+    ranks = s.ranks ?? {};
+    const active = document.querySelector<HTMLButtonElement>('[data-rank-tab][aria-selected="true"]');
+    renderRank(active?.dataset.rankTab ?? 'level');
+  } catch {
+    setText('note', '即時資料暫時無法讀取');
+    renderBosses([]);
+    renderRank('');
+  }
+}
+loadStatus();

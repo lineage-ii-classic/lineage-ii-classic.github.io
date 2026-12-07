@@ -1,0 +1,75 @@
+---
+import { NAV, SITE, withBase } from '../data/site';
+import Icon from './Icon.astro';
+
+const current = Astro.url.pathname.replace(import.meta.env.BASE_URL.replace(/\/$/, ''), '') || '/';
+const isActive = (href: string) => (href === '/' ? current === '/' : current.startsWith(href));
+---
+<header data-site-header class="site-header fixed inset-x-0 top-0 z-50">
+  <nav class="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 md:h-[72px] md:px-8" aria-label="主選單">
+    <a href={withBase('/')} class="group flex items-center gap-3">
+      <img src={withBase('/favicon.svg')} alt="" width="36" height="36" class="transition-transform duration-700 group-hover:rotate-[60deg]" />
+      <span class="leading-none">
+        <span class="block font-display text-lg font-bold tracking-[0.22em] text-frost-50">{SITE.short}</span>
+        <span class="mt-0.5 block font-latin text-[10px] font-semibold tracking-[0.34em] text-frost-400">{SITE.latin}</span>
+      </span>
+    </a>
+
+    <ul class="hidden items-center gap-1 lg:flex">
+      {NAV.map((item) => (
+        <li>
+          <a
+            href={withBase(item.href)}
+            aria-current={isActive(item.href) ? 'page' : undefined}
+            class:list={[
+              'block rounded-md px-3.5 py-2.5 text-[14px] tracking-[0.16em] transition-colors duration-300',
+              isActive(item.href) ? 'text-frost-300' : 'text-silver-300 hover:text-frost-50',
+            ]}
+          >{item.label}</a>
+        </li>
+      ))}
+    </ul>
+
+    <div class="flex items-center gap-3">
+      <a
+        href={SITE.discord || undefined}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-disabled={SITE.discord ? undefined : 'true'}
+        class="btn btn-line hidden rounded-sm px-4 py-2 text-[13px] tracking-[0.14em] sm:inline-flex"
+      >
+        <Icon name="discord" />
+        {SITE.discord ? '立即加入' : 'Discord 即將公開'}
+      </a>
+      <button
+        type="button"
+        data-nav-toggle
+        aria-expanded="false"
+        aria-label="開啟選單"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-frost-100/12 text-silver-200 hover:text-frost-50 lg:hidden"
+      >
+        <Icon name="menu" class="h-5 w-5" />
+      </button>
+    </div>
+  </nav>
+  <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
+</header>
+
+<div data-nav-menu data-open="false" class="fixed inset-0 z-40 hidden flex-col bg-night-950/97 pt-24 backdrop-blur-2xl data-[open=true]:flex lg:hidden">
+  <ul class="mx-auto flex w-full max-w-sm flex-col px-8">
+    {NAV.map((item, i) => (
+      <li>
+        <a
+          href={withBase(item.href)}
+          class:list={[
+            'flex items-baseline justify-between border-b border-frost-100/8 py-5 font-display text-2xl tracking-[0.24em]',
+            isActive(item.href) ? 'text-frost-300' : 'text-silver-200',
+          ]}
+        >
+          {item.label}
+          <span class="font-latin text-[10px] tracking-[0.3em] text-silver-500">{String(i + 1).padStart(2, '0')}</span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</div>

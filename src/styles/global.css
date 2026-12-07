@@ -1,0 +1,216 @@
+@import "tailwindcss";
+
+@theme {
+  --color-night-950: #060a13;
+  --color-night-900: #0a1120;
+  --color-night-800: #101a2f;
+  --color-night-700: #182642;
+  --color-night-600: #22345a;
+
+  --color-frost-50: #f2f9ff;
+  --color-frost-100: #e3f2ff;
+  --color-frost-200: #c6e4fb;
+  --color-frost-300: #9fd0f4;
+  --color-frost-400: #6fb8ec;
+  --color-frost-500: #3f9de0;
+  --color-frost-600: #2a7fc0;
+
+  --color-silver-200: #d7dee8;
+  --color-silver-300: #b4bfcd;
+  --color-silver-400: #8d99aa;
+  --color-silver-500: #6b7789;
+  --color-silver-600: #4f596a;
+
+  --color-gold-300: #ecd08a;
+  --color-gold-400: #d6b05e;
+
+  --font-sans: "Noto Sans TC", system-ui, sans-serif;
+  --font-display: "Noto Serif TC", serif;
+  --font-latin: "Cinzel", serif;
+}
+
+@layer base {
+  html {
+    background: var(--color-night-950);
+    color-scheme: dark;
+  }
+  ::selection {
+    background: color-mix(in oklab, var(--color-frost-500) 45%, transparent);
+    color: var(--color-frost-50);
+  }
+}
+
+@layer components {
+  /* 背景冰霧光暈 */
+  .ambient {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    background:
+      radial-gradient(60% 45% at 78% -10%, #3f9de02a, transparent 62%),
+      radial-gradient(45% 38% at 4% 30%, #9fd0f414, transparent 60%),
+      radial-gradient(40% 32% at 96% 64%, #d6b05e0c, transparent 62%),
+      radial-gradient(70% 55% at 50% 112%, #2a7fc022, transparent 62%);
+  }
+
+  /* 底片顆粒 */
+  .grain::after {
+    content: "";
+    position: fixed;
+    inset: -100%;
+    z-index: 60;
+    pointer-events: none;
+    opacity: 0.045;
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='240' height='240'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.6'/%3E%3C/svg%3E");
+    animation: grain-shift 0.9s steps(4, end) infinite;
+  }
+
+  .site-header {
+    transition: background-color 0.4s, backdrop-filter 0.4s, border-color 0.4s;
+    border-bottom: 1px solid transparent;
+  }
+  .site-header[data-scrolled="true"] {
+    background: color-mix(in oklab, var(--color-night-950) 82%, transparent);
+    backdrop-filter: blur(18px);
+    border-bottom-color: #e3f2ff14;
+  }
+
+  .scroll-progress {
+    position: absolute;
+    inset: auto 0 -1px;
+    height: 1px;
+    transform-origin: 0;
+    transform: scaleX(0);
+    pointer-events: none;
+    background: linear-gradient(90deg, var(--color-frost-600), var(--color-frost-300) 72%, var(--color-gold-300));
+    box-shadow: 0 0 10px #6fb8ec80;
+  }
+
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+    transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1), background-color 0.35s, border-color 0.35s, box-shadow 0.35s, color 0.35s;
+  }
+  .btn-ice {
+    color: var(--color-night-950);
+    background: linear-gradient(135deg, var(--color-frost-200), var(--color-frost-400));
+    font-weight: 700;
+  }
+  .btn-ice:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 18px 44px -16px #6fb8ecb3;
+  }
+  .btn-line {
+    color: var(--color-frost-200);
+    background: #3f9de014;
+    border-color: #6fb8ec66;
+    backdrop-filter: blur(8px);
+  }
+  .btn-line:hover {
+    color: var(--color-frost-50);
+    background: #3f9de038;
+    border-color: #9fd0f4d9;
+    transform: translateY(-2px);
+  }
+  .btn[aria-disabled="true"] {
+    opacity: 0.45;
+    pointer-events: none;
+  }
+
+  /* 冰面卡片：滑鼠位置打光 */
+  .ice-card {
+    position: relative;
+    overflow: hidden;
+    border: 1px solid #e3f2ff14;
+    background: linear-gradient(160deg, #101a2fcc, #0a1120e6);
+    transition: border-color 0.4s, transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  .ice-card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0;
+    transition: opacity 0.4s;
+    background: radial-gradient(320px circle at var(--mx, 50%) var(--my, 50%), #9fd0f41f, transparent 60%);
+  }
+  .ice-card:hover {
+    border-color: #6fb8ec55;
+    transform: translateY(-3px);
+  }
+  .ice-card:hover::before {
+    opacity: 1;
+  }
+
+  .frost-divider {
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #9fd0f455 20%, #ecd08a66 50%, #9fd0f455 80%, transparent);
+  }
+
+  .outline-faint {
+    color: transparent;
+    -webkit-text-stroke: 1px #c6e4fb1f;
+  }
+
+  .eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    font-family: var(--font-latin);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.44em;
+    color: var(--color-frost-400);
+  }
+  .eyebrow::before {
+    content: "";
+    width: 2.5rem;
+    height: 1px;
+    background: var(--color-frost-500);
+  }
+
+  .tab-btn[aria-selected="true"] {
+    color: var(--color-frost-50);
+    border-color: var(--color-frost-400);
+    background: #3f9de01f;
+  }
+
+  .pulse-dot {
+    animation: pulse-dot 2.4s ease-in-out infinite;
+  }
+}
+
+/* 捲入淡入：只有 JS 啟動時才先藏起來 */
+.js [data-reveal] {
+  opacity: 0;
+  transform: translate3d(0, 28px, 0);
+  transition: opacity 0.9s cubic-bezier(0.16, 1, 0.3, 1), transform 0.9s cubic-bezier(0.16, 1, 0.3, 1);
+  transition-delay: var(--reveal-delay, 0ms);
+}
+.js [data-reveal].is-visible {
+  opacity: 1;
+  transform: none;
+}
+
+@keyframes grain-shift {
+  0% { transform: translate(0, 0); }
+  25% { transform: translate(-5%, 3%); }
+  50% { transform: translate(4%, -4%); }
+  75% { transform: translate(-3%, 5%); }
+  100% { transform: translate(0, 0); }
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 #6fb8ec99; }
+  50% { box-shadow: 0 0 0 6px #6fb8ec00; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .grain::after,
+  .pulse-dot { animation: none; }
+  .js [data-reveal] { opacity: 1; transform: none; transition: none; }
+}

@@ -1,0 +1,21 @@
+{
+  "updated": null,
+  "server": null,
+  "online": null,
+  "bosses": [
+    { "name": "巨蟻女王", "alive": null },
+    { "name": "核心", "alive": null },
+    { "name": "奧爾芬", "alive": null },
+    { "name": "巴溫", "alive": null },
+    { "name": "安塔瑞斯", "alive": null },
+    { "name": "巴拉卡斯", "alive": null },
+    { "name": "林德拜爾", "alive": null },
+    { "name": "法利昂", "alive": null }
+  ],
+  "ranks": {
+    "level": [],
+    "pvp": [],
+    "clan": [],
+    "hero": []
+  }
+}

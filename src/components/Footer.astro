@@ -1,0 +1,22 @@
+---
+import { NAV, SITE, withBase } from '../data/site';
+const year = new Date().getFullYear();
+---
+<footer class="relative z-[1] mt-24 border-t border-frost-100/8 bg-night-950/80">
+  <div class="mx-auto grid max-w-7xl gap-10 px-5 py-14 md:grid-cols-[1.4fr_1fr] md:px-8">
+    <div>
+      <p class="font-display text-xl font-bold tracking-[0.2em] text-frost-50">{SITE.name}</p>
+      <p class="mt-3 max-w-md text-sm leading-7 text-silver-400">{SITE.tagline}</p>
+    </div>
+    <ul class="grid grid-cols-2 gap-x-8 gap-y-3 text-sm tracking-[0.14em] text-silver-400">
+      {NAV.map((item) => (
+        <li><a href={withBase(item.href)} class="hover:text-frost-200">{item.label}</a></li>
+      ))}
+    </ul>
+  </div>
+  <div class="border-t border-frost-100/6">
+    <p class="mx-auto max-w-7xl px-5 py-6 text-xs leading-6 text-silver-600 md:px-8">
+      © {year} {SITE.name}。Lineage II 為 NCSOFT Corporation 之註冊商標，本站為玩家社群伺服器，與 NCSOFT 無關。
+    </p>
+  </div>
+</footer>
