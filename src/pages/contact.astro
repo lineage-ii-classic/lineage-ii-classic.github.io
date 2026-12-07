@@ -1,9 +1,18 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
 ---
-<Base title="聯絡我們">
-  <PageBanner title="聯絡我們" latin="CONTACT" />
-  <ComingSoon />
+<Base title="聯絡我們" description="透過 Discord 聯絡懷舊天堂2芙蕾雅AI服。">
+  <PageBanner title="聯絡我們" latin="CONTACT" lead="私訊與社群都在 Discord。" />
+  <section class="mx-auto max-w-3xl px-5 py-20 md:px-8">
+    <article class="ice-card rounded-sm px-8 py-14 text-center" data-reveal>
+      <h2 class="font-display text-3xl font-black tracking-[0.12em] text-frost-50">Discord</h2>
+      <p class="mx-auto mt-5 max-w-md leading-8 text-silver-400">贊助、帳號與遊戲問題，請到 Discord 找管理員。</p>
+      <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="btn btn-ice mt-8 rounded-sm px-8 py-3.5 tracking-[0.18em]">
+        <Icon name="discord" /> 加入 Discord
+      </a>
+    </article>
+  </section>
 </Base>

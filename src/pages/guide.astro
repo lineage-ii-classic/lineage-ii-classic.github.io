@@ -1,9 +1,27 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import Icon from '../components/Icon.astro';
+import { SITE } from '../data/site';
 ---
-<Base title="加入教學">
-  <PageBanner title="加入教學" latin="GUIDE" />
-  <ComingSoon />
+<Base title="加入教學" description="下載懷舊天堂2芙蕾雅AI服客戶端，並加入 Discord。">
+  <PageBanner title="加入教學" latin="GUIDE" lead="下載客戶端，再到 Discord 詢問開服與帳號。" />
+  <section class="mx-auto grid max-w-5xl gap-5 px-5 py-20 md:grid-cols-2 md:px-8">
+    <article class="ice-card rounded-sm p-8" data-reveal>
+      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">01 · CLIENT</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">下載客戶端</h2>
+      <p class="mt-4 leading-7 text-silver-400">完整客戶端放在 Google Drive。打開連結後按雲端硬碟的下載。</p>
+      <a href={SITE.download} target="_blank" rel="noopener noreferrer" class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+        <Icon name="download" /> Google Drive
+      </a>
+    </article>
+    <article class="ice-card rounded-sm p-8" data-reveal style="--reveal-delay:90ms">
+      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">02 · DISCORD</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">加入社群</h2>
+      <p class="mt-4 leading-7 text-silver-400">開服時間、帳號與遊戲問題，都在 Discord。</p>
+      <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="btn btn-line mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+        <Icon name="discord" /> 加入 Discord
+      </a>
+    </article>
+  </section>
 </Base>

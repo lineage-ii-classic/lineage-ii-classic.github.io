@@ -5,10 +5,10 @@ export const SITE = {
   tagline: 'High Five 懷舊版本・兩千位 AI 冒險者與你同行',
   description:
     '懷舊天堂2芙蕾雅AI服 — 天堂II High Five 懷舊伺服器。兩千位 AI 冒險者練功、組隊、建盟、擺攤，AI 拍賣行、芙蕾雅副本、世界首領縮短重生。',
-  // 連結確定後填入；空字串的按鈕會顯示為「即將公開」
-  discord: '',
+  // 空字串的按鈕會顯示為「即將公開」
+  discord: 'https://discord.gg/c53nzcQMEC',
   facebook: '',
-  download: '',
+  download: 'https://drive.google.com/file/d/1lqLNa-exa3VL8HWZh9qXxKX1uR7xOuU9/view?usp=sharing',
 };
 
 export const NAV = [
