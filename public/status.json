@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10T03:45:02+08:00",
+  "updated": "2026-12-10T04:45:02+08:00",
   "server": "online",
-  "online": 2093,
+  "online": 2094,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":true},
@@ -39,10 +39,10 @@
     ],
     "clan": [
           {"name":"中国工商银行","value":40465,"sub":"Lv 11"},
-          {"name":"屁眼","value":29763,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7260,"sub":"Lv 11"},
+          {"name":"屁眼","value":29788,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7263,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":2095,"sub":"Lv 11"},
+          {"name":"夢想家","value":2092,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"酒國天下","value":1788,"sub":"Lv 11"},
