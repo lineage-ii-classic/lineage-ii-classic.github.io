@@ -136,12 +136,18 @@ interface RankRow {
   value: string | number;
   sub?: string;
 }
+interface CastleRow {
+  name: string;
+  clan: string;
+  ally?: string;
+}
 interface Status {
   updated: string | null;
   server: 'online' | 'offline' | null;
   online: number | null;
   bosses: { name: string; alive: boolean | null }[];
   ranks: Record<string, RankRow[]>;
+  castles?: CastleRow[];
 }
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -230,8 +236,40 @@ tabs.forEach((btn) =>
   }),
 );
 
+function renderCastles(list: CastleRow[] | undefined) {
+  const ul = $('[data-castle-list]');
+  if (!ul) return;
+  if (!list?.length) {
+    const li = document.createElement('li');
+    li.className = 'py-4 text-sm text-silver-500';
+    li.textContent = '城堡資料尚未接上';
+    ul.replaceChildren(li);
+    return;
+  }
+  ul.replaceChildren(
+    ...list.map((c) => {
+      const li = document.createElement('li');
+      li.className = 'grid grid-cols-[7.5rem_1fr] items-baseline gap-3 border-b border-frost-100/10 py-3';
+      const castle = document.createElement('span');
+      castle.className = 'font-display text-lg tracking-[0.12em] text-frost-50';
+      castle.textContent = c.name;
+      const clan = document.createElement('span');
+      clan.className = 'tracking-[0.08em] text-gold-300';
+      clan.textContent = c.clan || '無主';
+      if (c.ally) {
+        const ally = document.createElement('span');
+        ally.className = 'ml-2 text-xs tracking-normal text-silver-500';
+        ally.textContent = c.ally;
+        clan.append(ally);
+      }
+      li.append(castle, clan);
+      return li;
+    }),
+  );
+}
+
 async function loadStatus() {
-  if (!$('[data-stat="online"]') && !$('[data-boss-list]')) return;
+  if (!$('[data-stat="online"]') && !$('[data-boss-list]') && !$('[data-castle-list]')) return;
   const base = (document.body.dataset.base || '/').replace(/\/?$/, '/');
   try {
     const res = await fetch(`${base}status.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -261,12 +299,14 @@ async function loadStatus() {
     }
 
     renderBosses(s.bosses);
+    renderCastles(s.castles);
     ranks = s.ranks ?? {};
     const active = document.querySelector<HTMLButtonElement>('[data-rank-tab][aria-selected="true"]');
     renderRank(active?.dataset.rankTab ?? 'level');
   } catch {
     setText('note', '即時資料暫時無法讀取');
     renderBosses([]);
+    renderCastles([]);
     renderRank('');
   }
 }

@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T01:45:01+08:00",
+  "updated": "2026-12-11T02:35:37+08:00",
   "server": "online",
-  "online": 2091,
+  "online": 2090,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":true},
@@ -38,12 +38,12 @@
           {"name":"幸運紅燒肉","value":215,"sub":"屁眼"}
     ],
     "clan": [
-          {"name":"中国工商银行","value":40559,"sub":"Lv 11"},
-          {"name":"屁眼","value":30943,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7329,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":40562,"sub":"Lv 11"},
+          {"name":"屁眼","value":30946,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7332,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
-          {"name":"夢想家","value":1906,"sub":"Lv 11"},
+          {"name":"夢想家","value":1897,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"酒國天下","value":1788,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
@@ -60,5 +60,16 @@
           {"name":"狂戰士","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":80,"sub":"夢想家"}
     ]
-  }
+  },
+  "castles": [
+    {"name":"古魯丁城","clan":"幽冥帝國","ally":"不敗傳說"},
+    {"name":"狄恩城","clan":"深淵禁區","ally":""},
+    {"name":"奇岩城","clan":"酒國天下","ally":"再造輝煌"},
+    {"name":"歐瑞城","clan":"流域王朝","ally":"王朝大隊"},
+    {"name":"亞丁城","clan":"輝煌時代","ally":"再造輝煌"},
+    {"name":"海因斯城","clan":"離譜的家","ally":"孤兒院"},
+    {"name":"高達德城","clan":"風雲天下","ally":"皇家聯軍"},
+    {"name":"魯因城","clan":"中国工商银行","ally":"灵魂禁军军团"},
+    {"name":"修加特城","clan":"傳奇","ally":"傳奇L2"}
+  ]
 }
