@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10T09:45:02+08:00",
+  "updated": "2026-12-10T10:45:02+08:00",
   "server": "online",
-  "online": 2089,
+  "online": 2088,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":true},
@@ -16,8 +16,8 @@
     "level": [
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
-          {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
+          {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":88,"sub":"夢想家"},
           {"name":"君莫笑","value":88,"sub":"中国工商银行"},
@@ -27,7 +27,7 @@
     ],
     "pvp": [
           {"name":"雄瘋","value":3814,"sub":""},
-          {"name":"之","value":3437,"sub":"屁眼"},
+          {"name":"之","value":3440,"sub":"屁眼"},
           {"name":"任我行","value":1217,"sub":"中国工商银行"},
           {"name":"閃身飛逝","value":488,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
@@ -39,10 +39,10 @@
     ],
     "clan": [
           {"name":"中国工商银行","value":40465,"sub":"Lv 11"},
-          {"name":"屁眼","value":29978,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7282,"sub":"Lv 11"},
+          {"name":"屁眼","value":29980,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7284,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":2063,"sub":"Lv 11"},
+          {"name":"夢想家","value":2159,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"酒國天下","value":1788,"sub":"Lv 11"},
@@ -56,9 +56,9 @@
           {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"之","value":87,"sub":"屁眼"},
           {"name":"殺手阿一","value":86,"sub":"酒盟"},
-          {"name":"白夢妍","value":85,"sub":"夢想家"},
           {"name":"狂戰士","value":84,"sub":"屁眼"},
-          {"name":"肛塞","value":84,"sub":"屁眼"}
+          {"name":"肛塞","value":84,"sub":"屁眼"},
+          {"name":"白夢妍","value":56,"sub":"夢想家"}
     ]
   }
 }
