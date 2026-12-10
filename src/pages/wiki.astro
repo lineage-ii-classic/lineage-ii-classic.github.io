@@ -1,9 +1,48 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import { withBase } from '../data/site';
+
+const alliances = [
+  {
+    name: '亞丁聯軍',
+    note: '屬於亞丁城主的聯軍血盟',
+    clans: ['亂世皇朝', '戰盟', '血色黎明', '天下', '流域王朝', '黑石公會', '今晚打老虎', '傳奇', '天罰'],
+  },
+  {
+    name: '魯因聯軍',
+    note: '屬於魯因城主的聯軍血盟',
+    clans: ['皇族', '英雄無敵', '風雲天下', '弒神殿', '殺神', '風雲', '不敗神話', '幽冥帝國', '永夜降臨'],
+  },
+];
 ---
-<Base title="攻略百科">
-  <PageBanner title="攻略百科" latin="WIKI" />
-  <ComingSoon />
+<Base title="領地勢力" description="懷舊天堂2芙蕾雅AI服的領地勢力。亞丁聯軍與魯因聯軍。">
+  <PageBanner title="領地勢力" latin="TERRITORY" lead="佔領城堡，掌控領地。" />
+  <section class="mx-auto max-w-3xl px-5 pt-16 md:px-8">
+    <figure class="ice-card overflow-hidden rounded-sm" data-reveal>
+      <img
+        src={withBase('/assets/territory.jpg')}
+        alt="懷舊天堂2 芙蕾雅 AI 生態服，九大城堡與城主領地"
+        width="682"
+        height="1024"
+        class="block h-auto w-full"
+      />
+    </figure>
+  </section>
+  <section class="mx-auto max-w-7xl px-5 py-16 md:px-8">
+    <h2 class="font-display text-2xl font-black tracking-[0.12em] text-frost-50 md:text-3xl" data-reveal>目前伺服器各城堡佔領的血盟</h2>
+    <div class="mt-8 grid gap-5 lg:grid-cols-2">
+      {alliances.map((side, i) => (
+        <article class="ice-card rounded-sm p-7 md:p-9" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <h3 class="font-display text-2xl font-black tracking-[0.12em] text-frost-50">{side.name}</h3>
+          <p class="mt-2 text-sm tracking-[0.08em] text-frost-400">{side.note}</p>
+          <ul class="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
+            {side.clans.map((clan) => (
+              <li class="rounded-sm border border-frost-100/10 bg-night-950/50 px-3 py-3 text-center text-sm tracking-[0.12em] text-frost-100">{clan}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+  </section>
 </Base>

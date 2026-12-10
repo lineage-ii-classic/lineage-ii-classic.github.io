@@ -16,7 +16,7 @@ export const NAV = [
   { href: '/events', label: '最新活動' },
   { href: '/features', label: '特色系統' },
   { href: '/guide', label: '加入教學' },
-  { href: '/wiki', label: '攻略百科' },
+  { href: '/wiki', label: '領地勢力' },
   { href: '/sponsor', label: '遊戲畫面' },
   { href: '/contact', label: '聯絡我們' },
 ];
