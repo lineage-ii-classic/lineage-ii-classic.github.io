@@ -236,6 +236,108 @@ tabs.forEach((btn) =>
   }),
 );
 
+const FACTION_COLORS = ['#f4c7a4', '#8fd0c4', '#f0a8b4', '#a8c4f0', '#f6e27a', '#b7d39a', '#d7b3e8', '#f7b27a', '#c9b7f0'];
+const VACANT_FILL = '#e4d0a4';
+const TOUCHES: Record<string, string[]> = {
+  古魯丁城: ['狄恩城', '魯因城'],
+  狄恩城: ['古魯丁城', '魯因城', '歐瑞城', '奇岩城'],
+  奇岩城: ['狄恩城', '歐瑞城', '亞丁城', '海因斯城'],
+  歐瑞城: ['修加特城', '魯因城', '高達德城', '狄恩城', '奇岩城'],
+  亞丁城: ['高達德城', '奇岩城', '海因斯城'],
+  海因斯城: ['奇岩城', '亞丁城'],
+  高達德城: ['修加特城', '歐瑞城', '亞丁城'],
+  魯因城: ['修加特城', '歐瑞城', '古魯丁城', '狄恩城'],
+  修加特城: ['魯因城', '歐瑞城', '高達德城'],
+};
+
+function factionKey(row: CastleRow | undefined) {
+  if (!row) return '';
+  const clan = row.clan?.trim() ?? '';
+  if (!clan || clan === '無主') return '';
+  return row.ally?.trim() || clan;
+}
+
+function assignFactionColors(list: CastleRow[]) {
+  const colors = new Map<string, string>();
+  const castleFaction = new Map<string, string>();
+  for (const row of list) {
+    const key = factionKey(row);
+    if (key) castleFaction.set(row.name, key);
+  }
+  const used = new Set<string>();
+  for (const row of list) {
+    const key = factionKey(row);
+    if (!key || colors.has(key)) continue;
+    const banned = new Set<string>();
+    for (const [castle, faction] of castleFaction) {
+      if (faction !== key) continue;
+      for (const other of TOUCHES[castle] ?? []) {
+        const otherKey = castleFaction.get(other);
+        const otherColor = otherKey ? colors.get(otherKey) : undefined;
+        if (otherColor) banned.add(otherColor);
+      }
+    }
+    const chosen =
+      FACTION_COLORS.find((color) => !banned.has(color) && !used.has(color)) ??
+      FACTION_COLORS.find((color) => !banned.has(color)) ??
+      FACTION_COLORS[used.size % FACTION_COLORS.length]!;
+    colors.set(key, chosen);
+    used.add(chosen);
+  }
+  return colors;
+}
+
+function renderMap(list: CastleRow[] | undefined) {
+  const root = $('[data-world-map]');
+  if (!root) return;
+  const legend = document.querySelector<HTMLElement>('[data-map-legend]');
+  const byName = new Map((list ?? []).map((row) => [row.name, row]));
+  const colors = assignFactionColors(list ?? []);
+  root.querySelectorAll<SVGPathElement>('[data-territory]').forEach((path) => {
+    const row = byName.get(path.dataset.territory ?? '');
+    const key = factionKey(row);
+    path.setAttribute('fill', key ? colors.get(key)! : VACANT_FILL);
+    const parts = [row?.name, row?.clan?.trim() || '無主', row?.ally?.trim()].filter(Boolean);
+    path.setAttribute('aria-label', row ? parts.join('，') : '尚未接上');
+  });
+  root.querySelectorAll<HTMLElement>('[data-map-label]').forEach((el) => {
+    const clanEl = el.querySelector('[data-clan]');
+    if (!clanEl) return;
+    const row = byName.get(el.dataset.mapLabel ?? '');
+    clanEl.textContent = !list?.length ? '尚未接上' : row?.clan?.trim() || '無主';
+  });
+  if (!legend) return;
+  legend.replaceChildren();
+  if (!list?.length) {
+    const li = document.createElement('li');
+    li.className = 'text-sm text-silver-500';
+    li.textContent = '尚未接上';
+    legend.append(li);
+    return;
+  }
+  const seen = new Set<string>();
+  for (const row of list) {
+    const key = factionKey(row);
+    const bucket = key || '無主';
+    if (seen.has(bucket)) continue;
+    seen.add(bucket);
+    const castles = list.filter((item) => (factionKey(item) || '無主') === bucket).map((item) => item.name);
+    const li = document.createElement('li');
+    li.className = 'flex items-center gap-2 rounded-sm border border-[#5c4632]/25 bg-[#f6ead2]/90 px-3 py-2 text-[#2a2116]';
+    const swatch = document.createElement('span');
+    swatch.className = 'h-3.5 w-3.5 shrink-0 rounded-[2px] border border-[#5c4632]/40';
+    swatch.style.background = key ? colors.get(key)! : VACANT_FILL;
+    const name = document.createElement('span');
+    name.className = 'font-display tracking-[0.08em]';
+    name.textContent = bucket;
+    const where = document.createElement('span');
+    where.className = 'text-xs tracking-normal text-[#5c4632]';
+    where.textContent = castles.join('、');
+    li.append(swatch, name, where);
+    legend.append(li);
+  }
+}
+
 function renderCastles(list: CastleRow[] | undefined) {
   const ul = $('[data-castle-list]');
   if (!ul) return;
@@ -269,7 +371,7 @@ function renderCastles(list: CastleRow[] | undefined) {
 }
 
 async function loadStatus() {
-  if (!$('[data-stat="online"]') && !$('[data-boss-list]') && !$('[data-castle-list]')) return;
+  if (!$('[data-stat="online"]') && !$('[data-boss-list]') && !$('[data-castle-list]') && !$('[data-world-map]')) return;
   const base = (document.body.dataset.base || '/').replace(/\/?$/, '/');
   try {
     const res = await fetch(`${base}status.json?t=${Date.now()}`, { cache: 'no-store' });
@@ -300,6 +402,7 @@ async function loadStatus() {
 
     renderBosses(s.bosses);
     renderCastles(s.castles);
+    renderMap(s.castles);
     ranks = s.ranks ?? {};
     const active = document.querySelector<HTMLButtonElement>('[data-rank-tab][aria-selected="true"]');
     renderRank(active?.dataset.rankTab ?? 'level');
@@ -307,6 +410,7 @@ async function loadStatus() {
     setText('note', '即時資料暫時無法讀取');
     renderBosses([]);
     renderCastles([]);
+    renderMap([]);
     renderRank('');
   }
 }

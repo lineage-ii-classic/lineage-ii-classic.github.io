@@ -55,4 +55,69 @@ const alliances = [
       ))}
     </div>
   </section>
+  <section class="mx-auto max-w-7xl px-5 pb-20 md:px-8">
+    <h2 class="font-display text-2xl font-black tracking-[0.1em] text-frost-50">羊皮紙世界地圖</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-7 text-silver-400">
+      依芙蕾雅大陸的位置畫的示意地圖。每一塊是一座城堡的領地，顏色是目前的勢力：同一個聯盟同一色，沒有聯盟的血盟用自己的顏色。每小時跟著伺服器上的佔領資料換。
+    </p>
+    <div class="parchment relative mt-6 overflow-hidden rounded-sm p-3 sm:p-5" data-reveal>
+      <div class="parchment-grain" aria-hidden="true"></div>
+      <div class="relative" data-world-map>
+        <svg viewBox="0 0 1200 860" class="block h-auto w-full" role="img" aria-label="芙蕾雅大陸九座城堡領地">
+          <rect width="1200" height="860" fill="#7f9ea3" opacity="0.72"></rect>
+          <rect x="16" y="16" width="1168" height="828" fill="none" stroke="#5c4632" stroke-width="2.2"></rect>
+          <rect x="24" y="24" width="1152" height="812" fill="none" stroke="#5c4632" stroke-width="0.6" opacity="0.7"></rect>
+          <path
+            fill="#e7d5ae"
+            stroke="#5c4632"
+            stroke-width="2.4"
+            d="M90,500 C48,430 55,300 130,210 C175,150 300,95 450,62 C590,38 760,36 880,68 C990,48 1110,95 1165,180 C1210,260 1185,390 1145,490 C1165,600 1100,710 980,785 C860,835 700,828 560,785 C400,820 200,760 95,670 C28,600 42,540 90,500 Z"
+          ></path>
+          <g transform="translate(86,108)" fill="none" stroke="#4a3422" stroke-width="1.5" aria-hidden="true">
+            <circle r="28"></circle>
+            <circle r="4" fill="#4a3422"></circle>
+            <path d="M0,-22 L7,4 L0,0 L-7,4 Z" fill="#4a3422"></path>
+            <path d="M0,22 L6,-2 L0,2 L-6,-2 Z" fill="#4a3422" opacity="0.45"></path>
+          </g>
+          <text x="86" y="64" text-anchor="middle" fill="#4a3422" font-family="Cinzel, serif" font-size="15">N</text>
+          {
+            [
+              ['修加特城', 'M500,145 C470,85 560,42 690,40 C820,38 870,78 858,135 C846,185 740,210 600,208 C490,206 455,175 500,145 Z'],
+              ['魯因城', 'M155,235 C95,275 72,345 115,400 C160,445 290,430 365,390 C425,355 415,245 325,195 C250,158 195,175 155,235 Z'],
+              ['高達德城', 'M970,145 C905,185 888,265 930,330 C975,395 1090,405 1145,345 C1190,290 1170,175 1085,120 C1025,82 1005,110 970,145 Z'],
+              ['歐瑞城', 'M505,255 C450,300 448,365 530,410 C615,450 770,430 830,375 C880,330 850,245 730,218 C620,195 545,215 505,255 Z'],
+              ['亞丁城', 'M930,455 C865,510 870,610 970,665 C1060,712 1155,655 1158,560 C1162,470 1065,412 975,418 C925,422 930,430 930,455 Z'],
+              ['古魯丁城', 'M95,490 C48,550 55,650 125,700 C185,738 270,698 282,615 C294,525 230,455 155,450 C110,447 105,460 95,490 Z'],
+              ['狄恩城', 'M345,475 C295,530 305,630 380,685 C445,728 525,678 530,595 C536,515 470,452 395,450 C350,449 350,460 345,475 Z'],
+              ['奇岩城', 'M595,485 C540,540 550,630 635,680 C710,722 815,680 828,600 C840,525 770,462 665,458 C610,456 605,465 595,485 Z'],
+              ['海因斯城', 'M710,725 C625,752 615,810 735,832 C860,854 1010,822 1030,758 C1048,708 950,688 820,698 C750,704 735,710 710,725 Z'],
+            ].map(([name, d]) => (
+              <path data-territory={name} d={d} fill="#e4d0a4" stroke="#5c4632" stroke-width="1.8"></path>
+            ))
+          }
+        </svg>
+        {
+          [
+            ['修加特城', '54.5%', '13.5%'],
+            ['魯因城', '20.5%', '34.5%'],
+            ['高達德城', '85.5%', '28%'],
+            ['歐瑞城', '54%', '36.5%'],
+            ['亞丁城', '84%', '62%'],
+            ['古魯丁城', '14%', '66.5%'],
+            ['狄恩城', '34.5%', '66%'],
+            ['奇岩城', '57%', '66%'],
+            ['海因斯城', '68.5%', '88%'],
+          ].map(([name, left, top]) => (
+            <div class="pointer-events-none absolute w-[16%] min-w-16 -translate-x-1/2 -translate-y-1/2 text-center leading-tight" style={`left:${left};top:${top}`} data-map-label={name}>
+              <p class="font-display text-[11px] font-black tracking-[0.12em] text-[#2a2116] sm:text-sm md:text-base">{name}</p>
+              <p class="mt-0.5 text-[10px] tracking-[0.04em] text-[#3d2e1e] sm:text-xs md:text-sm" data-clan>讀取中</p>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+    <ul class="mt-5 flex flex-wrap gap-2" data-map-legend>
+      <li class="text-sm text-silver-500">讀取中…</li>
+    </ul>
+  </section>
 </Base>
