@@ -1,9 +1,37 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import { FEATURES } from '../data/features';
+import { withBase } from '../data/site';
 ---
-<Base title="特色系統">
-  <PageBanner title="特色系統" latin="FEATURES" />
-  <ComingSoon />
+<Base title="特色系統" description="懷舊天堂2芙蕾雅AI服的特色：兩千位 AI 冒險者、拍賣行、89 等、芙蕾雅副本與世界首領。">
+  <PageBanner title="特色系統" latin="FEATURES" lead="全新 AI 生態，經典熱血重燃。" />
+  <section class="mx-auto max-w-3xl px-5 pt-16 md:px-8">
+    <figure class="ice-card overflow-hidden rounded-sm" data-reveal>
+      <img
+        src={withBase('/assets/features-poster.jpg')}
+        alt="懷舊天堂2 芙蕾雅 AI 生態服"
+        width="768"
+        height="1024"
+        class="block h-auto w-full"
+      />
+    </figure>
+  </section>
+  <section class="mx-auto grid max-w-7xl gap-5 px-5 py-16 md:grid-cols-2 md:px-8 lg:grid-cols-3">
+    {FEATURES.map((f, i) => (
+      <article class="ice-card rounded-sm p-7" data-reveal style={`--reveal-delay:${(i % 3) * 90}ms`}>
+        <div class="flex items-baseline justify-between">
+          <span class="font-latin text-xs tracking-[0.3em] text-frost-400">{f.latin}</span>
+          <span class="font-latin text-3xl font-black text-frost-100/10">{f.no}</span>
+        </div>
+        <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.08em] text-frost-50">{f.title}</h2>
+        <p class="mt-3 text-[15px] leading-7 text-silver-400">{f.body}</p>
+        <ul class="mt-5 space-y-2 border-t border-frost-100/8 pt-5 text-sm text-silver-300">
+          {f.points.map((p) => (
+            <li class="flex gap-2"><span class="text-frost-400">❄</span>{p}</li>
+          ))}
+        </ul>
+      </article>
+    ))}
+  </section>
 </Base>
