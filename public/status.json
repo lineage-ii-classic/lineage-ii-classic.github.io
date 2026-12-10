@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-10T12:45:01+08:00",
+  "updated": "2026-12-10T13:45:01+08:00",
   "server": "online",
-  "online": 2088,
+  "online": 2091,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":true},
@@ -27,27 +27,27 @@
     ],
     "pvp": [
           {"name":"雄瘋","value":3814,"sub":""},
-          {"name":"之","value":3445,"sub":"屁眼"},
+          {"name":"之","value":3451,"sub":"屁眼"},
           {"name":"任我行","value":1217,"sub":"中国工商银行"},
           {"name":"閃身飛逝","value":488,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
           {"name":"雄哥","value":313,"sub":"歡樂"},
           {"name":"楊庫克","value":304,"sub":"輝煌時代"},
           {"name":"柳如嫣","value":260,"sub":"夢想家"},
-          {"name":"幸運紅燒肉","value":215,"sub":"屁眼"},
-          {"name":"殺手阿一","value":213,"sub":"酒盟"}
+          {"name":"狂戰士","value":242,"sub":"屁眼"},
+          {"name":"幸運紅燒肉","value":215,"sub":"屁眼"}
     ],
     "clan": [
-          {"name":"中国工商银行","value":40465,"sub":"Lv 11"},
-          {"name":"屁眼","value":30188,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7291,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":40470,"sub":"Lv 11"},
+          {"name":"屁眼","value":30331,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7299,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":2143,"sub":"Lv 11"},
+          {"name":"夢想家","value":2118,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"酒國天下","value":1788,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
-          {"name":"秘密基地","value":1108,"sub":"Lv 11"}
+          {"name":"秘密基地","value":977,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"任我行","value":89,"sub":"中国工商银行"},
@@ -58,7 +58,7 @@
           {"name":"殺手阿一","value":86,"sub":"酒盟"},
           {"name":"狂戰士","value":84,"sub":"屁眼"},
           {"name":"肛塞","value":84,"sub":"屁眼"},
-          {"name":"白夢妍","value":69,"sub":"夢想家"}
+          {"name":"白夢妍","value":72,"sub":"夢想家"}
     ]
   }
 }
