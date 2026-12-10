@@ -3,7 +3,7 @@ import Base from '../layouts/Base.astro';
 import Icon from '../components/Icon.astro';
 import { SITE, withBase } from '../data/site';
 import { FEATURES } from '../data/features';
-import { SPONSOR_TIERS } from '../data/sponsor';
+import { SCREENS } from '../data/screens';
 
 const rankTabs = [
   { key: 'level', label: '等級' },
@@ -146,29 +146,22 @@ const rankTabs = [
 
   <div class="frost-divider mx-auto max-w-5xl"></div>
 
-  <!-- ═════ 贊助 ═════ -->
+  <!-- ═════ 遊戲畫面 ═════ -->
   <section class="relative mx-auto max-w-7xl px-5 py-24 md:px-8 md:py-32">
     <div class="max-w-2xl" data-reveal>
-      <p class="eyebrow">SPONSOR</p>
-      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">贊助方案</h2>
-      <p class="mt-5 leading-8 text-silver-400">五個階級，採補差額升級制度。</p>
+      <p class="eyebrow">SCREENS</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">遊戲畫面</h2>
+      <p class="mt-5 leading-8 text-silver-400">攻城、打王與城下集結。</p>
     </div>
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
-      {SPONSOR_TIERS.map((t, i) => (
-        <a
-          href={withBase('/sponsor')}
-          class:list={['ice-card block rounded-sm p-6', t.highlight && 'border-gold-400/40']}
-          data-reveal
-          style={`--reveal-delay:${i * 70}ms`}
-        >
-          <p class:list={['font-display text-lg font-bold tracking-[0.12em]', t.highlight ? 'text-gold-300' : 'text-frost-100']}>{t.name}</p>
-          <p class="mt-3 font-latin text-2xl font-bold text-frost-50 tabular-nums">NT${t.price.toLocaleString('en-US')}</p>
-          <p class="mt-4 text-sm leading-6 text-silver-400">{t.weapon[0]}</p>
+      {SCREENS.map((shot, i) => (
+        <a href={withBase('/sponsor')} class="ice-card block overflow-hidden rounded-sm" data-reveal style={`--reveal-delay:${(i % 5) * 60}ms`}>
+          <img src={withBase(shot.src)} alt={shot.alt} class="aspect-[16/10] w-full object-cover" />
         </a>
       ))}
     </div>
     <div class="mt-10 text-center" data-reveal>
-      <a href={withBase('/sponsor')} class="btn btn-line rounded-sm px-6 py-3 text-sm tracking-[0.16em]">看完整明細 <Icon name="arrow" /></a>
+      <a href={withBase('/sponsor')} class="btn btn-line rounded-sm px-6 py-3 text-sm tracking-[0.16em]">看全部畫面 <Icon name="arrow" /></a>
     </div>
   </section>
 
