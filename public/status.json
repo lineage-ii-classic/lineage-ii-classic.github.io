@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-11T14:45:02+08:00",
+  "updated": "2026-12-11T15:45:02+08:00",
   "server": "online",
-  "online": 2078,
+  "online": 2077,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":true},
@@ -17,8 +17,8 @@
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
-          {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"之","value":89,"sub":"屁眼"},
+          {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":88,"sub":"夢想家"},
           {"name":"君莫笑","value":88,"sub":"中国工商银行"},
@@ -27,22 +27,22 @@
     ],
     "pvp": [
           {"name":"雄瘋","value":3816,"sub":""},
-          {"name":"之","value":3527,"sub":"屁眼"},
+          {"name":"之","value":3529,"sub":"屁眼"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"閃身飛逝","value":488,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
           {"name":"雄哥","value":313,"sub":"歡樂"},
+          {"name":"狂戰士","value":305,"sub":"屁眼"},
           {"name":"楊庫克","value":304,"sub":"輝煌時代"},
-          {"name":"狂戰士","value":296,"sub":"屁眼"},
           {"name":"柳如嫣","value":260,"sub":"夢想家"},
           {"name":"幸運紅燒肉","value":215,"sub":"屁眼"}
     ],
     "clan": [
           {"name":"中国工商银行","value":40587,"sub":"Lv 11"},
-          {"name":"屁眼","value":31434,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7356,"sub":"Lv 11"},
+          {"name":"屁眼","value":31441,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7358,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":2568,"sub":"Lv 11"},
+          {"name":"夢想家","value":2559,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"酒國天下","value":1788,"sub":"Lv 11"},
@@ -51,14 +51,14 @@
     ],
     "hero": [
           {"name":"任我行","value":89,"sub":"中国工商银行"},
-          {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"之","value":89,"sub":"屁眼"},
+          {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"殺手阿一","value":86,"sub":"酒盟"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"狂戰士","value":85,"sub":"屁眼"},
-          {"name":"白夢妍","value":81,"sub":"夢想家"}
+          {"name":"白夢妍","value":82,"sub":"夢想家"}
     ]
   },
   "castles": [
