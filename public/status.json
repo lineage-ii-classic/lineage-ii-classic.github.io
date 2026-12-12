@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-12T08:45:02+08:00",
+  "updated": "2026-12-12T09:45:02+08:00",
   "server": "online",
-  "online": 2086,
+  "online": 2090,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":true},
@@ -32,17 +32,17 @@
           {"name":"閃身飛逝","value":488,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
           {"name":"楊庫克","value":377,"sub":"輝煌時代"},
-          {"name":"狂戰士","value":337,"sub":"屁眼"},
+          {"name":"狂戰士","value":338,"sub":"屁眼"},
           {"name":"雄哥","value":315,"sub":"歡樂"},
           {"name":"柳如嫣","value":304,"sub":"夢想家"},
-          {"name":"幸運紅燒肉","value":272,"sub":"屁眼"}
+          {"name":"幸運紅燒肉","value":273,"sub":"屁眼"}
     ],
     "clan": [
-          {"name":"中国工商银行","value":40642,"sub":"Lv 11"},
-          {"name":"屁眼","value":32259,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7407,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":40645,"sub":"Lv 11"},
+          {"name":"屁眼","value":32260,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7408,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":3037,"sub":"Lv 11"},
+          {"name":"夢想家","value":3032,"sub":"Lv 11"},
           {"name":"酒盟","value":2160,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
