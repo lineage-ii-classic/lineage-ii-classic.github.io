@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13T15:45:02+08:00",
-  "server": "offline",
-  "online": 0,
+  "updated": "2026-12-13T16:45:03+08:00",
+  "server": "online",
+  "online": 2040,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -15,9 +15,9 @@
   "ranks": {
     "level": [
           {"name":"之","value":89,"sub":"屁眼"},
-          {"name":"雄瘋","value":89,"sub":"歡樂"},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
+          {"name":"雄瘋","value":89,"sub":"歡樂"},
           {"name":"98K","value":89,"sub":"夢想家"},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
@@ -30,7 +30,7 @@
           {"name":"雄瘋","value":3856,"sub":"歡樂"},
           {"name":"貓王","value":1511,"sub":"屁眼"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
-          {"name":"幸運紅燒肉","value":629,"sub":"屁眼"},
+          {"name":"幸運紅燒肉","value":630,"sub":"屁眼"},
           {"name":"閃身飛逝","value":495,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
           {"name":"楊庫克","value":381,"sub":"輝煌時代"},
@@ -38,15 +38,15 @@
           {"name":"柳如嫣","value":304,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"中国工商银行","value":40854,"sub":"Lv 11"},
-          {"name":"屁眼","value":33206,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":41108,"sub":"Lv 11"},
+          {"name":"屁眼","value":35078,"sub":"Lv 11"},
           {"name":"酒盟","value":12360,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7586,"sub":"Lv 11"},
-          {"name":"夢想家","value":3359,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8061,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"酒國天下","value":1628,"sub":"Lv 11"},
+          {"name":"酒國天下","value":1625,"sub":"Lv 11"},
+          {"name":"夢想家","value":1537,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"}
     ],
     "hero": [
@@ -54,8 +54,8 @@
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
-          {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"貓王","value":87,"sub":"屁眼"},
+          {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"殺手阿一","value":87,"sub":"酒盟"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":84,"sub":"夢想家"}
@@ -69,7 +69,7 @@
     {"name":"亞丁城","clan":"輝煌時代","ally":"再造輝煌"},
     {"name":"海因斯城","clan":"離譜的家","ally":"孤兒院"},
     {"name":"高達德城","clan":"風雲天下","ally":"皇家聯軍"},
-    {"name":"魯因城","clan":"中国工商银行","ally":"灵魂禁军军团"},
+    {"name":"魯因城","clan":"天下","ally":"王朝大隊"},
     {"name":"修加特城","clan":"風雲","ally":"死亡聯盟"}
   ]
 }
