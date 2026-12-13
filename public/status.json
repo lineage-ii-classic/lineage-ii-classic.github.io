@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13T23:45:02+08:00",
+  "updated": "2026-12-14T00:45:01+08:00",
   "server": "online",
-  "online": 2095,
+  "online": 2094,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -26,28 +26,28 @@
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"}
     ],
     "pvp": [
-          {"name":"之","value":4342,"sub":"屁眼"},
+          {"name":"之","value":4344,"sub":"屁眼"},
           {"name":"雄瘋","value":3888,"sub":""},
           {"name":"貓王","value":1513,"sub":"屁眼"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
-          {"name":"幸運紅燒肉","value":632,"sub":"屁眼"},
+          {"name":"幸運紅燒肉","value":637,"sub":"屁眼"},
           {"name":"閃身飛逝","value":495,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
-          {"name":"楊庫克","value":383,"sub":"輝煌時代"},
+          {"name":"楊庫克","value":391,"sub":"輝煌時代"},
           {"name":"雄哥","value":315,"sub":"歡樂"},
           {"name":"柳如嫣","value":304,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"屁眼","value":38485,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38438,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12134,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8445,"sub":"Lv 11"},
-          {"name":"離譜的家","value":3050,"sub":"Lv 11"},
+          {"name":"屁眼","value":38496,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38465,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12111,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8467,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"夢想家","value":1590,"sub":"Lv 11"},
+          {"name":"夢想家","value":1585,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
-          {"name":"少年歌行","value":1210,"sub":"Lv 11"}
+          {"name":"少年歌行","value":1210,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":154,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"之","value":89,"sub":"屁眼"},
@@ -58,7 +58,7 @@
           {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":84,"sub":"夢想家"},
-          {"name":"殺手阿一","value":61,"sub":"戰神修羅"}
+          {"name":"殺手阿一","value":66,"sub":"戰神修羅"}
     ]
   },
   "castles": [
@@ -67,7 +67,7 @@
     {"name":"奇岩城","clan":"滅世之刃","ally":"飆悍"},
     {"name":"歐瑞城","clan":"流域王朝","ally":"王朝大隊"},
     {"name":"亞丁城","clan":"輝煌時代","ally":"再造輝煌"},
-    {"name":"海因斯城","clan":"離譜的家","ally":"孤兒院"},
+    {"name":"海因斯城","clan":"皇族","ally":"皇家聯軍"},
     {"name":"高達德城","clan":"風雲天下","ally":"皇家聯軍"},
     {"name":"魯因城","clan":"屁眼","ally":"灵魂禁军军团"},
     {"name":"修加特城","clan":"風雲","ally":"死亡聯盟"}
