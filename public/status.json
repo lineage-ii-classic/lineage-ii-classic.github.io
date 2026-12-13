@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13T22:45:02+08:00",
+  "updated": "2026-12-13T23:45:02+08:00",
   "server": "online",
-  "online": 2089,
+  "online": 2095,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -14,8 +14,8 @@
   ],
   "ranks": {
     "level": [
-          {"name":"雄瘋","value":89,"sub":""},
           {"name":"之","value":89,"sub":"屁眼"},
+          {"name":"雄瘋","value":89,"sub":""},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":89,"sub":"夢想家"},
@@ -26,7 +26,7 @@
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"}
     ],
     "pvp": [
-          {"name":"之","value":4310,"sub":"屁眼"},
+          {"name":"之","value":4342,"sub":"屁眼"},
           {"name":"雄瘋","value":3888,"sub":""},
           {"name":"貓王","value":1513,"sub":"屁眼"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
@@ -38,14 +38,14 @@
           {"name":"柳如嫣","value":304,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"屁眼","value":38475,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38429,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12135,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8436,"sub":"Lv 11"},
+          {"name":"屁眼","value":38485,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38438,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12134,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8445,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"夢想家","value":1594,"sub":"Lv 11"},
+          {"name":"夢想家","value":1590,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
           {"name":"少年歌行","value":1210,"sub":"Lv 11"}
     ],
@@ -58,7 +58,7 @@
           {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":84,"sub":"夢想家"},
-          {"name":"殺手阿一","value":56,"sub":"戰神修羅"}
+          {"name":"殺手阿一","value":61,"sub":"戰神修羅"}
     ]
   },
   "castles": [
