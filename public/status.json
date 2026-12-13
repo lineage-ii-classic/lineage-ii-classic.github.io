@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13T09:45:04+08:00",
+  "updated": "2026-12-13T10:45:02+08:00",
   "server": "online",
-  "online": 2086,
+  "online": 2088,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -26,9 +26,9 @@
           {"name":"法王","value":88,"sub":"凌云阁"}
     ],
     "pvp": [
-          {"name":"之","value":4247,"sub":"屁眼"},
+          {"name":"之","value":4269,"sub":"屁眼"},
           {"name":"雄瘋","value":3856,"sub":"歡樂"},
-          {"name":"貓王","value":1495,"sub":"屁眼"},
+          {"name":"貓王","value":1498,"sub":"屁眼"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"幸運紅燒肉","value":627,"sub":"屁眼"},
           {"name":"閃身飛逝","value":495,"sub":"夢想家"},
@@ -38,15 +38,15 @@
           {"name":"柳如嫣","value":304,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"中国工商银行","value":40803,"sub":"Lv 11"},
-          {"name":"屁眼","value":33186,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":40816,"sub":"Lv 11"},
+          {"name":"屁眼","value":33191,"sub":"Lv 11"},
           {"name":"酒盟","value":12360,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7540,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7551,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":2783,"sub":"Lv 11"},
+          {"name":"夢想家","value":2762,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"酒國天下","value":1671,"sub":"Lv 11"},
+          {"name":"酒國天下","value":1663,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"}
     ],
     "hero": [
@@ -56,7 +56,7 @@
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"殺手阿一","value":87,"sub":"酒盟"},
-          {"name":"貓王","value":86,"sub":"屁眼"},
+          {"name":"貓王","value":87,"sub":"屁眼"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":84,"sub":"夢想家"}
     ]
