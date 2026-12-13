@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-14T04:45:01+08:00",
+  "updated": "2026-12-14T05:45:01+08:00",
   "server": "online",
-  "online": 2077,
+  "online": 2073,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -39,15 +39,15 @@
     ],
     "clan": [
           {"name":"屁眼","value":38482,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38351,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12175,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8386,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38360,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12163,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8393,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"夢想家","value":1580,"sub":"Lv 11"},
+          {"name":"夢想家","value":1579,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
           {"name":"少年歌行","value":1210,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":406,"sub":"Lv 11"}
+          {"name":"輝煌時代","value":403,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"之","value":89,"sub":"屁眼"},
@@ -58,7 +58,7 @@
           {"name":"麻雀","value":87,"sub":"屁眼"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":84,"sub":"夢想家"},
-          {"name":"殺手阿一","value":74,"sub":"戰神修羅"}
+          {"name":"殺手阿一","value":76,"sub":"戰神修羅"}
     ]
   },
   "castles": [
