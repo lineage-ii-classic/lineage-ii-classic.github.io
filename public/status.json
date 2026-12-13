@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-13T12:45:02+08:00",
+  "updated": "2026-12-13T13:45:02+08:00",
   "server": "online",
-  "online": 2091,
+  "online": 2095,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -38,15 +38,15 @@
           {"name":"柳如嫣","value":304,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"中国工商银行","value":40833,"sub":"Lv 11"},
-          {"name":"屁眼","value":33205,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":40836,"sub":"Lv 11"},
+          {"name":"屁眼","value":33207,"sub":"Lv 11"},
           {"name":"酒盟","value":12360,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7569,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7570,"sub":"Lv 11"},
           {"name":"離譜的家","value":3050,"sub":"Lv 11"},
-          {"name":"夢想家","value":2723,"sub":"Lv 11"},
+          {"name":"夢想家","value":2718,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"酒國天下","value":1653,"sub":"Lv 11"},
+          {"name":"酒國天下","value":1652,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"}
     ],
     "hero": [
@@ -55,8 +55,8 @@
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"麻雀","value":87,"sub":"屁眼"},
-          {"name":"殺手阿一","value":87,"sub":"酒盟"},
           {"name":"貓王","value":87,"sub":"屁眼"},
+          {"name":"殺手阿一","value":87,"sub":"酒盟"},
           {"name":"肛塞","value":85,"sub":"屁眼"},
           {"name":"白夢妍","value":84,"sub":"夢想家"}
     ]
