@@ -236,7 +236,13 @@ tabs.forEach((btn) =>
   }),
 );
 
-const FACTION_COLORS = ['#f4c7a4', '#8fd0c4', '#f0a8b4', '#a8c4f0', '#f6e27a', '#b7d39a', '#d7b3e8', '#f7b27a', '#c9b7f0'];
+const ADEN_SIDE = '亞丁聯軍';
+const RUNE_SIDE = '魯因聯軍';
+const ALLIANCE_COLOR: Record<string, string> = {
+  [ADEN_SIDE]: '#7eb6f2',
+  [RUNE_SIDE]: '#ef8080',
+};
+const FACTION_COLORS = ['#f6e27a', '#8fd0c4', '#b7d39a', '#d7b3e8', '#f4c7a4', '#f7b27a', '#c9b7f0'];
 const VACANT_FILL = '#e4d0a4';
 const TOUCHES: Record<string, string[]> = {
   古魯丁城: ['狄恩城', '魯因城'],
@@ -250,11 +256,49 @@ const TOUCHES: Record<string, string[]> = {
   修加特城: ['魯因城', '歐瑞城', '高達德城'],
 };
 
-function factionKey(row: CastleRow | undefined) {
+function rosterClans(side: string) {
+  const ul = document.querySelector<HTMLElement>(`[data-roster="${side}"]`);
+  if (!ul) return [];
+  return [...ul.querySelectorAll('li')]
+    .filter((li) => !li.hasAttribute('data-lord'))
+    .map((li) => (li.textContent || '').trim())
+    .filter(Boolean);
+}
+
+function allianceOf(row: CastleRow | undefined) {
   if (!row) return '';
   const clan = row.clan?.trim() ?? '';
   if (!clan || clan === '無主') return '';
-  return row.ally?.trim() || clan;
+  if (row.name === '亞丁城') return ADEN_SIDE;
+  if (row.name === '魯因城') return RUNE_SIDE;
+  if (rosterClans(ADEN_SIDE).includes(clan)) return ADEN_SIDE;
+  if (rosterClans(RUNE_SIDE).includes(clan)) return RUNE_SIDE;
+  return '';
+}
+
+function factionKey(row: CastleRow | undefined) {
+  if (!row) return '';
+  const alliance = allianceOf(row);
+  if (alliance) return alliance;
+  const clan = row.clan?.trim() ?? '';
+  if (!clan || clan === '無主') return '';
+  return clan;
+}
+
+function syncRoster(side: string, castleName: string, list: CastleRow[]) {
+  const ul = document.querySelector<HTMLElement>(`[data-roster="${side}"]`);
+  if (!ul) return;
+  ul.querySelectorAll('[data-lord]').forEach((el) => el.remove());
+  const row = list.find((item) => item.name === castleName);
+  const clan = row?.clan?.trim() ?? '';
+  if (!clan || clan === '無主') return;
+  const names = [...ul.querySelectorAll('li')].map((li) => (li.textContent || '').trim());
+  if (names.includes(clan)) return;
+  const li = document.createElement('li');
+  li.dataset.lord = castleName;
+  li.className = 'rounded-sm border border-frost-100/15 bg-night-950/70 px-3 py-3 text-center tracking-[0.08em] text-frost-50';
+  li.textContent = clan;
+  ul.append(li);
 }
 
 function assignFactionColors(list: CastleRow[]) {
@@ -277,6 +321,11 @@ function assignFactionColors(list: CastleRow[]) {
         if (otherColor) banned.add(otherColor);
       }
     }
+    if (ALLIANCE_COLOR[key]) {
+      colors.set(key, ALLIANCE_COLOR[key]);
+      used.add(ALLIANCE_COLOR[key]);
+      continue;
+    }
     const chosen =
       FACTION_COLORS.find((color) => !banned.has(color) && !used.has(color)) ??
       FACTION_COLORS.find((color) => !banned.has(color)) ??
@@ -291,13 +340,17 @@ function renderMap(list: CastleRow[] | undefined) {
   const root = $('[data-world-map]');
   if (!root) return;
   const legend = document.querySelector<HTMLElement>('[data-map-legend]');
-  const byName = new Map((list ?? []).map((row) => [row.name, row]));
-  const colors = assignFactionColors(list ?? []);
+  const rows = list ?? [];
+  syncRoster(ADEN_SIDE, '亞丁城', rows);
+  syncRoster(RUNE_SIDE, '魯因城', rows);
+  const byName = new Map(rows.map((row) => [row.name, row]));
+  const colors = assignFactionColors(rows);
   root.querySelectorAll<SVGPathElement>('[data-territory]').forEach((path) => {
     const row = byName.get(path.dataset.territory ?? '');
     const key = factionKey(row);
     path.setAttribute('fill', key ? colors.get(key)! : VACANT_FILL);
-    const parts = [row?.name, row?.clan?.trim() || '無主', row?.ally?.trim()].filter(Boolean);
+    const alliance = allianceOf(row);
+    const parts = [row?.name, row?.clan?.trim() || '無主', alliance || row?.ally?.trim()].filter(Boolean);
     path.setAttribute('aria-label', row ? parts.join('，') : '尚未接上');
   });
   root.querySelectorAll<HTMLElement>('[data-map-label]').forEach((el) => {
@@ -315,12 +368,17 @@ function renderMap(list: CastleRow[] | undefined) {
     legend.append(li);
     return;
   }
-  const seen = new Set<string>();
+  const buckets: string[] = [];
+  for (const side of [ADEN_SIDE, RUNE_SIDE]) {
+    if (list.some((row) => factionKey(row) === side)) buckets.push(side);
+  }
   for (const row of list) {
-    const key = factionKey(row);
-    const bucket = key || '無主';
-    if (seen.has(bucket)) continue;
-    seen.add(bucket);
+    const key = factionKey(row) || '無主';
+    if (!buckets.includes(key)) buckets.push(key);
+  }
+  for (const bucket of buckets) {
+    const row = list.find((item) => (factionKey(item) || '無主') === bucket);
+    const key = row ? factionKey(row) : '';
     const castles = list.filter((item) => (factionKey(item) || '無主') === bucket).map((item) => item.name);
     const li = document.createElement('li');
     li.className = 'flex items-center gap-2 rounded-sm border border-[#5c4632]/25 bg-[#f6ead2]/90 px-3 py-2 text-[#2a2116]';
