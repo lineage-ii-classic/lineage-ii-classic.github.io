@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-15T03:45:02+08:00",
+  "updated": "2026-12-15T04:45:01+08:00",
   "server": "online",
-  "online": 2070,
+  "online": 2072,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -26,10 +26,10 @@
           {"name":"君莫笑","value":88,"sub":"中国工商银行"}
     ],
     "pvp": [
-          {"name":"之","value":4984,"sub":"屁眼"},
+          {"name":"之","value":4985,"sub":"屁眼"},
           {"name":"雄瘋","value":3888,"sub":""},
+          {"name":"貓王","value":2014,"sub":"屁眼"},
           {"name":"楊庫克","value":1528,"sub":"輝煌時代"},
-          {"name":"貓王","value":1514,"sub":"屁眼"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"小悠","value":673,"sub":"輝煌時代"},
           {"name":"幸運紅燒肉","value":637,"sub":"屁眼"},
@@ -38,16 +38,16 @@
           {"name":"雄哥","value":315,"sub":"歡樂"}
     ],
     "clan": [
-          {"name":"屁眼","value":38384,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38286,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12029,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8413,"sub":"Lv 11"},
+          {"name":"屁眼","value":38394,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38291,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12019,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8412,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"夢想家","value":1427,"sub":"Lv 11"},
+          {"name":"夢想家","value":1425,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
           {"name":"少年歌行","value":1210,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":841,"sub":"Lv 11"}
+          {"name":"輝煌時代","value":839,"sub":"Lv 11"}
     ],
     "hero": [
       
