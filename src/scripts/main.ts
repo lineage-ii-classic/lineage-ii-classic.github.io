@@ -242,6 +242,8 @@ const ALLIANCE_COLOR: Record<string, string> = {
   [ADEN_SIDE]: '#7eb6f2',
   [RUNE_SIDE]: '#ef8080',
 };
+const MIX_FILL = 'url(#alliance-mix)';
+const MIX_SWATCH = 'repeating-linear-gradient(135deg, #ef8080 0 4px, #7eb6f2 4px 8px)';
 const FACTION_COLORS = ['#f6e27a', '#8fd0c4', '#b7d39a', '#d7b3e8', '#f4c7a4', '#f7b27a', '#c9b7f0'];
 const VACANT_FILL = '#e4d0a4';
 const TOUCHES: Record<string, string[]> = {
@@ -285,6 +287,18 @@ function factionKey(row: CastleRow | undefined) {
   return clan;
 }
 
+function capitalsShareAlly(list: CastleRow[]) {
+  const aden = list.find((row) => row.name === '亞丁城');
+  const rune = list.find((row) => row.name === '魯因城');
+  const adenAlly = aden?.ally?.trim() ?? '';
+  const runeAlly = rune?.ally?.trim() ?? '';
+  const adenClan = aden?.clan?.trim() ?? '';
+  const runeClan = rune?.clan?.trim() ?? '';
+  if (!adenAlly || !runeAlly || adenAlly !== runeAlly) return '';
+  if (!adenClan || adenClan === '無主' || !runeClan || runeClan === '無主') return '';
+  return adenAlly;
+}
+
 function syncRoster(side: string, castleName: string, list: CastleRow[]) {
   const ul = document.querySelector<HTMLElement>(`[data-roster="${side}"]`);
   if (!ul) return;
@@ -322,8 +336,9 @@ function assignFactionColors(list: CastleRow[]) {
       }
     }
     if (ALLIANCE_COLOR[key]) {
-      colors.set(key, ALLIANCE_COLOR[key]);
-      used.add(ALLIANCE_COLOR[key]);
+      const fill = capitalsShareAlly(list) ? MIX_FILL : ALLIANCE_COLOR[key];
+      colors.set(key, fill);
+      used.add(fill);
       continue;
     }
     const chosen =
@@ -344,13 +359,14 @@ function renderMap(list: CastleRow[] | undefined) {
   syncRoster(ADEN_SIDE, '亞丁城', rows);
   syncRoster(RUNE_SIDE, '魯因城', rows);
   const byName = new Map(rows.map((row) => [row.name, row]));
+  const sharedAlly = capitalsShareAlly(rows);
   const colors = assignFactionColors(rows);
   root.querySelectorAll<SVGPathElement>('[data-territory]').forEach((path) => {
     const row = byName.get(path.dataset.territory ?? '');
     const key = factionKey(row);
     path.setAttribute('fill', key ? colors.get(key)! : VACANT_FILL);
     const alliance = allianceOf(row);
-    const parts = [row?.name, row?.clan?.trim() || '無主', alliance || row?.ally?.trim()].filter(Boolean);
+    const parts = [row?.name, row?.clan?.trim() || '無主', sharedAlly && alliance ? '紅藍相間' : alliance || row?.ally?.trim()].filter(Boolean);
     path.setAttribute('aria-label', row ? parts.join('，') : '尚未接上');
   });
   root.querySelectorAll<HTMLElement>('[data-map-label]').forEach((el) => {
@@ -368,31 +384,42 @@ function renderMap(list: CastleRow[] | undefined) {
     legend.append(li);
     return;
   }
+  const shared = sharedAlly;
   const buckets: string[] = [];
-  for (const side of [ADEN_SIDE, RUNE_SIDE]) {
-    if (list.some((row) => factionKey(row) === side)) buckets.push(side);
+  if (!shared) {
+    for (const side of [ADEN_SIDE, RUNE_SIDE]) {
+      if (list.some((row) => factionKey(row) === side)) buckets.push(side);
+    }
   }
   for (const row of list) {
     const key = factionKey(row) || '無主';
+    if (shared && (key === ADEN_SIDE || key === RUNE_SIDE)) continue;
     if (!buckets.includes(key)) buckets.push(key);
   }
-  for (const bucket of buckets) {
-    const row = list.find((item) => (factionKey(item) || '無主') === bucket);
-    const key = row ? factionKey(row) : '';
-    const castles = list.filter((item) => (factionKey(item) || '無主') === bucket).map((item) => item.name);
+  const paintLegend = (label: string, fill: string, castles: string[], stripe: boolean) => {
     const li = document.createElement('li');
     li.className = 'flex items-center gap-2 rounded-sm border border-[#5c4632]/25 bg-[#f6ead2]/90 px-3 py-2 text-[#2a2116]';
     const swatch = document.createElement('span');
     swatch.className = 'h-3.5 w-3.5 shrink-0 rounded-[2px] border border-[#5c4632]/40';
-    swatch.style.background = key ? colors.get(key)! : VACANT_FILL;
+    swatch.style.background = stripe ? MIX_SWATCH : fill;
     const name = document.createElement('span');
     name.className = 'font-display tracking-[0.08em]';
-    name.textContent = bucket;
+    name.textContent = label;
     const where = document.createElement('span');
     where.className = 'text-xs tracking-normal text-[#5c4632]';
     where.textContent = castles.join('、');
     li.append(swatch, name, where);
     legend.append(li);
+  };
+  if (shared) {
+    const castles = list.filter((row) => factionKey(row) === ADEN_SIDE || factionKey(row) === RUNE_SIDE).map((row) => row.name);
+    if (castles.length) paintLegend(`亞丁聯軍、魯因聯軍（${shared}）`, MIX_FILL, castles, true);
+  }
+  for (const bucket of buckets) {
+    const row = list.find((item) => (factionKey(item) || '無主') === bucket);
+    const key = row ? factionKey(row) : '';
+    const castles = list.filter((item) => (factionKey(item) || '無主') === bucket).map((item) => item.name);
+    paintLegend(bucket, key ? colors.get(key)! : VACANT_FILL, castles, false);
   }
 }
 
