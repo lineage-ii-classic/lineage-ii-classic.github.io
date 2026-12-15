@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-15T23:45:02+08:00",
+  "updated": "2026-12-16T00:45:02+08:00",
   "server": "online",
-  "online": 2091,
+  "online": 2088,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -26,32 +26,33 @@
           {"name":"君莫笑","value":88,"sub":"中国工商银行"}
     ],
     "pvp": [
-          {"name":"之","value":4991,"sub":"前列腺組織"},
+          {"name":"之","value":5030,"sub":"前列腺組織"},
           {"name":"雄瘋","value":3891,"sub":"歡樂"},
           {"name":"貓王","value":3551,"sub":"前列腺組織"},
-          {"name":"楊庫克","value":1528,"sub":"輝煌時代"},
+          {"name":"楊庫克","value":1530,"sub":"輝煌時代"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"幸運紅燒肉","value":685,"sub":"前列腺組織"},
-          {"name":"小悠","value":677,"sub":"輝煌時代"},
+          {"name":"小悠","value":678,"sub":"輝煌時代"},
           {"name":"閃身飛逝","value":495,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
           {"name":"雄哥","value":315,"sub":"歡樂"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":58265,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38307,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12987,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":58285,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38322,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12981,"sub":"Lv 11"},
           {"name":"凌云阁","value":8429,"sub":"Lv 11"},
-          {"name":"夢想家","value":2098,"sub":"Lv 11"},
+          {"name":"夢想家","value":2081,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":1772,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
-          {"name":"少年歌行","value":1210,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":784,"sub":"Lv 11"}
+          {"name":"少年歌行","value":1210,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"雄瘋","value":89,"sub":"歡樂"},
+          {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"殺手阿一","value":85,"sub":"戰神修羅"}
     ]
   },
