@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-15T19:45:02+08:00",
+  "updated": "2026-12-15T20:45:02+08:00",
   "server": "online",
-  "online": 2094,
+  "online": 2100,
   "bosses": [
-    {"name":"巨蟻女王","alive":true},
+    {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
     {"name":"奧爾芬","alive":false},
     {"name":"巴溫","alive":true},
@@ -17,7 +17,7 @@
           {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
-          {"name":"雄瘋","value":89,"sub":""},
+          {"name":"雄瘋","value":89,"sub":"歡樂"},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"98K","value":89,"sub":"夢想家"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
@@ -27,8 +27,8 @@
     ],
     "pvp": [
           {"name":"之","value":4989,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":3888,"sub":""},
-          {"name":"貓王","value":3550,"sub":"前列腺組織"},
+          {"name":"雄瘋","value":3888,"sub":"歡樂"},
+          {"name":"貓王","value":3551,"sub":"前列腺組織"},
           {"name":"楊庫克","value":1528,"sub":"輝煌時代"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"小悠","value":674,"sub":"輝煌時代"},
@@ -38,21 +38,21 @@
           {"name":"雄哥","value":315,"sub":"歡樂"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":57480,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38300,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12989,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8422,"sub":"Lv 11"},
-          {"name":"夢想家","value":2141,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":57490,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38302,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12991,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8424,"sub":"Lv 11"},
+          {"name":"夢想家","value":2124,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
           {"name":"少年歌行","value":1210,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":788,"sub":"Lv 11"}
+          {"name":"輝煌時代","value":789,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"之","value":89,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":89,"sub":""},
-          {"name":"殺手阿一","value":82,"sub":"戰神修羅"}
+          {"name":"雄瘋","value":89,"sub":"歡樂"},
+          {"name":"殺手阿一","value":83,"sub":"戰神修羅"}
     ]
   },
   "castles": [
