@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-16T21:45:02+08:00",
+  "updated": "2026-12-16T22:45:02+08:00",
   "server": "online",
-  "online": 2099,
+  "online": 2103,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
-    {"name":"核心","alive":false},
-    {"name":"奧爾芬","alive":false},
+    {"name":"核心","alive":true},
+    {"name":"奧爾芬","alive":true},
     {"name":"巴溫","alive":true},
     {"name":"安塔瑞斯","alive":true},
     {"name":"巴拉卡斯","alive":true},
@@ -26,8 +26,8 @@
           {"name":"君莫笑","value":88,"sub":"中国工商银行"}
     ],
     "pvp": [
-          {"name":"之","value":5105,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":3932,"sub":"歡樂"},
+          {"name":"之","value":5106,"sub":"前列腺組織"},
+          {"name":"雄瘋","value":4673,"sub":"歡樂"},
           {"name":"貓王","value":3586,"sub":"前列腺組織"},
           {"name":"楊庫克","value":1541,"sub":"輝煌時代"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
@@ -38,14 +38,14 @@
           {"name":"雄哥","value":317,"sub":""}
     ],
     "clan": [
-          {"name":"前列腺組織","value":58334,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38320,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12930,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8451,"sub":"Lv 11"},
-          {"name":"夢想家","value":6772,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":58331,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38311,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12932,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8448,"sub":"Lv 11"},
+          {"name":"夢想家","value":6763,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":2585,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":1813,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
           {"name":"少年歌行","value":1210,"sub":"Lv 11"}
     ],
@@ -53,7 +53,7 @@
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"雄瘋","value":89,"sub":"歡樂"},
-          {"name":"殺手阿一","value":85,"sub":"戰神修羅"},
+          {"name":"殺手阿一","value":86,"sub":"戰神修羅"},
           {"name":"白夢妍","value":84,"sub":"夢想家"}
     ]
   },
