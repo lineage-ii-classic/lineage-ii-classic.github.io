@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-16T23:45:02+08:00",
+  "updated": "2026-12-17T00:45:03+08:00",
   "server": "online",
-  "online": 2103,
+  "online": 2108,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -19,7 +19,7 @@
           {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
-          {"name":"雄瘋","value":89,"sub":"歡樂"},
+          {"name":"雄瘋","value":89,"sub":""},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"},
@@ -27,23 +27,23 @@
     ],
     "pvp": [
           {"name":"之","value":5106,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":4794,"sub":"歡樂"},
+          {"name":"雄瘋","value":4848,"sub":""},
           {"name":"貓王","value":3586,"sub":"前列腺組織"},
           {"name":"楊庫克","value":1541,"sub":"輝煌時代"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"小悠","value":710,"sub":"輝煌時代"},
-          {"name":"幸運紅燒肉","value":692,"sub":"前列腺組織"},
+          {"name":"贔","value":706,"sub":"前列腺組織"},
           {"name":"閃身飛逝","value":495,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
           {"name":"雄哥","value":317,"sub":""}
     ],
     "clan": [
-          {"name":"前列腺組織","value":58329,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38308,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12941,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8453,"sub":"Lv 11"},
-          {"name":"夢想家","value":6752,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":2587,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":58338,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38291,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12961,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8448,"sub":"Lv 11"},
+          {"name":"夢想家","value":6742,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":2590,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
@@ -52,7 +52,7 @@
     "hero": [
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
-          {"name":"雄瘋","value":89,"sub":"歡樂"},
+          {"name":"雄瘋","value":89,"sub":""},
           {"name":"殺手阿一","value":86,"sub":"戰神修羅"},
           {"name":"白夢妍","value":84,"sub":"夢想家"}
     ]
