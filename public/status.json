@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-17T18:45:02+08:00",
+  "updated": "2026-12-17T19:45:02+08:00",
   "server": "online",
-  "online": 2102,
+  "online": 2107,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -35,15 +35,15 @@
           {"name":"小悠","value":710,"sub":"輝煌時代"},
           {"name":"閃身飛逝","value":495,"sub":"夢想家"},
           {"name":"法王","value":451,"sub":"凌云阁"},
-          {"name":"雄哥","value":332,"sub":""}
+          {"name":"雄哥","value":333,"sub":""}
     ],
     "clan": [
-          {"name":"前列腺組織","value":59148,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38313,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":12932,"sub":"Lv 11"},
-          {"name":"夢想家","value":9132,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":59152,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38318,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":12928,"sub":"Lv 11"},
+          {"name":"夢想家","value":9125,"sub":"Lv 11"},
           {"name":"凌云阁","value":8480,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":2566,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":2568,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
