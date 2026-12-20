@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-20T21:45:02+08:00",
+  "updated": "2026-12-20T22:45:02+08:00",
   "server": "online",
-  "online": 2107,
+  "online": 2093,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -9,24 +9,24 @@
     {"name":"巴溫","alive":true},
     {"name":"安塔瑞斯","alive":true},
     {"name":"巴拉卡斯","alive":true},
-    {"name":"林德拜爾","alive":true},
+    {"name":"林德拜爾","alive":false},
     {"name":"法利昂","alive":true}
   ],
   "ranks": {
     "level": [
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":89,"sub":"夢想家"},
-          {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"雄瘋","value":89,"sub":"夢想家"},
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"},
+          {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"任我行","value":89,"sub":"中国工商银行"},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"}
     ],
     "pvp": [
-          {"name":"之","value":10190,"sub":"前列腺組織"},
+          {"name":"之","value":10191,"sub":"前列腺組織"},
           {"name":"貓王","value":6851,"sub":"前列腺組織"},
           {"name":"雄瘋","value":4996,"sub":"夢想家"},
           {"name":"楊庫克","value":1885,"sub":"輝煌時代"},
@@ -38,12 +38,12 @@
           {"name":"法王","value":451,"sub":"凌云阁"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":118947,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38313,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":14420,"sub":"Lv 11"},
-          {"name":"夢想家","value":11923,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8548,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":4796,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":118951,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38310,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":14412,"sub":"Lv 11"},
+          {"name":"夢想家","value":11913,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8560,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":4801,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
