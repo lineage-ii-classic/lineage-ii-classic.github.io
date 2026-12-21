@@ -15,6 +15,20 @@ const rankTabs = [
 <Base>
   <!-- ═════ 主視覺 ═════ -->
   <section class="relative flex min-h-[100svh] items-center overflow-hidden pt-16 md:pt-[72px]">
+    <div class="hero-art absolute inset-0" aria-hidden="true">
+      <picture>
+        <source media="(max-width: 767px)" srcset={withBase('/assets/art/hero-dragon-m.webp')} />
+        <img
+          src={withBase('/assets/art/hero-gracia-1920.webp')}
+          srcset={`${withBase('/assets/art/hero-gracia-1280.webp')} 1280w, ${withBase('/assets/art/hero-gracia-1920.webp')} 1920w, ${withBase('/assets/art/hero-gracia-2560.webp')} 2560w`}
+          sizes="100vw"
+          alt=""
+          fetchpriority="high"
+          decoding="async"
+          class="h-full w-full object-cover object-[50%_40%]"
+        />
+      </picture>
+    </div>
     <div class="absolute inset-0" aria-hidden="true">
       <div class="absolute left-1/2 top-[38%] h-[70vmin] w-[70vmin] -translate-x-1/2 -translate-y-1/2 rounded-full bg-frost-500/10 blur-3xl"></div>
       <svg class="absolute left-1/2 top-[40%] h-[78vmin] w-[78vmin] -translate-x-1/2 -translate-y-1/2 text-frost-200/[0.07]" viewBox="0 0 200 200" fill="none" stroke="currentColor" stroke-width="0.6">
@@ -115,6 +129,10 @@ const rankTabs = [
   <div class="frost-divider mx-auto max-w-5xl"></div>
 
   <!-- ═════ 首領與排行 ═════ -->
+  <div class="relative overflow-hidden">
+  <div class="section-art" aria-hidden="true">
+    <img src={withBase('/assets/art/bg-valakas.webp')} alt="" loading="lazy" decoding="async" class="h-full w-full object-cover object-[50%_60%]" />
+  </div>
   <section class="relative mx-auto grid max-w-7xl gap-10 px-5 py-24 md:px-8 md:py-32 lg:grid-cols-[1fr_1.3fr]">
     <div data-reveal>
       <p class="eyebrow">WORLD BOSS</p>
@@ -143,6 +161,7 @@ const rankTabs = [
       </ol>
     </div>
   </section>
+  </div>
 
   <div class="frost-divider mx-auto max-w-5xl"></div>
 
@@ -156,7 +175,7 @@ const rankTabs = [
     <div class="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-5">
       {SCREENS.map((shot, i) => (
         <a href={withBase('/sponsor')} class="ice-card block overflow-hidden rounded-sm" data-reveal style={`--reveal-delay:${(i % 5) * 60}ms`}>
-          <img src={withBase(shot.src)} alt={shot.alt} class="aspect-[16/10] w-full object-cover" />
+          <img src={withBase(shot.src)} alt={shot.alt} width="1024" height="640" loading="lazy" decoding="async" class="aspect-[16/10] w-full object-cover" />
         </a>
       ))}
     </div>
@@ -168,6 +187,15 @@ const rankTabs = [
   <!-- ═════ 加入 ═════ -->
   <section class="relative mx-auto max-w-5xl px-5 pb-10 md:px-8">
     <div class="ice-card rounded-sm px-8 py-14 text-center md:px-16" data-reveal>
+      <img
+        src={withBase('/assets/art/freya.webp')}
+        alt="冰之女王芙蕾雅"
+        width="201"
+        height="180"
+        loading="lazy"
+        decoding="async"
+        class="mx-auto mb-8 h-32 w-32 rounded-full object-cover object-[60%_20%] ring-1 ring-frost-300/50 shadow-[0_0_48px_-6px_#6fb8ecaa] md:h-36 md:w-36"
+      />
       <h2 class="font-display text-3xl font-black tracking-[0.12em] text-frost-50 md:text-4xl">冰之女王等你歸來</h2>
       <p class="mx-auto mt-5 max-w-xl leading-8 text-silver-400">下載客戶端、建立帳號，三分鐘就能回到亞丁大陸。</p>
       <div class="mt-9 flex flex-wrap justify-center gap-4">

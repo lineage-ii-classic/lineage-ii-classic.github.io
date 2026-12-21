@@ -5,11 +5,11 @@ import { SCREENS } from '../data/screens';
 import { withBase } from '../data/site';
 ---
 <Base title="遊戲畫面" description="懷舊天堂2芙蕾雅AI服的遊戲畫面。">
-  <PageBanner title="遊戲畫面" latin="SCREENS" lead="攻城、打王與城下集結。" />
+  <PageBanner title="遊戲畫面" latin="SCREENS" lead="攻城、打王與城下集結。" image="/assets/art/banner-strategy.webp" position="center 35%" />
   <section class="mx-auto grid max-w-7xl gap-5 px-5 py-16 sm:grid-cols-2 md:px-8">
     {SCREENS.map((shot, i) => (
       <a href={withBase(shot.src)} target="_blank" rel="noopener noreferrer" class="ice-card block overflow-hidden rounded-sm" data-reveal style={`--reveal-delay:${(i % 2) * 80}ms`}>
-        <img src={withBase(shot.src)} alt={shot.alt} class="block h-auto w-full" />
+        <img src={withBase(shot.src)} alt={shot.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class="block h-auto w-full" />
       </a>
     ))}
   </section>

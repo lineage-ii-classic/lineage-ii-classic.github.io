@@ -146,6 +146,69 @@
     opacity: 1;
   }
 
+  /* 頁首原畫：右邊看得到圖，左邊標題處壓暗，底部淡進夜色 */
+  .banner-art img {
+    opacity: 0.75;
+    filter: saturate(0.9);
+  }
+  .banner-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, var(--color-night-950) 0%, #060a13d9 30%, #060a1366 62%, #060a1333 100%),
+      linear-gradient(180deg, #060a1366 0%, transparent 35%, var(--color-night-950) 100%);
+  }
+
+  /* 首頁主視覺原畫：整片壓深藍，中間留光給標題 */
+  .hero-art {
+    isolation: isolate;
+  }
+  .hero-art img {
+    filter: saturate(0.9);
+  }
+  .hero-art::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background:
+      radial-gradient(55% 45% at 50% 42%, #060a1380 0%, #060a1399 55%, #060a13cc 100%),
+      linear-gradient(180deg, #0a112059 0%, transparent 28%, transparent 62%, var(--color-night-950) 100%);
+  }
+  .hero-art::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    mix-blend-mode: color;
+    background: #1d4f7a;
+    opacity: 0.25;
+  }
+  /* 手機版的藍龍本身偏暗，遮罩放淡 */
+  @media (max-width: 767px) {
+    .hero-art img {
+      filter: saturate(1.1) brightness(1.25);
+    }
+    .hero-art::after {
+      background:
+        radial-gradient(80% 45% at 50% 40%, #060a1359 0%, #060a1380 60%, #060a13b3 100%),
+        linear-gradient(180deg, #0a112040 0%, transparent 30%, transparent 62%, var(--color-night-950) 100%);
+    }
+  }
+
+  /* 區塊底圖：上下淡出，不搶前面的字 */
+  .section-art {
+    pointer-events: none;
+    position: absolute;
+    inset: 0;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0%, #000 22%, #000 70%, transparent 100%);
+  }
+  .section-art img {
+    opacity: 0.22;
+    filter: saturate(0.9);
+  }
+
   .frost-divider {
     height: 1px;
     background: linear-gradient(90deg, transparent, #9fd0f455 20%, #ecd08a66 50%, #9fd0f455 80%, transparent);

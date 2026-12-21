@@ -1,12 +1,23 @@
 ---
+import { withBase } from '../data/site';
+
 interface Props {
   title: string;
   latin: string;
   lead?: string;
+  /** 頁首背景原畫（public 底下的路徑），沒給就是原本的純色頁首 */
+  image?: string;
+  /** 原畫裁切對齊，例如 'center 40%' */
+  position?: string;
 }
-const { title, latin, lead } = Astro.props;
+const { title, latin, lead, image, position = 'center' } = Astro.props;
 ---
 <section class="relative overflow-hidden pt-16 md:pt-[72px]">
+  {image && (
+    <div class="banner-art absolute inset-0" aria-hidden="true">
+      <img src={withBase(image)} alt="" decoding="async" class="h-full w-full object-cover" style={`object-position:${position}`} />
+    </div>
+  )}
   <div class="absolute inset-0 bg-gradient-to-b from-frost-600/10 via-transparent to-night-950" aria-hidden="true"></div>
   <p aria-hidden="true" class="outline-faint pointer-events-none absolute -bottom-[0.55em] right-[-0.03em] select-none whitespace-nowrap font-latin text-[clamp(4rem,9.5vw,8.5rem)] font-black leading-none">
     {latin}

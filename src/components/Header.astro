@@ -22,7 +22,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
             href={withBase(item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'block rounded-md px-3.5 py-2.5 text-[14px] tracking-[0.16em] transition-colors duration-300',
+              'block whitespace-nowrap rounded-md px-2.5 py-2.5 text-[14px] tracking-[0.1em] transition-colors duration-300 xl:px-3.5 xl:tracking-[0.16em]',
               isActive(item.href) ? 'text-frost-300' : 'text-silver-300 hover:text-frost-50',
             ]}
           >{item.label}</a>
@@ -36,7 +36,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
         target="_blank"
         rel="noopener noreferrer"
         aria-disabled={SITE.discord ? undefined : 'true'}
-        class="btn btn-line hidden rounded-sm px-4 py-2 text-[13px] tracking-[0.14em] sm:inline-flex"
+        class="btn btn-line hidden whitespace-nowrap rounded-sm px-4 py-2 text-[13px] tracking-[0.14em] sm:inline-flex"
       >
         <Icon name="discord" />
         {SITE.discord ? '立即加入' : 'Discord 即將公開'}
