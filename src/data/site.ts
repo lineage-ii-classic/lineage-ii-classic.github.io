@@ -8,7 +8,7 @@ export const SITE = {
   // 空字串的按鈕會顯示為「即將公開」
   discord: 'https://discord.gg/c53nzcQMEC',
   facebook: '',
-  download: 'https://drive.google.com/file/d/1lqLNa-exa3VL8HWZh9qXxKX1uR7xOuU9/view?usp=sharing',
+  download: 'https://drive.google.com/file/d/1mF75hdhrX4rb9B4bEuOX-dJPF3373OwJ/view?usp=sharing',
 };
 
 export const NAV = [
