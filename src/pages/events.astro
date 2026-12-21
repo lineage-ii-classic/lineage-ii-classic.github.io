@@ -1,9 +1,172 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
-import ComingSoon from '../components/ComingSoon.astro';
+import Icon from '../components/Icon.astro';
+import { withBase } from '../data/site';
+
+interface Weekly {
+  time: string;
+  title: string;
+  latin: string;
+  body: string;
+  join: string;
+  rewards: string[];
+}
+
+// 時間、獎勵照 gameserver/config/events/events.properties 和各活動腳本（12/21 查）
+const WEEKLY: Weekly[] = [
+  {
+    time: '21:00',
+    title: '團隊對抗',
+    latin: 'TEAM VS TEAM',
+    body: '紅藍兩隊對戰 20 分鐘，擊敗對手越多的隊伍獲勝。不限等級。',
+    join: '時間到會跳出詢問視窗，按「是」就報名。',
+    rewards: ['參加：騎士肩章 ×100', '獲勝隊伍：再得騎士肩章 ×1000，加隨機一件法國麵包武器（7 天）'],
+  },
+  {
+    time: '22:00',
+    title: '最後英雄',
+    latin: 'LAST HERO',
+    body: '個人混戰 20 分鐘，所有人互相攻擊，活到最後的就是英雄。不限等級。',
+    join: '時間到會跳出詢問視窗，按「是」就報名。',
+    rewards: ['參加：幸運貨幣 ×10', '每擊敗一人：幸運貨幣 ×1', '存活到最後：幸運貨幣 ×200'],
+  },
+  {
+    time: '23:00',
+    title: '奪旗戰',
+    latin: 'CAPTURE THE FLAG',
+    body: '兩隊搶對方的旗子，帶回自己陣地就贏，限時 20 分鐘。不限等級。',
+    join: '時間到會跳出詢問視窗，按「是」就報名。',
+    rewards: ['參加：幸運貨幣 ×20', '獲勝隊伍：每人隨機一把聖誕老人的武器'],
+  },
+  {
+    time: '00:00',
+    title: '隊伍對抗 GvG',
+    latin: 'GROUP VS GROUP',
+    body: '9 人隊伍報名，75 級以上，最多 10 隊。打寶箱、首領和擊敗對手都能得分，比賽 15 分鐘。',
+    join: '報名開放 5 分鐘：按 Alt+B 打開社群看板 →「活動」→「GVG」。',
+    rewards: ['參加：騎士肩章 ×200、名聲 200', '獲勝隊伍：合計騎士肩章 ×3200、名聲 3200'],
+  },
+];
+
+// 城堡攻城每 14 天一次（週日），領地戰在攻城後那個週六，也是 14 天一次。
+// 網站每小時跟著狀態資料重新建置，日期會自己往後推。
+const DAY = 86_400_000;
+const STEP = 14 * DAY;
+const CASTLE_ANCHOR = Date.UTC(2026, 11, 27, 8, 0); // 2026-12-27 16:00（台灣）
+const DOMINION_ANCHOR = Date.UTC(2027, 0, 2, 12, 0); // 2027-01-02 20:00（台灣）
+const now = Date.now();
+const nextOf = (anchor: number, lastsMs: number) => anchor + Math.ceil((now - lastsMs - anchor) / STEP) * STEP;
+const nextCastle = nextOf(CASTLE_ANCHOR, 8 * 3_600_000);
+const nextDominion = nextOf(DOMINION_ANCHOR, 2 * 3_600_000);
+const fmt = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: 'numeric', day: 'numeric', weekday: 'short' });
 ---
-<Base title="最新活動">
-  <PageBanner title="最新活動" latin="EVENTS" image="/assets/art/banner-strategy.webp" position="center 35%" />
-  <ComingSoon />
+<Base title="最新活動" description="懷舊天堂2芙蕾雅AI服活動時間：平日團隊對抗、最後英雄、奪旗戰、GvG，奧林匹亞，城堡攻城與領地戰。">
+  <PageBanner title="最新活動" latin="EVENTS" lead="平日每晚四場對戰活動，週末輪流攻城、領地戰。時間都是台灣時間。" image="/assets/art/banner-strategy.webp" position="center 35%" />
+
+  <section class="mx-auto max-w-5xl px-5 pt-20 md:px-8">
+    <article class="ice-card flex flex-col gap-6 rounded-sm p-7 md:flex-row md:items-center md:justify-between md:p-8" data-reveal>
+      <div>
+        <p class="font-latin text-xs tracking-[0.3em] text-frost-400">NEWS · 12/21</p>
+        <h2 class="mt-3 font-display text-xl font-bold tracking-[0.08em] text-frost-50 md:text-2xl">新版客戶端與登入器上線</h2>
+        <p class="mt-3 text-[15px] leading-7 text-silver-400">下載包換成新登入器：開啟時自動檢查檔案，還能看伺服器燈號。新玩家照加入教學安裝就好。</p>
+      </div>
+      <a href={withBase('/guide')} class="btn btn-line shrink-0 self-start rounded-sm px-6 py-3 text-sm tracking-[0.16em] md:self-center">加入教學 <Icon name="arrow" /></a>
+    </article>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-24">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">WEEKDAYS</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">平日對戰活動</h2>
+      <p class="mt-5 leading-8 text-silver-400">週一到週五每天四場，週六、週日休息，攻城進行中也不開。獎勵只發給真人玩家。</p>
+    </div>
+
+    <div class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-sm border border-frost-100/10 bg-frost-100/10 text-center sm:grid-cols-5" data-reveal>
+      <div class="bg-night-950/80 px-3 py-4">
+        <p class="font-latin text-lg font-bold text-frost-100 tabular-nums">18:00</p>
+        <p class="mt-1 text-xs tracking-[0.1em] text-silver-400">奧林匹亞開打</p>
+      </div>
+      {WEEKLY.map((w) => (
+        <div class="bg-night-950/80 px-3 py-4 last:col-span-2 sm:last:col-span-1">
+          <p class="font-latin text-lg font-bold text-frost-100 tabular-nums">{w.time}</p>
+          <p class="mt-1 text-xs tracking-[0.1em] text-silver-400">{w.title}</p>
+        </div>
+      ))}
+    </div>
+
+    <div class="mt-5 grid gap-5 md:grid-cols-2">
+      {WEEKLY.map((w, i) => (
+        <article class="ice-card flex flex-col rounded-sm p-7" data-reveal style={`--reveal-delay:${(i % 2) * 90}ms`}>
+          <div class="flex items-baseline justify-between gap-4">
+            <span class="font-latin text-xs tracking-[0.3em] text-frost-400">{w.latin}</span>
+            <span class="font-latin text-2xl font-black text-frost-100/30 tabular-nums">{w.time}</span>
+          </div>
+          <h3 class="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-frost-50">{w.title}</h3>
+          <p class="mt-3 text-[15px] leading-7 text-silver-400">{w.body}</p>
+          <p class="mt-2 text-[15px] leading-7 text-silver-400">{w.join}</p>
+          <ul class="mt-5 space-y-2 border-t border-frost-100/8 pt-5 text-sm text-silver-300">
+            {w.rewards.map((r) => (
+              <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>{r}</li>
+            ))}
+          </ul>
+        </article>
+      ))}
+    </div>
+    <p class="mt-6 text-sm leading-7 text-silver-400" data-reveal>GvG 在週一到週五的 00:00 開報名，也就是週日晚上到週四晚上的午夜；週六、週日凌晨不開。人數不夠時活動會取消。</p>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 pb-20 md:px-8 md:pb-24">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">SIEGE</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">攻城與領地戰</h2>
+      <p class="mt-5 leading-8 text-silver-400">兩週一輪：週日攻城，下一個週六領地戰。</p>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <article class="ice-card rounded-sm p-7" data-reveal>
+        <p class="font-latin text-xs tracking-[0.3em] text-frost-400">CASTLE SIEGE</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-frost-50">城堡攻城</h3>
+        <p class="mt-3 text-[15px] leading-7 text-silver-400">每兩週的週日，九座城堡同一天開打，城主可以選 16:00 或 20:00。</p>
+        <div class="mt-5 border-t border-frost-100/8 pt-5">
+          <p class="text-sm text-silver-400">下一場</p>
+          <p class="mt-1 font-display text-2xl font-bold text-frost-100">{fmt.format(nextCastle)}</p>
+          <ul class="mt-4 space-y-2 text-sm text-silver-300">
+            <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>目前排在 16:00：古魯丁城、狄恩城、奇岩城、魯因城、修加特城</li>
+            <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>目前排在 20:00：歐瑞城、亞丁城、海因斯城、高達德城</li>
+          </ul>
+        </div>
+      </article>
+      <article class="ice-card rounded-sm p-7" data-reveal style="--reveal-delay:90ms">
+        <p class="font-latin text-xs tracking-[0.3em] text-frost-400">TERRITORY WAR</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-frost-50">領地戰</h3>
+        <p class="mt-3 text-[15px] leading-7 text-silver-400">每兩週的週六 20:00 到 22:00，九個領地一起開打，18:00 截止報名。</p>
+        <div class="mt-5 border-t border-frost-100/8 pt-5">
+          <p class="text-sm text-silver-400">下一場</p>
+          <p class="mt-1 font-display text-2xl font-bold text-frost-100">{fmt.format(nextDominion)} 20:00</p>
+          <a href={withBase('/wiki')} class="mt-4 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-frost-300 underline decoration-frost-300/40 underline-offset-4 transition-colors hover:text-frost-100">看各城目前的城主 <Icon name="arrow" /></a>
+        </div>
+      </article>
+    </div>
+    <p class="mt-6 text-sm leading-7 text-silver-400" data-reveal>實際時間以遊戲內公告為準。</p>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 pb-24 md:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">DAILY</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">每天都有</h2>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-2">
+      <article class="ice-card rounded-sm p-7" data-reveal>
+        <p class="font-latin text-xs tracking-[0.3em] text-frost-400">OLYMPIAD</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-frost-50">奧林匹亞</h3>
+        <p class="mt-3 text-[15px] leading-7 text-silver-400">每天 18:00 到 24:00 開放比賽，累積積分爭取英雄。</p>
+      </article>
+      <article class="ice-card flex flex-col rounded-sm p-7" data-reveal style="--reveal-delay:90ms">
+        <p class="font-latin text-xs tracking-[0.3em] text-frost-400">WORLD BOSS</p>
+        <h3 class="mt-3 font-display text-2xl font-bold tracking-[0.08em] text-frost-50">世界首領</h3>
+        <p class="mt-3 text-[15px] leading-7 text-silver-400">五大首領重生時間縮短、固定時刻。哪隻還活著，首頁每小時更新。</p>
+        <a href={withBase('/')} class="mt-4 inline-flex items-center gap-2 self-start text-sm tracking-[0.1em] text-frost-300 underline decoration-frost-300/40 underline-offset-4 transition-colors hover:text-frost-100">看首領狀態 <Icon name="arrow" /></a>
+      </article>
+    </div>
+  </section>
 </Base>
