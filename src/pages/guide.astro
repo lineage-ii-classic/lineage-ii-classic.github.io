@@ -3,14 +3,82 @@ import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Icon from '../components/Icon.astro';
 import { SITE } from '../data/site';
+
+const RADMIN = 'https://www.radmin-vpn.com/';
+
+interface Step {
+  latin: string;
+  title: string;
+  body: string;
+  points?: string[];
+  link?: { href: string; label: string };
+}
+
+const STEPS: Step[] = [
+  {
+    latin: 'REQUIREMENTS',
+    title: '確認電腦',
+    body: 'Windows 10 或 Windows 11。硬碟至少留 50GB：壓縮檔約 15GB，解開後約 29GB。',
+  },
+  {
+    latin: 'DOWNLOAD',
+    title: '下載客戶端',
+    body: '打開 Google Drive 連結，按「下載」。檔案太大，雲端硬碟會說無法掃描病毒，按「仍要下載」就好。',
+    link: { href: SITE.download, label: '打開 Google Drive' },
+  },
+  {
+    latin: 'EXTRACT',
+    title: '解壓縮',
+    body: '在下載好的「懷舊天堂2_完整客戶端_20261221.zip」按右鍵，選「解壓縮全部」；用 7-Zip 或 WinRAR 解也可以，速度比較快。解開後會有一個「懷舊天堂2」資料夾。',
+    points: ['放在空間夠的磁碟，例如 D 槽', '解完確定遊戲能開，壓縮檔就可以刪掉省空間'],
+  },
+  {
+    latin: 'RADMIN VPN',
+    title: '連上 Radmin VPN',
+    body: '伺服器透過 Radmin VPN 連線，沒連上就進不了遊戲。到 Radmin VPN 官網下載安裝，打開後按「加入網路」，輸入網路名稱和密碼。',
+    points: ['網路名稱和密碼請到 Discord 詢問', '每次玩之前，先確定 Radmin VPN 是連上的'],
+    link: { href: RADMIN, label: 'Radmin VPN 官網' },
+  },
+  {
+    latin: 'LAUNCHER',
+    title: '打開登入器',
+    body: '打開「懷舊天堂2」資料夾，雙擊「懷舊天堂2 AI生態服 新登入器」。登入器會先檢查檔案，再顯示伺服器燈號。',
+    points: ['綠燈：伺服器開著，可以進遊戲', '紅燈：伺服器沒開，或 Radmin VPN 沒連上', '黃燈：只連上一部分，稍等一下再看'],
+  },
+  {
+    latin: 'LOGIN',
+    title: '開始遊戲、建立帳號',
+    body: '按「開始遊戲」，Windows 問要不要允許變更時按「是」。在登入畫面輸入你想要的帳號和密碼，第一次登入就會自動建立帳號。',
+    points: [
+      '帳號 4–14 個字、密碼 4–16 個字，只能用英文字母和數字',
+      '帳號打錯會變成建立新帳號，登入後沒看到角色，先檢查帳號',
+      '同一個網路位址最多 4 個帳號同時在線',
+    ],
+  },
+];
+
+const FAQ = [
+  {
+    q: '燈號一直是紅燈',
+    a: '先確認 Radmin VPN 有連上我們的網路，再到 Discord 看伺服器是不是在維護。',
+  },
+  {
+    q: '遊戲開不起來、畫面怪怪的',
+    a: '在登入器按「完整檢查」，會逐一核對每個檔案，硬碟慢的話要十幾分鐘。有問題的檔案會列在「完整檢查結果.txt」，拿到 Discord 詢問。',
+  },
+  {
+    q: '登入器打不開',
+    a: '直接打開「懷舊天堂2」裡 system_R 資料夾的 l2.exe，一樣能進遊戲。',
+  },
+];
 ---
-<Base title="加入教學" description="下載懷舊天堂2芙蕾雅AI服客戶端，並加入 Discord。">
-  <PageBanner title="加入教學" latin="GUIDE" lead="下載客戶端，再到 Discord 詢問開服與帳號。" image="/assets/art/banner-aos.webp" position="center 40%" />
-  <section class="mx-auto grid max-w-5xl gap-5 px-5 py-20 md:grid-cols-2 md:px-8">
+<Base title="加入教學" description="懷舊天堂2芙蕾雅AI服安裝教學：下載客戶端、解壓縮、連上 Radmin VPN、打開登入器、建立帳號。">
+  <PageBanner title="加入教學" latin="GUIDE" lead="照著六個步驟安裝就能進遊戲，有問題到 Discord 詢問。" image="/assets/art/banner-aos.webp" position="center 40%" />
+  <section class="mx-auto grid max-w-5xl gap-5 px-5 pt-20 md:grid-cols-2 md:px-8">
     <article class="ice-card rounded-sm p-8" data-reveal>
       <p class="font-latin text-xs tracking-[0.3em] text-frost-400">01 · CLIENT</p>
       <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">下載客戶端</h2>
-      <p class="mt-4 leading-7 text-silver-400">完整客戶端放在 Google Drive。打開連結後按雲端硬碟的下載。</p>
+      <p class="mt-4 leading-7 text-silver-400">完整客戶端約 15GB，放在 Google Drive。打開連結後按雲端硬碟的下載。</p>
       <a href={SITE.download} target="_blank" rel="noopener noreferrer" class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="download" /> Google Drive
       </a>
@@ -18,10 +86,62 @@ import { SITE } from '../data/site';
     <article class="ice-card rounded-sm p-8" data-reveal style="--reveal-delay:90ms">
       <p class="font-latin text-xs tracking-[0.3em] text-frost-400">02 · DISCORD</p>
       <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">加入社群</h2>
-      <p class="mt-4 leading-7 text-silver-400">開服時間、帳號與遊戲問題，都在 Discord。</p>
+      <p class="mt-4 leading-7 text-silver-400">開服時間、Radmin VPN 網路、帳號與遊戲問題，都在 Discord。</p>
       <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="btn btn-line mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="discord" /> 加入 Discord
       </a>
     </article>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-24">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">INSTALL</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">安裝步驟</h2>
+      <p class="mt-5 leading-8 text-silver-400">第一次玩照順序做一遍，之後每次只要連上 Radmin VPN、打開登入器就好。</p>
+    </div>
+    <ol class="mt-12 space-y-4">
+      {STEPS.map((s, i) => (
+        <li class="ice-card flex gap-5 rounded-sm p-6 md:gap-8 md:p-8" data-reveal>
+          <span class="font-latin text-4xl font-black leading-none text-frost-100/20 md:text-5xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+          <div class="min-w-0 flex-1">
+            <p class="font-latin text-xs tracking-[0.3em] text-frost-400">{s.latin}</p>
+            <h3 class="mt-2 font-display text-xl font-bold tracking-[0.08em] text-frost-50 md:text-2xl">
+              <span class="sr-only">第 {i + 1} 步：</span>{s.title}
+            </h3>
+            <p class="mt-3 text-[15px] leading-7 text-silver-400">{s.body}</p>
+            {s.points && (
+              <ul class="mt-4 space-y-2 text-sm text-silver-300">
+                {s.points.map((p) => (
+                  <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>{p}</li>
+                ))}
+              </ul>
+            )}
+            {s.link && (
+              <a href={s.link.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-frost-300 underline decoration-frost-300/40 underline-offset-4 transition-colors hover:text-frost-100">
+                {s.link.label} <Icon name="arrow" />
+              </a>
+            )}
+          </div>
+        </li>
+      ))}
+    </ol>
+  </section>
+
+  <section class="mx-auto max-w-5xl px-5 pb-24 md:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">TROUBLESHOOT</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">遇到問題</h2>
+    </div>
+    <div class="mt-10 grid gap-5 md:grid-cols-3">
+      {FAQ.map((f, i) => (
+        <article class="ice-card rounded-sm p-7" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <h3 class="font-display text-lg font-bold tracking-[0.08em] text-frost-50">{f.q}</h3>
+          <p class="mt-3 text-[15px] leading-7 text-silver-400">{f.a}</p>
+        </article>
+      ))}
+    </div>
+    <p class="mt-10 text-center text-sm text-silver-400" data-reveal>
+      其他問題到 <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="text-frost-300 underline decoration-frost-300/40 underline-offset-4 hover:text-frost-100">Discord</a> 詢問。
+    </p>
   </section>
 </Base>
