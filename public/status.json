@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-22T13:45:01+08:00",
+  "updated": "2026-12-22T14:45:01+08:00",
   "server": "online",
-  "online": 2048,
+  "online": 2056,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":true},
