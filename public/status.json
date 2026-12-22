@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-22T07:45:02+08:00",
+  "updated": "2026-12-22T08:45:02+08:00",
   "server": "online",
-  "online": 2054,
+  "online": 2057,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -19,11 +19,11 @@
           {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
+          {"name":"雄哥","value":89,"sub":""},
           {"name":"雄瘋","value":89,"sub":"夢想家"},
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"},
-          {"name":"任我行","value":89,"sub":"中国工商银行"},
-          {"name":"閃身飛逝","value":89,"sub":"夢想家"}
+          {"name":"任我行","value":89,"sub":"中国工商银行"}
     ],
     "pvp": [
           {"name":"之","value":10240,"sub":"前列腺組織"},
