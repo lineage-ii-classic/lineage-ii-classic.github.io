@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T03:45:01+08:00",
+  "updated": "2026-12-23T04:45:01+08:00",
   "server": "online",
   "online": 2093,
   "bosses": [
@@ -38,12 +38,12 @@
           {"name":"閃身飛逝","value":497,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":167328,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":167327,"sub":"Lv 11"},
           {"name":"中国工商银行","value":38270,"sub":"Lv 11"},
           {"name":"夢想家","value":24080,"sub":"Lv 11"},
           {"name":"戰神修羅","value":16224,"sub":"Lv 11"},
           {"name":"凌云阁","value":8539,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":5836,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":5837,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
