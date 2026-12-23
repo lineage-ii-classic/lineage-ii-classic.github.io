@@ -251,16 +251,17 @@ const ALLIANCE_COLOR: Record<string, string> = {
 };
 const FACTION_COLORS = ['#f6e27a', '#8fd0c4', '#b7d39a', '#d7b3e8', '#f4c7a4', '#f7b27a', '#c9b7f0'];
 const VACANT_FILL = '#e4d0a4';
+/** 世界地圖上領地相鄰的城堡，相鄰的不同勢力不用同一個顏色 */
 const TOUCHES: Record<string, string[]> = {
-  古魯丁城: ['狄恩城', '魯因城'],
-  狄恩城: ['古魯丁城', '魯因城', '歐瑞城', '奇岩城'],
+  古魯丁城: ['狄恩城', '歐瑞城'],
+  狄恩城: ['古魯丁城', '歐瑞城', '奇岩城'],
   奇岩城: ['狄恩城', '歐瑞城', '亞丁城', '海因斯城'],
-  歐瑞城: ['修加特城', '魯因城', '高達德城', '狄恩城', '奇岩城'],
-  亞丁城: ['高達德城', '奇岩城', '海因斯城'],
-  海因斯城: ['奇岩城', '亞丁城'],
-  高達德城: ['修加特城', '歐瑞城', '亞丁城'],
-  魯因城: ['修加特城', '歐瑞城', '古魯丁城', '狄恩城'],
-  修加特城: ['魯因城', '歐瑞城', '高達德城'],
+  歐瑞城: ['古魯丁城', '狄恩城', '奇岩城', '亞丁城', '高達德城', '魯因城'],
+  亞丁城: ['奇岩城', '歐瑞城', '高達德城'],
+  海因斯城: ['奇岩城'],
+  高達德城: ['歐瑞城', '亞丁城', '魯因城', '修加特城'],
+  魯因城: ['歐瑞城', '高達德城', '修加特城'],
+  修加特城: ['高達德城', '魯因城'],
 };
 
 function rosterClans(side: string) {
@@ -370,6 +371,8 @@ function renderMap(list: CastleRow[] | undefined) {
     const clanEl = el.querySelector('[data-clan]');
     if (!clanEl) return;
     const row = byName.get(el.dataset.mapLabel ?? '');
+    const key = factionKey(row);
+    el.style.setProperty('--side', key ? colors.get(key)! : VACANT_FILL);
     clanEl.textContent = !list?.length ? '尚未接上' : row?.clan?.trim() || '無主';
   });
   if (!legend) return;
@@ -393,7 +396,7 @@ function renderMap(list: CastleRow[] | undefined) {
     swatch.className = 'h-3.5 w-3.5 shrink-0 rounded-[2px] border border-[#5c4632]/40';
     swatch.style.background = fill;
     const name = document.createElement('span');
-    name.className = 'font-display tracking-[0.08em]';
+    name.className = 'shrink-0 font-display tracking-[0.08em]';
     name.textContent = label;
     const where = document.createElement('span');
     where.className = 'text-xs tracking-normal text-[#5c4632]';
