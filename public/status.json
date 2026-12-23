@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-24T05:45:02+08:00",
+  "updated": "2026-12-24T06:45:02+08:00",
   "server": "online",
   "online": 2098,
   "bosses": [
@@ -26,7 +26,7 @@
           {"name":"任我行","value":89,"sub":"中国工商银行"}
     ],
     "pvp": [
-          {"name":"之","value":10869,"sub":"前列腺組織"},
+          {"name":"之","value":10940,"sub":"前列腺組織"},
           {"name":"貓王","value":6876,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5466,"sub":""},
           {"name":"雄哥","value":2485,"sub":"歡樂"},
@@ -38,12 +38,12 @@
           {"name":"酒醉皇帝","value":529,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":155500,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":155549,"sub":"Lv 11"},
           {"name":"中国工商银行","value":38253,"sub":"Lv 11"},
-          {"name":"夢想家","value":25460,"sub":"Lv 11"},
+          {"name":"夢想家","value":25435,"sub":"Lv 11"},
           {"name":"戰神修羅","value":16221,"sub":"Lv 11"},
           {"name":"凌云阁","value":8528,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":5820,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":5797,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
