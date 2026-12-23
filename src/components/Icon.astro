@@ -1,6 +1,6 @@
 ---
 interface Props {
-  name: 'discord' | 'facebook' | 'download' | 'arrow' | 'menu' | 'snow' | 'crown' | 'sword' | 'shield' | 'users';
+  name: 'discord' | 'facebook' | 'download' | 'arrow' | 'menu' | 'snow' | 'crown' | 'sword' | 'shield' | 'users' | 'scales';
   class?: string;
 }
 const { name, class: cls = 'h-4 w-4' } = Astro.props;
@@ -15,6 +15,7 @@ const paths: Record<Props['name'], string> = {
   crown: 'M3 8l4.5 4L12 5l4.5 7L21 8l-2 11H5L3 8z',
   sword: 'M14.5 4H20v5.5L9 20.5 3.5 15 14.5 4zM5 13l6 6M3 21l3-3',
   shield: 'M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z',
+  scales: 'M12 3v18M7 21h10M5 6h14M5 6l-3 8h6L5 6zM19 6l-3 8h6l-3-8z',
   users: 'M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM2 21c0-4 3-6 7-6s7 2 7 6M16 3.5a4 4 0 0 1 0 7.5M22 21c0-3-1.5-5-4-5.7',
 };
 ---

@@ -1,0 +1,31 @@
+---
+import type { Feature } from '../data/features';
+import Icon from './Icon.astro';
+import { withBase } from '../data/site';
+
+interface Props {
+  feature: Feature;
+  /** 首頁放在 h2 底下用 h3，特色頁用 h2 */
+  heading?: 'h2' | 'h3';
+  delay?: number;
+}
+const { feature: f, heading: Heading = 'h3', delay = 0 } = Astro.props;
+---
+<article class="l2-frame rounded-sm" data-reveal style={`--reveal-delay:${delay}ms`}>
+  <img src={withBase(f.image)} alt="" width="760" height="380" loading="lazy" decoding="async" class="card-art" />
+  <div class="relative px-7 pb-7 md:px-8 md:pb-8">
+  <div class="flex items-end gap-4">
+    <span class="medallion -mt-7"><Icon name={f.icon} class="h-6 w-6" /></span>
+    <div>
+      <p class="pt-4 font-latin text-xs font-bold tracking-[0.2em] text-gold-700">{f.latin}</p>
+      <Heading class="mt-1 font-display text-2xl font-bold tracking-[0.04em] text-ink-900">{f.title}</Heading>
+    </div>
+  </div>
+  <p class="mt-5 text-[15px] leading-7 text-ink-600">{f.body}</p>
+  <ul class="mt-5 space-y-2 border-t border-gold-500/30 pt-5 text-sm leading-6 text-ink-700">
+    {f.points.map((p) => (
+      <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>{p}</li>
+    ))}
+  </ul>
+  </div>
+</article>

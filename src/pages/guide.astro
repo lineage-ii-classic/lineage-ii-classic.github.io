@@ -2,7 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Icon from '../components/Icon.astro';
-import { SITE } from '../data/site';
+import { SITE, withBase } from '../data/site';
 
 const RADMIN = 'https://www.radmin-vpn.com/';
 
@@ -120,104 +120,107 @@ const FAQ = [
 ];
 ---
 <Base title="加入教學" description="懷舊天堂2芙蕾雅AI服安裝教學：下載客戶端、解壓縮、連上 Radmin VPN、打開登入器、建立帳號。">
-  <PageBanner title="加入教學" latin="GUIDE" lead="照著六個步驟安裝就能進遊戲，有問題到 Discord 詢問。" image="/assets/art/banner-aos.webp" position="center 40%" />
+  <PageBanner title="加入教學" latin="GUIDE" lead="照著六個步驟安裝就能進遊戲，有問題到 Discord 詢問。" image="/assets/art/banner-ship.webp" position="80% 0%" />
   <section class="mx-auto grid max-w-5xl gap-5 px-5 pt-20 md:grid-cols-2 md:px-8">
-    <article class="ice-card rounded-sm p-8" data-reveal>
-      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">01 · CLIENT</p>
-      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">下載客戶端</h2>
-      <p class="mt-4 leading-7 text-silver-400">完整客戶端約 15GB，放在 Google Drive。打開連結後按雲端硬碟的下載。</p>
-      <a href={SITE.download} target="_blank" rel="noopener noreferrer" class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+    <article class="l2-frame rounded-sm p-8" data-reveal>
+      <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">01 · CLIENT</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-ink-900">下載客戶端</h2>
+      <p class="mt-4 leading-7 text-ink-600">完整客戶端約 15GB，放在 Google Drive。打開連結後按雲端硬碟的下載。</p>
+      <a href={SITE.download} target="_blank" rel="noopener noreferrer" class="btn btn-gold mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="download" /> Google Drive
       </a>
     </article>
-    <article class="ice-card rounded-sm p-8" data-reveal style="--reveal-delay:90ms">
-      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">02 · DISCORD</p>
-      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">加入社群</h2>
-      <p class="mt-4 leading-7 text-silver-400">開服時間、Radmin VPN 網路、帳號與遊戲問題，都在 Discord。</p>
+    <article class="l2-frame rounded-sm p-8" data-reveal style="--reveal-delay:90ms">
+      <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">02 · DISCORD</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-ink-900">加入社群</h2>
+      <p class="mt-4 leading-7 text-ink-600">開服時間、Radmin VPN 網路、帳號與遊戲問題，都在 Discord。</p>
       <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="btn btn-line mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="discord" /> 加入 Discord
       </a>
     </article>
-    <article id="update" class="ice-card scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
-      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">03 · UPDATE 12/23</p>
-      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">更新檔</h2>
-      <p class="mt-4 leading-7 text-silver-400">先打開登入器看左下角的版本，就知道要不要下載。還是 1.1 的話手動套一次就好，之後登入器會自動更新。</p>
+    <article id="update" class="l2-frame scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
+      <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">03 · UPDATE 12/23</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-ink-900">更新檔</h2>
+      <p class="mt-4 leading-7 text-ink-600">先打開登入器看左下角的版本，就知道要不要下載。還是 1.1 的話手動套一次就好，之後登入器會自動更新。</p>
       <ul class="mt-6 grid gap-4 md:grid-cols-2">
         {LAUNCHER_VERSIONS.map((v) => (
-          <li class="rounded-sm border border-frost-100/10 p-5">
-            <h3 class="font-display text-lg font-bold tracking-[0.08em] text-frost-50">{v.ver}</h3>
-            <p class="mt-1 text-sm font-bold text-frost-300">{v.tag}</p>
-            <p class="mt-2 text-sm leading-7 text-silver-300">{v.body}</p>
+          <li class="rounded-sm border border-gold-500/30 p-5">
+            <h3 class="font-display text-lg font-bold tracking-[0.08em] text-ink-900">{v.ver}</h3>
+            <p class="mt-1 text-sm font-bold text-azure-700">{v.tag}</p>
+            <p class="mt-2 text-sm leading-7 text-ink-700">{v.body}</p>
           </li>
         ))}
       </ul>
-      <h3 class="mt-8 text-sm font-bold text-frost-50">怎麼套更新檔</h3>
-      <ol class="mt-2 list-decimal space-y-2 pl-6 text-sm leading-7 text-silver-300 marker:text-frost-400">
+      <h3 class="mt-8 text-sm font-bold text-ink-900">怎麼套更新檔</h3>
+      <ol class="mt-2 list-decimal space-y-2 pl-6 text-sm leading-7 text-ink-700 marker:text-gold-700">
         {UPDATE_STEPS.map((t) => <li class="pl-1">{t}</li>)}
       </ol>
-      <p class="mt-6 text-sm leading-7 text-silver-400">更新檔約 3.6MB，包含 12/21 完整客戶端之後的全部更新，只要下載這一份，不用重新下載完整客戶端。這次的內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</p>
-      <a href={SITE.update} class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+      <p class="mt-6 text-sm leading-7 text-ink-600">更新檔約 3.6MB，包含 12/21 完整客戶端之後的全部更新，只要下載這一份，不用重新下載完整客戶端。這次的內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</p>
+      <a href={SITE.update} class="btn btn-gold mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="download" /> 下載更新檔
       </a>
-      <div id="old-launcher" class="mt-10 scroll-mt-28 border-t border-frost-100/10 pt-8">
-        <h3 class="font-display text-xl font-bold tracking-[0.08em] text-frost-50">更新後跳出「有 4 個檔案缺少或不同」</h3>
-        <p class="mt-3 leading-7 text-silver-400">登入器左下角如果是 1.1，代表遊戲檔已經更新，但開到的還是舊登入器。舊登入器的「完整檢查」不會修檔案，請照下面做：</p>
-        <ol class="mt-4 list-decimal space-y-2 pl-6 text-sm leading-7 text-silver-300 marker:text-frost-400">
+      <div id="old-launcher" class="mt-10 scroll-mt-28 border-t border-gold-500/30 pt-8">
+        <h3 class="font-display text-xl font-bold tracking-[0.08em] text-ink-900">更新後跳出「有 4 個檔案缺少或不同」</h3>
+        <p class="mt-3 leading-7 text-ink-600">登入器左下角如果是 1.1，代表遊戲檔已經更新，但開到的還是舊登入器。舊登入器的「完整檢查」不會修檔案，請照下面做：</p>
+        <ol class="mt-4 list-decimal space-y-2 pl-6 text-sm leading-7 text-ink-700 marker:text-gold-700">
           {OLD_LAUNCHER.map((t) => <li class="pl-1">{t}</li>)}
         </ol>
-        <p class="mt-6 text-sm font-bold text-frost-50">左下角還是 1.1</p>
-        <ul class="mt-2 space-y-2 text-sm leading-7 text-silver-300">
+        <p class="mt-6 text-sm font-bold text-ink-900">左下角還是 1.1</p>
+        <ul class="mt-2 space-y-2 text-sm leading-7 text-ink-700">
           {STILL_OLD.map((t) => (
-            <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>{t}</li>
+            <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>{t}</li>
           ))}
         </ul>
-        <p class="mt-6 text-sm leading-7 text-silver-400">已經是 1.2 還跳警告的話，按「完整檢查」，把「完整檢查結果.txt」拿到 Discord 詢問。</p>
+        <p class="mt-6 text-sm leading-7 text-ink-600">已經是 1.2 還跳警告的話，按「完整檢查」，把「完整檢查結果.txt」拿到 Discord 詢問。</p>
       </div>
     </article>
-    <article id="cache" class="ice-card scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
-      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">04 · CACHE</p>
-      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">選擇快取大小</h2>
-      <p class="mt-4 leading-7 text-silver-400">三個選一個就好，沒有遇到問題可以不用換。關掉遊戲，解壓到「懷舊天堂2」資料夾，選擇覆蓋；想換別的，再下載另一個覆蓋一次。</p>
+    <article id="cache" class="l2-frame scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
+      <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">04 · CACHE</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-ink-900">選擇快取大小</h2>
+      <p class="mt-4 leading-7 text-ink-600">三個選一個就好，沒有遇到問題可以不用換。關掉遊戲，解壓到「懷舊天堂2」資料夾，選擇覆蓋；想換別的，再下載另一個覆蓋一次。</p>
       <ul class="mt-6 grid gap-4 md:grid-cols-3">
         {CACHES.map((c) => (
-          <li class="flex flex-col rounded-sm border border-frost-100/10 p-5">
-            <h3 class="font-display text-lg font-bold tracking-[0.08em] text-frost-50">{c.mb} MB{c.tag && <span class="ml-2 text-sm text-frost-300">{c.tag}</span>}</h3>
-            <p class="mt-2 flex-1 text-sm leading-7 text-silver-300">{c.body}</p>
+          <li class="flex flex-col rounded-sm border border-gold-500/30 p-5">
+            <h3 class="font-display text-lg font-bold tracking-[0.08em] text-ink-900">{c.mb} MB{c.tag && <span class="ml-2 text-sm text-azure-700">{c.tag}</span>}</h3>
+            <p class="mt-2 flex-1 text-sm leading-7 text-ink-700">{c.body}</p>
             <a href={`${SITE.cache}${c.mb}.zip`} class="btn btn-line mt-5 rounded-sm px-5 py-3 text-sm tracking-[0.12em]">
               <Icon name="download" /> 下載 {c.mb}
             </a>
           </li>
         ))}
       </ul>
-      <p class="mt-5 text-sm leading-7 text-silver-400">會蓋掉 system_R 裡的 l2.ini，自己改過這個檔的話請先備份。登入器自動更新不會動到你選的快取。</p>
+      <p class="mt-5 text-sm leading-7 text-ink-600">會蓋掉 system_R 裡的 l2.ini，自己改過這個檔的話請先備份。登入器自動更新不會動到你選的快取。</p>
     </article>
   </section>
 
   <section class="mx-auto max-w-5xl px-5 py-20 md:px-8 md:py-24">
     <div class="max-w-2xl" data-reveal>
       <p class="eyebrow">INSTALL</p>
-      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">安裝步驟</h2>
-      <p class="mt-5 leading-8 text-silver-400">第一次玩照順序做一遍，之後每次只要連上 Radmin VPN、打開登入器就好。</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-ink-900 md:text-4xl">安裝步驟</h2>
+      <p class="mt-5 leading-8 text-ink-600">第一次玩照順序做一遍，之後每次只要連上 Radmin VPN、打開登入器就好。</p>
     </div>
-    <ol class="mt-12 space-y-4">
+    <div class="l2-frame mt-10 rounded-sm" data-reveal>
+      <img src={withBase('/assets/art/band-waterfall.webp')} alt="古城上空的飛船，天堂2官方原畫" width="1200" height="528" loading="lazy" decoding="async" class="block h-auto w-full" />
+    </div>
+    <ol class="mt-5 space-y-4">
       {STEPS.map((s, i) => (
-        <li class="ice-card flex gap-5 rounded-sm p-6 md:gap-8 md:p-8" data-reveal>
-          <span class="font-latin text-4xl font-black leading-none text-frost-100/20 md:text-5xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+        <li class="l2-frame flex gap-5 rounded-sm p-6 md:gap-8 md:p-8" data-reveal>
+          <span class="font-latin text-4xl font-black leading-none text-gold-500/60 md:text-5xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
           <div class="min-w-0 flex-1">
-            <p class="font-latin text-xs tracking-[0.3em] text-frost-400">{s.latin}</p>
-            <h3 class="mt-2 font-display text-xl font-bold tracking-[0.08em] text-frost-50 md:text-2xl">
+            <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">{s.latin}</p>
+            <h3 class="mt-2 font-display text-xl font-bold tracking-[0.08em] text-ink-900 md:text-2xl">
               <span class="sr-only">第 {i + 1} 步：</span>{s.title}
             </h3>
-            <p class="mt-3 text-[15px] leading-7 text-silver-400">{s.body}</p>
+            <p class="mt-3 text-[15px] leading-7 text-ink-600">{s.body}</p>
             {s.points && (
-              <ul class="mt-4 space-y-2 text-sm text-silver-300">
+              <ul class="mt-4 space-y-2 text-sm text-ink-700">
                 {s.points.map((p) => (
-                  <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>{p}</li>
+                  <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>{p}</li>
                 ))}
               </ul>
             )}
             {s.link && (
-              <a href={s.link.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-frost-300 underline decoration-frost-300/40 underline-offset-4 transition-colors hover:text-frost-100">
+              <a href={s.link.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700">
                 {s.link.label} <Icon name="arrow" />
               </a>
             )}
@@ -230,18 +233,21 @@ const FAQ = [
   <section class="mx-auto max-w-5xl px-5 pb-24 md:px-8">
     <div class="max-w-2xl" data-reveal>
       <p class="eyebrow">TROUBLESHOOT</p>
-      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-frost-50 md:text-4xl">遇到問題</h2>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-ink-900 md:text-4xl">遇到問題</h2>
     </div>
     <div class="mt-10 grid gap-5 md:grid-cols-3">
       {FAQ.map((f, i) => (
-        <article class="ice-card rounded-sm p-7" data-reveal style={`--reveal-delay:${i * 90}ms`}>
-          <h3 class="font-display text-lg font-bold tracking-[0.08em] text-frost-50">{f.q}</h3>
-          <p class="mt-3 text-[15px] leading-7 text-silver-400">{f.a}</p>
+        <article class="l2-frame rounded-sm p-7" data-reveal style={`--reveal-delay:${i * 90}ms`}>
+          <h3 class="font-display text-lg font-bold tracking-[0.08em] text-ink-900">{f.q}</h3>
+          <p class="mt-3 text-[15px] leading-7 text-ink-600">{f.a}</p>
         </article>
       ))}
     </div>
-    <p class="mt-10 text-center text-sm text-silver-400" data-reveal>
-      其他問題到 <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="text-frost-300 underline decoration-frost-300/40 underline-offset-4 hover:text-frost-100">Discord</a> 詢問。
+    <div class="l2-frame mt-5 rounded-sm" data-reveal>
+      <img src={withBase('/assets/art/band-meadow.webp')} alt="夕陽下坐在草原上的精靈，天堂2官方原畫" width="1200" height="527" loading="lazy" decoding="async" class="block h-auto w-full" />
+    </div>
+    <p class="mt-8 text-center text-sm text-ink-600" data-reveal>
+      其他問題到 <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="text-azure-700 underline decoration-azure-700/40 underline-offset-4 hover:text-gold-700">Discord</a> 詢問。
     </p>
   </section>
 </Base>

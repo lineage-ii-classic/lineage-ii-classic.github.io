@@ -1,15 +1,19 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <defs>
-    <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0" stop-color="#e3f2ff"/>
-      <stop offset="1" stop-color="#3f9de0"/>
+    <radialGradient id="b" cx=".36" cy=".26" r=".9">
+      <stop offset="0" stop-color="#5aa9e0"/>
+      <stop offset=".6" stop-color="#1f5f9e"/>
+      <stop offset="1" stop-color="#173f70"/>
+    </radialGradient>
+    <linearGradient id="r" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#fbe7ab"/>
+      <stop offset="1" stop-color="#a37623"/>
     </linearGradient>
   </defs>
-  <rect width="64" height="64" rx="14" fill="#0a1120"/>
-  <g transform="translate(32 32)" stroke="url(#g)" stroke-width="3" stroke-linecap="round" fill="none">
+  <circle cx="32" cy="32" r="29.500" fill="url(#b)" stroke="url(#r)" stroke-width="5"/>
+  <g transform="translate(32 32)" stroke="#fff8e2" stroke-width="3" stroke-linecap="round" fill="none">
     <g id="arm">
-      <line x1="0" y1="-22" x2="0" y2="22"/>
-      <path d="M0 -14 l-6 -6 M0 -14 l6 -6 M0 14 l-6 6 M0 14 l6 6"/>
+      <path d="M0-18V18M0-11l-5-5M0-11l5-5M0 11l-5 5M0 11l5 5"/>
     </g>
     <use href="#arm" transform="rotate(60)"/>
     <use href="#arm" transform="rotate(120)"/>

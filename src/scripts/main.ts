@@ -64,7 +64,7 @@ if (reduced || !('IntersectionObserver' in window)) {
 
 // ── 冰面卡片打光 ──
 if (finePointer && !reduced) {
-  document.querySelectorAll<HTMLElement>('.ice-card').forEach((card) => {
+  document.querySelectorAll<HTMLElement>('.l2-frame').forEach((card) => {
     card.addEventListener(
       'pointermove',
       (e) => {
@@ -77,7 +77,7 @@ if (finePointer && !reduced) {
   });
 }
 
-// ── 飄雪 ──
+// ── 飄落的金色光點 ──
 const canvas = document.querySelector<HTMLCanvasElement>('[data-snow]');
 const ctx = canvas?.getContext('2d');
 if (canvas && ctx && !reduced) {
@@ -101,7 +101,7 @@ if (canvas && ctx && !reduced) {
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    const count = Math.round(Math.min(110, (w * h) / 14000));
+    const count = Math.round(Math.min(60, (w * h) / 26000));
     flakes = Array.from({ length: count }, () => make());
   };
   resize();
@@ -122,7 +122,7 @@ if (canvas && ctx && !reduced) {
       if (f.y > h + 10 || f.x < -10 || f.x > w + 10) Object.assign(f, make(true));
       ctx!.beginPath();
       ctx!.arc(f.x, f.y, f.r, 0, Math.PI * 2);
-      ctx!.fillStyle = `rgba(227,242,255,${f.a})`;
+      ctx!.fillStyle = `rgba(206,158,58,${f.a * 0.7})`;
       ctx!.fill();
     }
     requestAnimationFrame(tick);
@@ -181,10 +181,10 @@ function renderBosses(list: Status['bosses']) {
       const li = document.createElement('li');
       li.className = 'flex items-center justify-between py-4';
       const name = document.createElement('span');
-      name.className = 'font-display text-lg tracking-[0.1em] text-frost-100';
+      name.className = 'font-display text-lg tracking-[0.1em] text-ink-800';
       name.textContent = b.name;
       const tag = document.createElement('span');
-      const state = b.alive === true ? ['存活', 'border-frost-400/50 text-frost-300'] : b.alive === false ? ['已擊殺', 'border-silver-500/40 text-silver-500'] : ['—', 'border-silver-600/40 text-silver-600'];
+      const state = b.alive === true ? ['存活', 'border-jade-600/60 bg-jade-500/10 font-medium text-jade-600'] : b.alive === false ? ['已擊殺', 'border-ink-400/50 text-ink-500'] : ['—', 'border-ink-400/50 text-ink-500'];
       tag.className = `rounded-full border px-3 py-0.5 text-xs tracking-[0.18em] ${state[1]}`;
       tag.textContent = state[0];
       li.append(name, tag);
@@ -200,7 +200,7 @@ function renderRank(key: string) {
   const rows = ranks[key] ?? [];
   if (!rows.length) {
     const li = document.createElement('li');
-    li.className = 'py-4 text-sm text-silver-500';
+    li.className = 'py-4 text-sm text-ink-500';
     li.textContent = '資料尚未接上';
     ol.replaceChildren(li);
     return;
@@ -210,19 +210,19 @@ function renderRank(key: string) {
       const li = document.createElement('li');
       li.className = 'grid grid-cols-[2.5rem_1fr_auto] items-center gap-3 py-3';
       const no = document.createElement('span');
-      no.className = `font-latin text-sm tabular-nums ${i < 3 ? 'text-gold-300' : 'text-silver-500'}`;
+      no.className = `font-latin text-sm tabular-nums ${i < 3 ? 'text-gold-700' : 'text-ink-500'}`;
       no.textContent = String(i + 1).padStart(2, '0');
       const name = document.createElement('span');
-      name.className = 'truncate text-frost-100';
+      name.className = 'truncate text-ink-800';
       name.textContent = r.name;
       if (r.sub) {
         const sub = document.createElement('span');
-        sub.className = 'ml-2 text-xs text-silver-500';
+        sub.className = 'ml-2 text-xs text-ink-500';
         sub.textContent = r.sub;
         name.append(sub);
       }
       const val = document.createElement('span');
-      val.className = 'font-latin tabular-nums text-silver-300';
+      val.className = 'font-latin tabular-nums text-ink-700';
       val.textContent = typeof r.value === 'number' ? r.value.toLocaleString('en-US') : r.value;
       li.append(no, name, val);
       return li;
@@ -305,10 +305,10 @@ function syncLords(list: CastleRow[]) {
     if (!ul) continue;
     const li = document.createElement('li');
     li.dataset.lord = row.name;
-    li.className = 'rounded-sm border border-gold-300/50 bg-night-950/70 px-3 py-3 text-center tracking-[0.08em] text-gold-300';
+    li.className = 'rounded-sm border border-gold-500 bg-white/70 px-3 py-3 text-center tracking-[0.08em] text-gold-700';
     li.textContent = clan;
     const tag = document.createElement('span');
-    tag.className = 'block text-xs text-silver-400';
+    tag.className = 'block text-xs text-ink-600';
     tag.textContent = `${row.name}主`;
     li.append(tag);
     ul.append(li);
@@ -379,7 +379,7 @@ function renderMap(list: CastleRow[] | undefined) {
   legend.replaceChildren();
   if (!list?.length) {
     const li = document.createElement('li');
-    li.className = 'text-sm text-silver-500';
+    li.className = 'text-sm text-ink-500';
     li.textContent = '尚未接上';
     legend.append(li);
     return;
@@ -417,7 +417,7 @@ function renderCastles(list: CastleRow[] | undefined) {
   if (!ul) return;
   if (!list?.length) {
     const li = document.createElement('li');
-    li.className = 'py-4 text-sm text-silver-500';
+    li.className = 'py-4 text-sm text-ink-500';
     li.textContent = '城堡資料尚未接上';
     ul.replaceChildren(li);
     return;
@@ -425,16 +425,16 @@ function renderCastles(list: CastleRow[] | undefined) {
   ul.replaceChildren(
     ...list.map((c) => {
       const li = document.createElement('li');
-      li.className = 'grid grid-cols-[7.5rem_1fr] items-baseline gap-3 border-b border-frost-100/10 py-3';
+      li.className = 'grid grid-cols-[7.5rem_1fr] items-baseline gap-3 border-b border-gold-500/30 py-3';
       const castle = document.createElement('span');
-      castle.className = 'font-display text-lg tracking-[0.12em] text-frost-50';
+      castle.className = 'font-display text-lg tracking-[0.12em] text-ink-900';
       castle.textContent = c.name;
       const clan = document.createElement('span');
-      clan.className = 'tracking-[0.08em] text-gold-300';
+      clan.className = 'tracking-[0.08em] text-gold-700';
       clan.textContent = c.clan || '無主';
       if (c.ally) {
         const ally = document.createElement('span');
-        ally.className = 'ml-2 text-xs tracking-normal text-silver-500';
+        ally.className = 'ml-2 text-xs tracking-normal text-ink-500';
         ally.textContent = c.ally;
         clan.append(ally);
       }
@@ -455,7 +455,7 @@ async function loadStatus() {
     const dot = $('[data-stat-dot]');
     if (s.server === 'online') {
       setText('server', '運作中');
-      dot?.classList.replace('bg-silver-500', 'bg-frost-400');
+      dot?.classList.replace('bg-ink-400', 'bg-jade-500');
       dot?.classList.add('pulse-dot');
     } else if (s.server === 'offline') {
       setText('server', '維護中');
