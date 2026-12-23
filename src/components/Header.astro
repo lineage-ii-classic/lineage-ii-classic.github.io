@@ -10,8 +10,8 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
     <a href={withBase('/')} class="group flex items-center gap-3">
       <img src={withBase('/favicon.svg')} alt="" width="36" height="36" class="transition-transform duration-700 group-hover:rotate-[60deg]" />
       <span class="leading-none">
-        <span class="block font-display text-lg font-bold tracking-[0.22em] text-frost-50">{SITE.short}</span>
-        <span class="mt-0.5 block font-latin text-[10px] font-semibold tracking-[0.34em] text-frost-400">{SITE.latin}</span>
+        <span class="block font-display text-lg font-black tracking-[0.12em] text-ink-900">{SITE.short}</span>
+        <span class="mt-0.5 block font-latin text-[10px] font-bold tracking-[0.2em] text-gold-700">{SITE.latin}</span>
       </span>
     </a>
 
@@ -22,8 +22,8 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
             href={withBase(item.href)}
             aria-current={isActive(item.href) ? 'page' : undefined}
             class:list={[
-              'block whitespace-nowrap rounded-md px-2.5 py-2.5 text-[14px] tracking-[0.1em] transition-colors duration-300 xl:px-3.5 xl:tracking-[0.16em]',
-              isActive(item.href) ? 'text-frost-300' : 'text-silver-300 hover:text-frost-50',
+              'nav-link block whitespace-nowrap rounded-md px-2.5 py-2.5 text-[15px] font-medium tracking-[0.06em] transition-colors duration-300 xl:px-4 xl:tracking-[0.1em]',
+              isActive(item.href) ? 'text-gold-700' : 'text-ink-800 hover:text-gold-700',
             ]}
           >{item.label}</a>
         </li>
@@ -36,7 +36,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
         target="_blank"
         rel="noopener noreferrer"
         aria-disabled={SITE.discord ? undefined : 'true'}
-        class="btn btn-line hidden whitespace-nowrap rounded-sm px-4 py-2 text-[13px] tracking-[0.14em] sm:inline-flex"
+        class="btn btn-gold hidden whitespace-nowrap rounded-sm px-5 py-2 text-sm tracking-[0.08em] sm:inline-flex"
       >
         <Icon name="discord" />
         {SITE.discord ? '立即加入' : 'Discord 即將公開'}
@@ -46,7 +46,7 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
         data-nav-toggle
         aria-expanded="false"
         aria-label="開啟選單"
-        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-frost-100/12 text-silver-200 hover:text-frost-50 lg:hidden"
+        class="inline-flex h-10 w-10 items-center justify-center rounded-md border border-gold-500/30 text-ink-700 hover:text-gold-700 lg:hidden"
       >
         <Icon name="menu" class="h-5 w-5" />
       </button>
@@ -55,19 +55,19 @@ const isActive = (href: string) => (href === '/' ? current === '/' : current.sta
   <div class="scroll-progress" data-scroll-progress aria-hidden="true"></div>
 </header>
 
-<div data-nav-menu data-open="false" class="fixed inset-0 z-40 hidden flex-col bg-night-950/97 pt-24 backdrop-blur-2xl data-[open=true]:flex lg:hidden">
+<div data-nav-menu data-open="false" class="fixed inset-0 z-40 hidden flex-col bg-paper-50/97 pt-24 backdrop-blur-2xl data-[open=true]:flex lg:hidden">
   <ul class="mx-auto flex w-full max-w-sm flex-col px-8">
     {NAV.map((item, i) => (
       <li>
         <a
           href={withBase(item.href)}
           class:list={[
-            'flex items-baseline justify-between border-b border-frost-100/8 py-5 font-display text-2xl tracking-[0.24em]',
-            isActive(item.href) ? 'text-frost-300' : 'text-silver-200',
+            'flex items-baseline justify-between border-b border-gold-500/30 py-5 font-display text-2xl tracking-[0.24em]',
+            isActive(item.href) ? 'text-gold-700' : 'text-ink-800',
           ]}
         >
           {item.label}
-          <span class="font-latin text-[10px] tracking-[0.3em] text-silver-500">{String(i + 1).padStart(2, '0')}</span>
+          <span class="font-latin text-[10px] tracking-[0.3em] text-ink-500">{String(i + 1).padStart(2, '0')}</span>
         </a>
       </li>
     ))}

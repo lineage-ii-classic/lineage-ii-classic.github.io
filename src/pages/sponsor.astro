@@ -2,15 +2,33 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import { SCREENS } from '../data/screens';
+import { ARTWORK } from '../data/artwork';
 import { withBase } from '../data/site';
 ---
 <Base title="遊戲畫面" description="懷舊天堂2芙蕾雅AI服的遊戲畫面：攻城、打王與城下集結。">
-  <PageBanner title="遊戲畫面" latin="SCREENS" lead="攻城、打王與城下集結。" image="/assets/art/banner-strategy.webp" position="center 35%" />
+  <PageBanner title="遊戲畫面" latin="SCREENS" lead="攻城、打王與城下集結。" image="/assets/art/banner-fort.webp" position="center 55%" />
   <section class="mx-auto grid max-w-7xl gap-5 px-5 py-16 sm:grid-cols-2 md:px-8">
     {SCREENS.map((shot, i) => (
-      <a href={withBase(shot.src)} target="_blank" rel="noopener noreferrer" class="ice-card block overflow-hidden rounded-sm" data-reveal style={`--reveal-delay:${(i % 2) * 80}ms`}>
-        <img src={withBase(shot.src)} alt={shot.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class="block h-auto w-full" />
+      <a href={withBase(shot.src)} target="_blank" rel="noopener noreferrer" class="l2-frame block overflow-hidden rounded-sm" data-reveal style={`--reveal-delay:${(i % 2) * 80}ms`}>
+        <img src={withBase(shot.src)} alt={shot.alt} loading={i < 2 ? 'eager' : 'lazy'} decoding="async" class="block aspect-video w-full object-cover" />
       </a>
     ))}
+  </section>
+
+  <div class="gold-divider mx-auto max-w-5xl"></div>
+
+  <section id="artwork" class="mx-auto max-w-7xl scroll-mt-28 px-5 py-16 md:px-8">
+    <div class="max-w-2xl" data-reveal>
+      <p class="eyebrow">ARTWORK</p>
+      <h2 class="mt-4 font-display text-3xl font-black tracking-[0.1em] text-ink-900 md:text-4xl">天堂2官方原畫</h2>
+      <p class="mt-5 leading-8 text-ink-600">點圖看大張。圖片著作權屬 NCSOFT 所有。</p>
+    </div>
+    <div class="mt-10 columns-2 gap-3 md:columns-3 md:gap-5 lg:columns-4">
+      {ARTWORK.map((a) => (
+        <a href={withBase(a.src)} target="_blank" rel="noopener noreferrer" class="l2-frame mb-3 block break-inside-avoid rounded-sm md:mb-5" data-reveal>
+          <img src={withBase(a.src)} alt={`${a.title}，天堂2官方原畫`} width={a.w} height={a.h} loading="lazy" decoding="async" class="block h-auto w-full" />
+        </a>
+      ))}
+    </div>
   </section>
 </Base>
