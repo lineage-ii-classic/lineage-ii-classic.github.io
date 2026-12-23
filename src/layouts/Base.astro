@@ -9,8 +9,19 @@ interface Props {
   description?: string;
 }
 const { title, description = SITE.description } = Astro.props;
-const fullTitle = title ? `${title} - ${SITE.name}` : SITE.name;
-const canonical = new URL(Astro.url.pathname, Astro.site).href;
+const isHome = !title;
+const fullTitle = title ? `${title} - ${SITE.name}` : `${SITE.name} 官方網站｜天堂2 High Five 懷舊伺服器`;
+const canonical = new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site).href;
+// 給 Google 看的網站名稱，只放首頁
+const siteData = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: SITE.name,
+  alternateName: [SITE.short, '懷舊天堂2'],
+  url: canonical,
+  description: SITE.description,
+  inLanguage: 'zh-Hant',
+};
 const ogImage = new URL(withBase('/assets/art/og.jpg'), Astro.site).href;
 ---
 <!doctype html>
@@ -22,6 +33,8 @@ const ogImage = new URL(withBase('/assets/art/og.jpg'), Astro.site).href;
     <meta name="description" content={description} />
     <meta name="theme-color" content="#060a13" />
     <link rel="canonical" href={canonical} />
+    {SITE.googleVerify && <meta name="google-site-verification" content={SITE.googleVerify} />}
+    {isHome && <script is:inline type="application/ld+json" set:html={JSON.stringify(siteData)} />}
     <script is:inline>document.documentElement.classList.add('js');</script>
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content={SITE.name} />

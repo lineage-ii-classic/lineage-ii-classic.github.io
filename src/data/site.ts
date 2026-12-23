@@ -4,10 +4,12 @@ export const SITE = {
   latin: 'FREYA · AI SERVER',
   tagline: 'High Five 懷舊版本・兩千位 AI 冒險者與你同行',
   description:
-    '懷舊天堂2芙蕾雅AI服 — 天堂II High Five 懷舊伺服器。兩千位 AI 冒險者練功、組隊、建盟、擺攤，AI 拍賣行、芙蕾雅副本、世界首領縮短重生。',
+    '懷舊天堂2芙蕾雅AI服 — 天堂2（天堂II）High Five 懷舊伺服器。兩千位 AI 冒險者練功、組隊、建盟、擺攤，AI 拍賣行、芙蕾雅副本、世界首領縮短重生。',
   // 空字串的按鈕會顯示為「即將公開」
   discord: 'https://discord.gg/c53nzcQMEC',
   facebook: '',
+  // Google Search Console「HTML 標記」驗證碼（content 裡那串）；空字串就不輸出
+  googleVerify: '',
   download: 'https://drive.google.com/file/d/1mF75hdhrX4rb9B4bEuOX-dJPF3373OwJ/view?usp=sharing',
   // 給 12/21 完整客戶端用的更新檔（GitHub Releases 標籤 client）
   update: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_update_20261223.zip',
@@ -29,5 +31,8 @@ export function withBase(path: string): string {
   const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   if (/^https?:\/\//.test(path)) return path;
   const p = path === '/' ? '' : path;
-  return `${base}${p}` || '/';
+  // 頁面網址結尾補斜線，跟 GitHub Pages 實際網址一致，不用再轉址
+  const [, page, tail] = p.match(/^([^?#]*)(.*)$/)!;
+  const slash = page && !page.endsWith('/') && !/\.[a-z0-9]+$/i.test(page) ? '/' : '';
+  return `${base}${page}${slash}${tail}` || '/';
 }
