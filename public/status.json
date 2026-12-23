@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T18:45:02+08:00",
+  "updated": "2026-12-23T19:45:02+08:00",
   "server": "online",
-  "online": 34,
+  "online": 2022,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -39,11 +39,11 @@
     ],
     "clan": [
           {"name":"前列腺組織","value":167371,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38270,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38269,"sub":"Lv 11"},
           {"name":"夢想家","value":24918,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":16216,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8536,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":5818,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":16217,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8535,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":5819,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
@@ -62,7 +62,7 @@
   },
   "castles": [
     {"name":"古魯丁城","clan":"幽冥帝國","ally":"不敗傳說"},
-    {"name":"狄恩城","clan":"深淵禁區","ally":""},
+    {"name":"狄恩城","clan":"深淵禁區","ally":"飆悍"},
     {"name":"奇岩城","clan":"滅世之刃","ally":"飆悍"},
     {"name":"歐瑞城","clan":"流域王朝","ally":"王朝大隊"},
     {"name":"亞丁城","clan":"輝煌時代","ally":"再造輝煌"},
