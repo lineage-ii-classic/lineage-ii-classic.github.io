@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-23T14:45:01+08:00",
+  "updated": "2026-12-23T15:45:01+08:00",
   "server": "online",
-  "online": 91,
+  "online": 88,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -17,12 +17,12 @@
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":89,"sub":"夢想家"},
           {"name":"貓王","value":89,"sub":"前列腺組織"},
-          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"雄哥","value":89,"sub":""},
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"},
+          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"任我行","value":89,"sub":"中国工商银行"}
     ],
     "pvp": [
@@ -50,10 +50,10 @@
           {"name":"少年歌行","value":1235,"sub":"Lv 11"}
     ],
     "hero": [
-          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"雄瘋","value":89,"sub":""},
+          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"殺手阿一","value":89,"sub":"戰神修羅"},
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"},
