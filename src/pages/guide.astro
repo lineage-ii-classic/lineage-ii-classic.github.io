@@ -32,7 +32,8 @@ const STEPS: Step[] = [
     body: '在下載好的「懷舊天堂2_完整客戶端_20261221.zip」按右鍵，選「解壓縮全部」；用 7-Zip 或 WinRAR 解也可以，速度比較快。解開後會有一個「懷舊天堂2」資料夾。',
     points: [
       '放在空間夠的磁碟，例如 D 槽',
-      '接著下載 12/23 更新檔，解壓到「懷舊天堂2」資料夾裡，選擇全部覆蓋',
+      '接著一定要套一次 12/23 更新檔：解壓到「懷舊天堂2」資料夾裡，選擇全部覆蓋',
+      '完整客戶端裡的登入器是舊的 1.1，不會自動更新；更新檔會把它換成 1.2，之後就會自動更新',
       '解完確定遊戲能開，壓縮檔就可以刪掉省空間',
     ],
     link: { href: SITE.update, label: '下載 12/23 更新檔' },
@@ -47,7 +48,7 @@ const STEPS: Step[] = [
   {
     latin: 'LAUNCHER',
     title: '打開登入器',
-    body: '打開「懷舊天堂2」資料夾，雙擊「懷舊天堂2 AI生態服 新登入器」。登入器會先檢查檔案，再顯示伺服器燈號。',
+    body: '打開「懷舊天堂2」資料夾，雙擊「懷舊天堂2 AI生態服 新登入器」。先看左下角是不是「登入器 1.2」或更新的版本，不是的話回到第 3 步套更新檔。登入器會先檢查、更新檔案，再顯示伺服器燈號。',
     points: ['綠燈：伺服器開著，可以進遊戲', '紅燈：伺服器沒開，或 Radmin VPN 沒連上', '黃燈：只連上一部分，稍等一下再看'],
   },
   {
@@ -60,6 +61,26 @@ const STEPS: Step[] = [
       '同一個網路位址最多 4 個帳號同時在線',
     ],
   },
+];
+
+// 更新檔卡片：看登入器左下角的版本決定要不要下載
+const LAUNCHER_VERSIONS = [
+  {
+    ver: '左下角是 1.1',
+    tag: '要下載更新檔',
+    body: '1.1 沒有自動更新，按「完整檢查」也只會檢查，不會修檔案。照下面的步驟套一次更新檔，新登入器就在裡面。剛裝好完整客戶端的新玩家也是這種。',
+  },
+  {
+    ver: '左下角是 1.2 或更新',
+    tag: '不用下載',
+    body: '每次打開登入器都會自動檢查並下載新的檔案，不用選什麼。更新時要先關掉遊戲，遊戲開著就不會換檔。',
+  },
+];
+
+const UPDATE_STEPS = [
+  '關掉遊戲和登入器。',
+  '下載更新檔，解壓到「懷舊天堂2」資料夾（裡面有 system_R 的那一層），選擇全部取代。新登入器會直接蓋掉舊的。',
+  '重開登入器，左下角變成「登入器 1.2」或更新的版本就完成了，以後不用再手動下載。',
 ];
 
 const OLD_LAUNCHER = [
@@ -120,12 +141,21 @@ const FAQ = [
     <article id="update" class="ice-card scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
       <p class="font-latin text-xs tracking-[0.3em] text-frost-400">03 · UPDATE 12/23</p>
       <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">更新檔</h2>
-      <p class="mt-4 leading-7 text-silver-400">已經裝好客戶端的玩家，下載這個約 3.6MB 的更新檔就好，不用重新下載完整客戶端。</p>
-      <ul class="mt-4 space-y-2 text-sm leading-7 text-silver-300">
-        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>先關掉遊戲和登入器，把更新檔解壓到「懷舊天堂2」資料夾（裡面有 system_R 的那一層），選擇全部覆蓋。</li>
-        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>重開登入器，左下角是「登入器 1.2」或更新的版本就完成了。以後會自動更新，不用再手動下載。</li>
-        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>更新內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</li>
+      <p class="mt-4 leading-7 text-silver-400">先打開登入器看左下角的版本，就知道要不要下載。還是 1.1 的話手動套一次就好，之後登入器會自動更新。</p>
+      <ul class="mt-6 grid gap-4 md:grid-cols-2">
+        {LAUNCHER_VERSIONS.map((v) => (
+          <li class="rounded-sm border border-frost-100/10 p-5">
+            <h3 class="font-display text-lg font-bold tracking-[0.08em] text-frost-50">{v.ver}</h3>
+            <p class="mt-1 text-sm font-bold text-frost-300">{v.tag}</p>
+            <p class="mt-2 text-sm leading-7 text-silver-300">{v.body}</p>
+          </li>
+        ))}
       </ul>
+      <h3 class="mt-8 text-sm font-bold text-frost-50">怎麼套更新檔</h3>
+      <ol class="mt-2 list-decimal space-y-2 pl-6 text-sm leading-7 text-silver-300 marker:text-frost-400">
+        {UPDATE_STEPS.map((t) => <li class="pl-1">{t}</li>)}
+      </ol>
+      <p class="mt-6 text-sm leading-7 text-silver-400">更新檔約 3.6MB，包含 12/21 完整客戶端之後的全部更新，只要下載這一份，不用重新下載完整客戶端。這次的內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</p>
       <a href={SITE.update} class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="download" /> 下載更新檔
       </a>
