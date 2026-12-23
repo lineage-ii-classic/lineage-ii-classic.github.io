@@ -9,6 +9,8 @@ export const SITE = {
   discord: 'https://discord.gg/c53nzcQMEC',
   facebook: '',
   download: 'https://drive.google.com/file/d/1mF75hdhrX4rb9B4bEuOX-dJPF3373OwJ/view?usp=sharing',
+  // 給 12/21 完整客戶端用的更新檔（GitHub Releases 標籤 client）
+  update: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_update_20261223.zip',
 };
 
 export const NAV = [

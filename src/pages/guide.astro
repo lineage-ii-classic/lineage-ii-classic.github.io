@@ -30,7 +30,12 @@ const STEPS: Step[] = [
     latin: 'EXTRACT',
     title: '解壓縮',
     body: '在下載好的「懷舊天堂2_完整客戶端_20261221.zip」按右鍵，選「解壓縮全部」；用 7-Zip 或 WinRAR 解也可以，速度比較快。解開後會有一個「懷舊天堂2」資料夾。',
-    points: ['放在空間夠的磁碟，例如 D 槽', '解完確定遊戲能開，壓縮檔就可以刪掉省空間'],
+    points: [
+      '放在空間夠的磁碟，例如 D 槽',
+      '接著下載 12/23 更新檔，解壓到「懷舊天堂2」資料夾裡，選擇全部覆蓋',
+      '解完確定遊戲能開，壓縮檔就可以刪掉省空間',
+    ],
+    link: { href: SITE.update, label: '下載 12/23 更新檔' },
   },
   {
     latin: 'RADMIN VPN',
@@ -89,6 +94,19 @@ const FAQ = [
       <p class="mt-4 leading-7 text-silver-400">開服時間、Radmin VPN 網路、帳號與遊戲問題，都在 Discord。</p>
       <a href={SITE.discord} target="_blank" rel="noopener noreferrer" class="btn btn-line mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="discord" /> 加入 Discord
+      </a>
+    </article>
+    <article id="update" class="ice-card scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
+      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">03 · UPDATE 12/23</p>
+      <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-frost-50">更新檔</h2>
+      <p class="mt-4 leading-7 text-silver-400">已經裝好客戶端的玩家，下載這個約 3.6MB 的更新檔就好，不用重新下載完整客戶端。</p>
+      <ul class="mt-4 space-y-2 text-sm leading-7 text-silver-300">
+        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>先關掉遊戲和登入器，把更新檔解壓到「懷舊天堂2」資料夾（裡面有 system_R 的那一層），選擇全部覆蓋。</li>
+        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>重開登入器就完成了。新登入器以後會自動更新，不用再手動下載。</li>
+        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>更新內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</li>
+      </ul>
+      <a href={SITE.update} class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+        <Icon name="download" /> 下載更新檔
       </a>
     </article>
   </section>
