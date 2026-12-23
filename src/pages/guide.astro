@@ -62,6 +62,21 @@ const STEPS: Step[] = [
   },
 ];
 
+const OLD_LAUNCHER = [
+  '關掉遊戲和登入器。',
+  '重新下載上面的 12/23 更新檔。',
+  '在壓縮檔按右鍵，選「解壓縮全部」，位置選「懷舊天堂2」資料夾（裡面有 system_R 的那一層）。',
+  '問你要不要取代檔案時，選「全部取代」。',
+  '打開「懷舊天堂2」資料夾裡的「懷舊天堂2 AI生態服 新登入器」，不要用桌面的舊捷徑。',
+  '看左下角：登入器 1.2 或更新的版本就成功了，以後會自動更新。',
+];
+
+const STILL_OLD = [
+  '登入器可能沒關乾淨：重開機後再做一次第 3、4 步。',
+  '檔案可能解壓到別的資料夾，例如多了一層「L2_update_20261223」：把裡面的東西全部搬到「懷舊天堂2」資料夾，選擇取代。',
+  '防毒軟體可能擋下了新登入器：截圖到 Discord 詢問。',
+];
+
 const CACHES = [
   { mb: 512, tag: '建議', body: '大多數電腦選這個。' },
   { mb: 1024, tag: '', body: '人多、換地圖時可能比較順，但比較吃記憶體，遊戲較容易因記憶體不足關閉。' },
@@ -108,12 +123,26 @@ const FAQ = [
       <p class="mt-4 leading-7 text-silver-400">已經裝好客戶端的玩家，下載這個約 3.6MB 的更新檔就好，不用重新下載完整客戶端。</p>
       <ul class="mt-4 space-y-2 text-sm leading-7 text-silver-300">
         <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>先關掉遊戲和登入器，把更新檔解壓到「懷舊天堂2」資料夾（裡面有 system_R 的那一層），選擇全部覆蓋。</li>
-        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>重開登入器就完成了。新登入器以後會自動更新，不用再手動下載。</li>
+        <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>重開登入器，左下角是「登入器 1.2」或更新的版本就完成了。以後會自動更新，不用再手動下載。</li>
         <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>更新內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</li>
       </ul>
       <a href={SITE.update} class="btn btn-ice mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="download" /> 下載更新檔
       </a>
+      <div id="old-launcher" class="mt-10 scroll-mt-28 border-t border-frost-100/10 pt-8">
+        <h3 class="font-display text-xl font-bold tracking-[0.08em] text-frost-50">更新後跳出「有 4 個檔案缺少或不同」</h3>
+        <p class="mt-3 leading-7 text-silver-400">登入器左下角如果是 1.1，代表遊戲檔已經更新，但開到的還是舊登入器。舊登入器的「完整檢查」不會修檔案，請照下面做：</p>
+        <ol class="mt-4 list-decimal space-y-2 pl-6 text-sm leading-7 text-silver-300 marker:text-frost-400">
+          {OLD_LAUNCHER.map((t) => <li class="pl-1">{t}</li>)}
+        </ol>
+        <p class="mt-6 text-sm font-bold text-frost-50">左下角還是 1.1</p>
+        <ul class="mt-2 space-y-2 text-sm leading-7 text-silver-300">
+          {STILL_OLD.map((t) => (
+            <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>{t}</li>
+          ))}
+        </ul>
+        <p class="mt-6 text-sm leading-7 text-silver-400">已經是 1.2 還跳警告的話，按「完整檢查」，把「完整檢查結果.txt」拿到 Discord 詢問。</p>
+      </div>
     </article>
     <article id="cache" class="ice-card scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
       <p class="font-latin text-xs tracking-[0.3em] text-frost-400">04 · CACHE</p>
