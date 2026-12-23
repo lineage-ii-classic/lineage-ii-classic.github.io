@@ -11,6 +11,10 @@ const rankTabs = [
   { key: 'clan', label: '血盟' },
   { key: 'hero', label: '本期英雄' },
 ];
+
+// 聖誕節公告：台灣時間 2027-01-04 00:00 活動結束，網站每小時重新建置，過了就不再顯示
+const XMAS_END = Date.UTC(2027, 0, 3, 16, 0);
+const showXmas = Date.now() < XMAS_END;
 ---
 <Base>
   <!-- ═════ 主視覺 ═════ -->
@@ -51,6 +55,13 @@ const rankTabs = [
     </p>
 
     <div class="relative mx-auto w-full max-w-5xl px-5 text-center md:px-8">
+      {showXmas && (
+        <a href={withBase('/events#christmas')} class="ice-card group mx-auto mb-10 mt-6 block max-w-2xl rounded-sm px-5 py-4 text-center" data-reveal>
+          <span class="block font-display text-lg font-bold tracking-[0.08em] text-frost-50 md:text-xl">🎄 聖誕節活動 12/24 – 1/3</span>
+          <span class="mt-1 block text-sm leading-7 text-silver-300">打怪組聖誕樹抽獎，每晚 19:30、22:30 救雪人，12/25 獎勵大加碼</span>
+          <span class="mt-1 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-frost-300 underline decoration-frost-300/40 underline-offset-4 transition-colors group-hover:text-frost-100">看完整公告 <Icon name="arrow" /></span>
+        </a>
+      )}
       <p class="eyebrow justify-center before:hidden" data-reveal>LINEAGE II · HIGH FIVE</p>
       <h1 class="mt-6 font-display text-5xl font-black leading-tight tracking-[0.12em] text-frost-50 drop-shadow-[0_8px_40px_rgb(63_157_224_/_0.35)] md:text-7xl" data-reveal style="--reveal-delay:120ms">
         懷舊天堂2<br class="md:hidden" /><span class="bg-gradient-to-b from-frost-50 to-frost-300 bg-clip-text text-transparent">芙蕾雅</span>AI服
