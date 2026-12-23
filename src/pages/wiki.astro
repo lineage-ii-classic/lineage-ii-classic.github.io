@@ -5,17 +5,37 @@ import { withBase } from '../data/site';
 
 const alliances = [
   {
-    castle: '亞丁城',
     side: '亞丁聯軍',
-    note: '屬於亞丁城主的聯軍血盟',
+    color: '#7eb6f2',
+    main: '亞丁城',
+    lands: '奇岩城、歐瑞城、海因斯城',
+    note: '玩家血盟拿下亞丁城，也算這一方。',
     clans: ['亂世皇朝', '戰盟', '血色黎明', '天下', '流域王朝', '黑石公會', '今晚打老虎', '傳奇', '天罰'],
   },
   {
-    castle: '魯因城',
     side: '魯因聯軍',
-    note: '屬於魯因城主的聯軍血盟',
+    color: '#ef8080',
+    main: '魯因城',
+    lands: '古魯丁城、高達德城、修加特城',
+    note: '玩家血盟拿下魯因城，也算這一方。',
     clans: ['皇族', '英雄無敵', '風雲天下', '弒神殿', '殺神', '風雲', '不敗神話', '幽冥帝國', '永夜降臨'],
   },
+  {
+    side: '中立同盟',
+    color: '#d5d9e0',
+    main: '',
+    lands: '狄恩城',
+    note: '不加入兩方的戰爭，只守自己的城堡。',
+    clans: ['滅世之刃', '逆天而行', '萬王之王', '深淵禁區'],
+  },
+];
+
+const rules = [
+  '自己的領地被佔領，聯軍會設法搶回來，也會進攻對方的城堡。',
+  '聯軍會看戰況決定進攻或防守。主城遭到大量血盟進攻時，可能會派兵支援。',
+  '中立同盟平常只守自己的城堡。如果一座城都沒有，就會挑一座玩家的城堡進攻。',
+  '玩家血盟拿下亞丁城，算亞丁聯軍的一方；拿下魯因城，算魯因聯軍的一方。',
+  '同一個玩家同盟同時拿下兩座主城時，算先拿下那座主城的陣營，另一方聯軍會設法奪回自己的主城。',
 ];
 ---
 <Base title="領地勢力" description="懷舊天堂2芙蕾雅AI服的領地勢力，以及遊戲內目前各城堡的佔領血盟。">
@@ -39,14 +59,20 @@ const alliances = [
     </div>
   </section>
   <section class="mx-auto max-w-7xl px-5 pb-8 md:px-8">
-    <h2 class="font-display text-2xl font-black tracking-[0.1em] text-frost-50">聯軍血盟</h2>
-    <div class="mt-6 grid gap-5 lg:grid-cols-2">
+    <h2 class="font-display text-2xl font-black tracking-[0.1em] text-frost-50">三方勢力</h2>
+    <p class="mt-3 max-w-3xl text-sm leading-7 text-silver-400">九座城堡分成三方勢力，各血盟會為自己的陣營爭奪領地。</p>
+    <div class="mt-6 grid gap-5 lg:grid-cols-3">
       {alliances.map((row) => (
-        <article class="ice-card rounded-sm p-6 md:p-8">
-          <h3 class="font-display text-2xl font-black tracking-[0.12em] text-frost-50">{row.castle}</h3>
-          <p class="mt-2 text-lg tracking-[0.12em] text-gold-300">{row.side}</p>
-          <p class="mt-1 text-sm text-silver-400">{row.note}</p>
-          <ul class="mt-5 grid grid-cols-2 gap-2 sm:grid-cols-3" data-roster={row.side}>
+        <article class="ice-card rounded-sm border-t-2 p-6" style={`border-top-color:${row.color}`}>
+          <h3 class="font-display text-2xl font-black tracking-[0.12em]" style={`color:${row.color}`}>{row.side}</h3>
+          <dl class="mt-3 grid grid-cols-[3rem_1fr] gap-y-1 text-sm leading-7 text-frost-50">
+            {row.main && <dt class="text-silver-400">主城</dt>}
+            {row.main && <dd>{row.main}</dd>}
+            <dt class="text-silver-400">領地</dt>
+            <dd>{row.lands}</dd>
+          </dl>
+          <p class="mt-2 text-sm leading-7 text-silver-400">{row.note}</p>
+          <ul class="mt-4 grid grid-cols-2 gap-2 sm:grid-cols-3 lg:grid-cols-2" data-roster={row.side}>
             {row.clans.map((clan) => (
               <li class="rounded-sm border border-frost-100/15 bg-night-950/70 px-3 py-3 text-center tracking-[0.08em] text-frost-50">{clan}</li>
             ))}
@@ -54,22 +80,20 @@ const alliances = [
         </article>
       ))}
     </div>
+    <h2 class="mt-12 font-display text-2xl font-black tracking-[0.1em] text-frost-50">戰爭規則</h2>
+    <ol class="mt-4 max-w-3xl list-decimal space-y-2 pl-6 text-sm leading-7 text-silver-300">
+      {rules.map((rule) => <li>{rule}</li>)}
+    </ol>
   </section>
   <section class="mx-auto max-w-7xl px-5 pb-20 md:px-8">
     <h2 class="font-display text-2xl font-black tracking-[0.1em] text-frost-50">羊皮紙世界地圖</h2>
     <p class="mt-3 max-w-3xl text-sm leading-7 text-silver-400">
-      依芙蕾雅大陸的位置畫的示意地圖。亞丁聯軍佔領的城堡是藍色，魯因聯軍是紅色。亞丁城主的血盟算進亞丁聯軍，魯因城主的血盟算進魯因聯軍。同一個聯盟同時占領亞丁城和魯因城時，兩邊聯軍改成同一種紅藍相間。兩邊都不是的城堡各自一色。每小時跟著伺服器上的佔領資料換。
+      依芙蕾雅大陸的位置畫的示意地圖。亞丁聯軍佔領的城堡是藍色，魯因聯軍是紅色，中立同盟是銀白色，其他血盟各自一色。每小時跟著伺服器上的佔領資料換。
     </p>
     <div class="parchment relative mt-6 overflow-hidden rounded-sm p-3 sm:p-5" data-reveal>
       <div class="parchment-grain" aria-hidden="true"></div>
       <div class="relative" data-world-map>
         <svg viewBox="0 0 1200 860" class="block h-auto w-full" role="img" aria-label="芙蕾雅大陸九座城堡領地">
-          <defs>
-            <pattern id="alliance-mix" width="22" height="22" patternUnits="userSpaceOnUse" patternTransform="rotate(45)">
-              <rect width="22" height="22" fill="#7eb6f2"></rect>
-              <rect width="11" height="22" fill="#ef8080"></rect>
-            </pattern>
-          </defs>
           <rect width="1200" height="860" fill="#7f9ea3" opacity="0.72"></rect>
           <rect x="16" y="16" width="1168" height="828" fill="none" stroke="#5c4632" stroke-width="2.2"></rect>
           <rect x="24" y="24" width="1152" height="812" fill="none" stroke="#5c4632" stroke-width="0.6" opacity="0.7"></rect>
