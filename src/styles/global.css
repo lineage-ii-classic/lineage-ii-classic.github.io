@@ -270,7 +270,7 @@
     white-space: nowrap;
   }
   /* 最南邊那座城貼著圖的下緣，名牌往上放 */
-  .world-map-label[data-map-label="海因斯城"] {
+  .world-map-label[data-map-label="因納得立城"] {
     translate: -50% -70%;
   }
   @media (max-width: 639px) {
