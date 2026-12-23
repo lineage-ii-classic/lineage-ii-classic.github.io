@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24T03:45:02+08:00",
+  "updated": "2026-12-24T04:45:02+08:00",
   "server": "online",
-  "online": 2090,
+  "online": 2094,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -38,10 +38,10 @@
           {"name":"酒醉皇帝","value":529,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":167491,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":167492,"sub":"Lv 11"},
           {"name":"中国工商银行","value":38253,"sub":"Lv 11"},
           {"name":"夢想家","value":25461,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":16220,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":16219,"sub":"Lv 11"},
           {"name":"凌云阁","value":8528,"sub":"Lv 11"},
           {"name":"輝煌時代","value":5829,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
