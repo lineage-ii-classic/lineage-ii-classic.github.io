@@ -11,6 +11,8 @@ export const SITE = {
   download: 'https://drive.google.com/file/d/1mF75hdhrX4rb9B4bEuOX-dJPF3373OwJ/view?usp=sharing',
   // 給 12/21 完整客戶端用的更新檔（GitHub Releases 標籤 client）
   update: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_update_20261223.zip',
+  // 快取大小三選一，只有 system_R/l2.ini；後面接 256.zip、512.zip、1024.zip
+  cache: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_cache_',
 };
 
 export const NAV = [
