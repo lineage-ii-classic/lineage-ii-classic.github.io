@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-23T15:45:01+08:00",
+  "updated": "2026-12-23T16:45:01+08:00",
   "server": "online",
   "online": 88,
   "bosses": [
@@ -17,12 +17,12 @@
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":89,"sub":"夢想家"},
           {"name":"貓王","value":89,"sub":"前列腺組織"},
+          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"雄哥","value":89,"sub":""},
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"},
-          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"任我行","value":89,"sub":"中国工商银行"}
     ],
     "pvp": [
@@ -30,7 +30,7 @@
           {"name":"貓王","value":6876,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5359,"sub":""},
           {"name":"楊庫克","value":1890,"sub":"輝煌時代"},
-          {"name":"麤","value":1752,"sub":"前列腺組織"},
+          {"name":"麤","value":1754,"sub":"前列腺組織"},
           {"name":"任我行","value":1452,"sub":"中国工商银行"},
           {"name":"小悠","value":1319,"sub":"輝煌時代"},
           {"name":"雄哥","value":1120,"sub":""},
@@ -38,9 +38,9 @@
           {"name":"閃身飛逝","value":497,"sub":"夢想家"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":167347,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":167348,"sub":"Lv 11"},
           {"name":"中国工商银行","value":38270,"sub":"Lv 11"},
-          {"name":"夢想家","value":24728,"sub":"Lv 11"},
+          {"name":"夢想家","value":24827,"sub":"Lv 11"},
           {"name":"戰神修羅","value":16215,"sub":"Lv 11"},
           {"name":"凌云阁","value":8539,"sub":"Lv 11"},
           {"name":"輝煌時代","value":5830,"sub":"Lv 11"},
@@ -50,10 +50,10 @@
           {"name":"少年歌行","value":1235,"sub":"Lv 11"}
     ],
     "hero": [
+          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"雄瘋","value":89,"sub":""},
-          {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"殺手阿一","value":89,"sub":"戰神修羅"},
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"},
