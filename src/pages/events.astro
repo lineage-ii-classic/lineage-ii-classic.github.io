@@ -65,6 +65,21 @@ const fmt = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: '
   <PageBanner title="最新活動" latin="EVENTS" lead="平日每晚四場對戰活動，週末輪流攻城、領地戰。時間都是台灣時間。" image="/assets/art/banner-strategy.webp" position="center 35%" />
 
   <section class="mx-auto max-w-5xl px-5 pt-20 md:px-8">
+    <article id="droplist-fix" class="ice-card mb-5 scroll-mt-28 rounded-sm p-7 md:p-8" data-reveal>
+      <p class="font-latin text-xs tracking-[0.3em] text-frost-400">NEWS · 12/23</p>
+      <h2 class="mt-3 font-display text-xl font-bold tracking-[0.08em] text-frost-50 md:text-2xl">掉落查詢頁修正公告</h2>
+      <p class="mt-3 text-[15px] leading-7 text-silver-400">下次開服後，Shift 點怪物看到的掉落機率，會改成每件道具的實際機率。</p>
+      <p class="mt-3 text-[15px] font-bold leading-7 text-frost-100">這次只修正顯示，實際掉落機率沒有調整。以前打得到的，現在一樣打得到。</p>
+      <h3 class="mt-6 border-t border-frost-100/8 pt-5 font-bold text-frost-50">為什麼數字會變？</h3>
+      <p class="mt-2 text-[15px] leading-7 text-silver-400">有些道具是「好幾件裡面最多掉一件」。舊的頁面沒有把這點算清楚，顯示的數字比實際高。舉例：某組三件道具，每件原本顯示 23.33%，實際是 16.42%，修正後就會顯示 16.42%。</p>
+      <h3 class="mt-6 font-bold text-frost-50">修正內容</h3>
+      <ul class="mt-2 space-y-2 text-[15px] leading-7 text-silver-300">
+          <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>多件最多掉一件的道具，改為顯示每件的實際機率，多數會比以前低。</li>
+          <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>精英怪原本顯示的機率偏高，改為實際機率，與同種的一般怪相同。</li>
+          <li class="flex gap-2"><span class="text-frost-400" aria-hidden="true">❄</span>部分首領的極低機率道具，原本顯示得比實際低，也一併修正。</li>
+      </ul>
+      <p class="mt-6 border-t border-frost-100/8 pt-5 text-sm leading-7 text-silver-400">機率會受等級差影響。組隊時頁面以隊伍等級計算，實際掉落則看傷害最高的玩家等級，兩者可能略有不同。造成誤會，敬請見諒，感謝大家的支持！</p>
+    </article>
     <article class="ice-card flex flex-col gap-6 rounded-sm p-7 md:flex-row md:items-center md:justify-between md:p-8" data-reveal>
       <div>
         <p class="font-latin text-xs tracking-[0.3em] text-frost-400">NEWS · 12/21</p>
