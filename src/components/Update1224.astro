@@ -27,7 +27,7 @@ const ERTHEIA: { name: string; tables: Table[] }[] = [
     tables: [
       {
         title: '基礎能力',
-        groups: [{ rows: [['力量', '70', '40'], ['體質', '70', '43'], ['敏捷', '52', '30'], ['智力', '40', '21'], ['精神', '39', '25'], ['智慧', '37', '11']] }],
+        groups: [{ rows: [['力量', '70', '40'], ['體質', '70', '43'], ['敏捷', '52', '30'], ['智力', '40', '21'], ['精神', '39', '25'], ['智慧', '37', '11'], ['跑速', '140', '115']] }],
       },
       {
         title: '被動技能',
@@ -61,6 +61,7 @@ const ERTHEIA: { name: string; tables: Table[] }[] = [
           { name: '雙重進擊（技能 18 級起）', rows: [['減目標物防', '30%', '10%']] },
           { name: '鋼鐵精神', rows: [['無敵', '有', '取消'], ['持續時間', '30 秒', '10 秒'], ['強化時間後', '31～40 秒', '11～15 秒']] },
           { name: '閃避回身', rows: [['冷卻', '5 秒', '30 秒']] },
+          { name: '壓制戰能', rows: [['減目標跑速', '180 點', '30%']] },
         ],
       },
     ],
@@ -70,7 +71,7 @@ const ERTHEIA: { name: string; tables: Table[] }[] = [
     tables: [
       {
         title: '基礎能力',
-        groups: [{ rows: [['智力', '70', '41'], ['智慧', '70', '20'], ['精神', '70', '39'], ['力量', '37', '22'], ['體質', '42', '27'], ['敏捷', '27', '21']] }],
+        groups: [{ rows: [['智力', '70', '41'], ['智慧', '70', '20'], ['精神', '70', '39'], ['力量', '37', '22'], ['體質', '42', '27'], ['敏捷', '27', '21'], ['跑速', '132', '120']] }],
       },
       {
         title: '被動技能',
@@ -103,7 +104,12 @@ const ERTHEIA: { name: string; tables: Table[] }[] = [
       },
       {
         title: '其他效果',
-        groups: [{ name: '風之訊號（技能 4 級）', rows: [['減目標魔防', '50%', '30%']] }],
+        groups: [
+          { name: '風之訊號（技能 4 級）', rows: [['減目標魔防', '50%', '30%']] },
+          { name: '水之狂襲', rows: [['暈眩', '5 秒', '2 秒']] },
+          { name: '極限風颮', rows: [['冷卻', '30 秒', '180 秒']] },
+          { name: '沙哈執行者', rows: [['減目標跑速', '180 點', '30%']] },
+        ],
       },
     ],
   },
@@ -199,7 +205,19 @@ const link = 'inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure
   <p class={eyebrow}>BALANCE · 12/24</p>
   <h2 class={title}>翼人職業下修</h2>
   <p class="mt-3 text-[15px] font-bold leading-7 text-ink-800">參照芙蕾雅版本的強度調整，伺服器下次重開後生效。</p>
-  <p class="mt-3 text-[15px] leading-7 text-ink-600">點職業名稱，展開主要項目的改前、改後對照。技能數字以角色 85 級學到的等級為準；標 ★ 的是 85 級之後才學得到的招式，列第 1 級的威力。</p>
+  <h3 class={section}>兩個職業都要注意</h3>
+  <ul class={list}>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>10 級以上死亡會開始掉經驗，跟其他種族一樣。</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>跑速下修：鬥士 140 改 115，法師 132 改 120。</li>
+  </ul>
+
+  <h3 class={section}>技能修正</h3>
+  <ul class={list}>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>修復翼人鬥士「迴旋飛踢」放不出來的問題。</li>
+  </ul>
+
+  <h3 class={section}>數值對照</h3>
+  <p class="mt-2 text-[15px] leading-7 text-ink-600">點職業名稱，展開主要項目的改前、改後對照。技能數字以角色 85 級學到的等級為準；標 ★ 的是 85 級之後才學得到的招式，列第 1 級的威力。</p>
   <div class="mt-5 grid items-start gap-4 md:grid-cols-2">
     {ERTHEIA.map((job) => (
       <details class="group rounded-sm border border-gold-500/50 bg-paper-50">
