@@ -32,11 +32,11 @@ const STEPS: Step[] = [
     body: '在下載好的「懷舊天堂2_完整客戶端_20261221.zip」按右鍵，選「解壓縮全部」；用 7-Zip 或 WinRAR 解也可以，速度比較快。解開後會有一個「懷舊天堂2」資料夾。',
     points: [
       '放在空間夠的磁碟，例如 D 槽',
-      '接著一定要套一次 12/23 更新檔：解壓到「懷舊天堂2」資料夾裡，選擇全部覆蓋',
+      '接著一定要套一次 12/24 更新檔：解壓到「懷舊天堂2」資料夾裡，選擇全部覆蓋',
       '完整客戶端裡的登入器是舊的 1.1，不會自動更新；更新檔會把它換成 1.2，之後就會自動更新',
       '解完確定遊戲能開，壓縮檔就可以刪掉省空間',
     ],
-    link: { href: SITE.update, label: '下載 12/23 更新檔' },
+    link: { href: SITE.update, label: '下載 12/24 更新檔' },
   },
   {
     latin: 'RADMIN VPN',
@@ -85,7 +85,7 @@ const UPDATE_STEPS = [
 
 const OLD_LAUNCHER = [
   '關掉遊戲和登入器。',
-  '重新下載上面的 12/23 更新檔。',
+  '重新下載上面的 12/24 更新檔。',
   '在壓縮檔按右鍵，選「解壓縮全部」，位置選「懷舊天堂2」資料夾（裡面有 system_R 的那一層）。',
   '問你要不要取代檔案時，選「全部取代」。',
   '打開「懷舊天堂2」資料夾裡的「懷舊天堂2 AI生態服 新登入器」，不要用桌面的舊捷徑。',
@@ -94,7 +94,7 @@ const OLD_LAUNCHER = [
 
 const STILL_OLD = [
   '登入器可能沒關乾淨：重開機後再做一次第 3、4 步。',
-  '檔案可能解壓到別的資料夾，例如多了一層「L2_update_20261223」：把裡面的東西全部搬到「懷舊天堂2」資料夾，選擇取代。',
+  '檔案可能解壓到別的資料夾，例如多了一層「L2_update_20261224」：把裡面的東西全部搬到「懷舊天堂2」資料夾，選擇取代。',
   '防毒軟體可能擋下了新登入器：截圖到 Discord 詢問。',
 ];
 
@@ -139,7 +139,7 @@ const FAQ = [
       </a>
     </article>
     <article id="update" class="l2-frame scroll-mt-28 rounded-sm p-8 md:col-span-2" data-reveal>
-      <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">03 · UPDATE 12/23</p>
+      <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">03 · UPDATE 12/24</p>
       <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-ink-900">更新檔</h2>
       <p class="mt-4 leading-7 text-ink-600">先打開登入器看左下角的版本，就知道要不要下載。還是 1.1 的話手動套一次就好，之後登入器會自動更新。</p>
       <ul class="mt-6 grid gap-4 md:grid-cols-2">
@@ -155,7 +155,8 @@ const FAQ = [
       <ol class="mt-2 list-decimal space-y-2 pl-6 text-sm leading-7 text-ink-700 marker:text-gold-700">
         {UPDATE_STEPS.map((t) => <li class="pl-1">{t}</li>)}
       </ol>
-      <p class="mt-6 text-sm leading-7 text-ink-600">更新檔約 3.6MB，包含 12/21 完整客戶端之後的全部更新，只要下載這一份，不用重新下載完整客戶端。這次的內容：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</p>
+      <p class="mt-6 text-sm leading-7 text-ink-600">更新檔約 5.8MB，包含 12/21 完整客戶端之後的全部更新，只要下載這一份，不用重新下載完整客戶端。12/24 新增：翼人創角畫面會顯示角色、龍之腰帶禮盒的名稱與圖示、翼人技能與部分道具的說明。之前的內容也都在裡面：古都亞坎閃退修正、拉蒙娜與特拉斯肯的攻擊動作、武器數值與護身符說明、會自動更新的登入器。</p>
+      <p class="mt-2 text-sm leading-7 text-ink-600">翼人技能和部分道具的新說明，要等伺服器下次重開後才會跟遊戲裡的實際效果一致。</p>
       <a href={SITE.update} class="btn btn-gold mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
         <Icon name="download" /> 下載更新檔
       </a>
