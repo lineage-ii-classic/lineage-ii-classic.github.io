@@ -1,10 +1,10 @@
 {
-  "updated": "2026-12-25T05:45:02+08:00",
+  "updated": "2026-12-25T06:45:02+08:00",
   "server": "online",
-  "online": 2078,
+  "online": 2076,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
-    {"name":"核心","alive":true},
+    {"name":"核心","alive":false},
     {"name":"奧爾芬","alive":true},
     {"name":"巴溫","alive":true},
     {"name":"安塔瑞斯","alive":true},
