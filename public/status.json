@@ -1,9 +1,9 @@
 {
-  "updated": "2026-12-24T21:45:02+08:00",
+  "updated": "2026-12-24T22:45:02+08:00",
   "server": "online",
-  "online": 2055,
+  "online": 2064,
   "bosses": [
-    {"name":"巨蟻女王","alive":true},
+    {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
     {"name":"奧爾芬","alive":false},
     {"name":"巴溫","alive":true},
@@ -26,24 +26,24 @@
           {"name":"任我行","value":89,"sub":"中国工商银行"}
     ],
     "pvp": [
-          {"name":"之","value":10951,"sub":"前列腺組織"},
-          {"name":"雄哥","value":6962,"sub":"歡樂"},
+          {"name":"之","value":11089,"sub":"前列腺組織"},
+          {"name":"雄哥","value":7131,"sub":"歡樂"},
           {"name":"貓王","value":6876,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":5511,"sub":"歡樂"},
+          {"name":"雄瘋","value":5607,"sub":"歡樂"},
           {"name":"楊庫克","value":1948,"sub":"輝煌時代"},
           {"name":"麤","value":1755,"sub":"前列腺組織"},
           {"name":"任我行","value":1462,"sub":"中国工商银行"},
           {"name":"小悠","value":1319,"sub":"輝煌時代"},
           {"name":"贔","value":740,"sub":"前列腺組織"},
-          {"name":"酒醉皇帝","value":529,"sub":"酒國天下"}
+          {"name":"酒醉皇帝","value":618,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":155558,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38261,"sub":"Lv 11"},
-          {"name":"夢想家","value":26058,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":16216,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8531,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":5810,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":155591,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38251,"sub":"Lv 11"},
+          {"name":"夢想家","value":26016,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":16209,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8525,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":5842,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
