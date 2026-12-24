@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-24T07:45:02+08:00",
+  "updated": "2026-12-24T08:45:02+08:00",
   "server": "online",
-  "online": 2097,
+  "online": 2087,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -40,7 +40,7 @@
     "clan": [
           {"name":"前列腺組織","value":155550,"sub":"Lv 11"},
           {"name":"中国工商银行","value":38253,"sub":"Lv 11"},
-          {"name":"夢想家","value":25434,"sub":"Lv 11"},
+          {"name":"夢想家","value":26084,"sub":"Lv 11"},
           {"name":"戰神修羅","value":16221,"sub":"Lv 11"},
           {"name":"凌云阁","value":8528,"sub":"Lv 11"},
           {"name":"輝煌時代","value":5797,"sub":"Lv 11"},
