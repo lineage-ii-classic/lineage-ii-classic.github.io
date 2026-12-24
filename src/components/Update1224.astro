@@ -1,0 +1,247 @@
+---
+import Icon from './Icon.astro';
+import { withBase } from '../data/site';
+
+// 12/24 更新公告（羚羊給的內容，數字照 gameserver/data 的技能檔、模板、骰子貓貓腳本核對過）
+const BOSSES = [
+  { name: '三王', who: '核心、螞蟻女王、奧爾芬', changes: ['整體數值提升'] },
+  { name: '五王', who: '四龍、巴溫', changes: ['整體數值提升', '稀有裝備、道具的掉落率提高', '新增更多稀有裝備、道具'] },
+  { name: '世界首領', who: '地蟲特拉斯肯', changes: ['稀有裝備、道具的掉落率提高'] },
+];
+
+const DICE = [
+  ['在哪裡', '奇岩廣場，贊助幣走私商旁邊的一隻貓，頭上寫著「五選一」'],
+  ['誰能玩', '40 級以上的角色'],
+  ['每注', '10 萬～1 億天幣'],
+  ['次數', '每天不限次數'],
+];
+
+type Row = [item: string, before: string, after: string];
+interface Table {
+  title: string;
+  groups: { name?: string; rows: Row[] }[];
+}
+const ERTHEIA: { name: string; tables: Table[] }[] = [
+  {
+    name: '翼人鬥士',
+    tables: [
+      {
+        title: '基礎能力',
+        groups: [{ rows: [['力量', '70', '40'], ['體質', '70', '43'], ['敏捷', '52', '30'], ['智力', '40', '21'], ['精神', '39', '25'], ['智慧', '37', '11']] }],
+      },
+      {
+        title: '被動技能',
+        groups: [
+          { name: '優越精通拳技', rows: [['物攻', '×1.45，再 +3378', '×1.1，再 +320'], ['致命傷害', '×1.45', '不加成'], ['致命率', '+60', '+20']] },
+          { name: '優越精通輕裝甲', rows: [['物防', '×1.1，再 +1657', '+100'], ['魔防', '+949', '+60'], ['迴避', '+12', '+10']] },
+          { name: '優越穩定', rows: [['血', '+6004', '+480'], ['CP', '+545', '+240']] },
+          { name: '優越力量', rows: [['力量（1／2／3 級）', '+2／4／14', '+1／2／3']] },
+        ],
+      },
+      {
+        title: '招式威力',
+        groups: [
+          {
+            rows: [
+              ['雙重進擊', '18990', '2900'],
+              ['逆旋衝擊', '28134', '4000'],
+              ['迴旋連踢', '35167', '4500'],
+              ['重力躍擊', '35167', '7500'],
+              ['迴旋飛踢', '19693', '6000'],
+              ['負重逆轉', '19693', '6000'],
+              ['重力休克 ★', '17266', '4000'],
+              ['重拳之擊 ★', '91570', '5220'],
+            ],
+          },
+        ],
+      },
+      {
+        title: '其他效果',
+        groups: [
+          { name: '雙重進擊（技能 18 級起）', rows: [['減目標物防', '30%', '10%']] },
+          { name: '鋼鐵精神', rows: [['無敵', '有', '取消'], ['持續時間', '30 秒', '10 秒'], ['強化時間後', '31～40 秒', '11～15 秒']] },
+          { name: '閃避回身', rows: [['冷卻', '5 秒', '30 秒']] },
+        ],
+      },
+    ],
+  },
+  {
+    name: '翼人法師',
+    tables: [
+      {
+        title: '基礎能力',
+        groups: [{ rows: [['智力', '70', '41'], ['智慧', '70', '20'], ['精神', '70', '39'], ['力量', '37', '22'], ['體質', '42', '27'], ['敏捷', '27', '21']] }],
+      },
+      {
+        title: '被動技能',
+        groups: [
+          { name: '優越精通鈍器', rows: [['魔攻', '×1.4，再 +1050', '×1.27，再 +99'], ['施法速度', '×1.3', '×1.15'], ['魔法致命率', '+10', '+1'], ['魔法致命傷害', '×1.1', '不加成']] },
+          { name: '優越精通長袍', rows: [['物防', '×1.1，再 +1333', '+78'], ['魔防', '+949', '+108']] },
+          { name: '優越快速恢復', rows: [['血', '+4891', '不加'], ['魔力', '+692', '+240']] },
+          { name: '優越力量', rows: [['智力（1／2／3 級）', '+2／4／16', '+1／2／3']] },
+          { name: '魔法潛能', rows: [['魔法致命傷害', '+500（會頂到 10 倍上限）', '×1.05']] },
+        ],
+      },
+      {
+        title: '招式威力',
+        groups: [
+          {
+            rows: [
+              ['水之詛擊', '171', '45'],
+              ['水之閃焰', '501', '105'],
+              ['水之狂襲', '420', '86'],
+              ['風暴怒擊', '255', '120'],
+              ['水之奪取', '386', '95'],
+              ['空中疾襲', '376', '117'],
+              ['沙哈執行者', '533', '240'],
+              ['神之風暴 ★', '448', '170'],
+              ['強雷風颮（1～4 級）', '50／100／150／200', '20／35／50／65'],
+              ['毀滅閃雷', '150', '50'],
+            ],
+          },
+        ],
+      },
+      {
+        title: '其他效果',
+        groups: [{ name: '風之訊號（技能 4 級）', rows: [['減目標魔防', '50%', '30%']] }],
+      },
+    ],
+  },
+];
+
+const card = 'l2-frame mb-5 scroll-mt-28 rounded-sm p-7 md:p-8';
+const eyebrow = 'font-latin text-xs font-bold tracking-[0.2em] text-gold-700';
+const title = 'mt-3 font-display text-xl font-bold tracking-[0.08em] text-ink-900 md:text-2xl';
+const section = 'mt-6 border-t border-gold-500/30 pt-5 font-bold text-ink-900';
+const list = 'mt-2 space-y-2 text-[15px] leading-7 text-ink-700';
+const link = 'inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700';
+---
+<article id="update-1224" class={card} data-reveal>
+  <p class={eyebrow}>UPDATE · 12/24</p>
+  <h2 class={title}>12/24 更新公告</h2>
+  <p class="mt-3 text-[15px] font-bold leading-7 text-ink-800">翼人創角畫面和官網新介面已經上線，其他項目在伺服器下次重開後生效。</p>
+
+  <h3 class={section}>首領挑戰</h3>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {BOSSES.map((b) => (
+      <div class="rounded-sm border border-gold-500/30 p-5">
+        <p class="font-bold text-ink-900">{b.name}</p>
+        <p class="mt-1 text-sm leading-6 text-ink-600">{b.who}</p>
+        <ul class={list}>
+          {b.changes.map((c) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>{c}</li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <h3 class={section}>改成可以交易</h3>
+  <ul class={list}>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>古代強化結晶、神聖強化結晶</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>王靈魂之瓶碎片</li>
+  </ul>
+
+  <h3 class={section}>修正與調整</h3>
+  <ul class={list}>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>修復翼人創角畫面看不到角色的問題，登入器 1.2 會自動更新。</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>調整手動防外掛的偵測頻率。</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>修正拍賣行 AI 購買道具的價格上限。</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>官方網站介面全面更新。</li>
+  </ul>
+
+  <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-gold-500/30 pt-5">
+    <a href="#dice-cat" class={link}>新玩法：骰子貓貓五選一 <Icon name="arrow" /></a>
+    <a href="#ertheia" class={link}>翼人職業下修 <Icon name="arrow" /></a>
+    <a href={withBase('/guide')} class={link}>下載 12/24 更新檔 <Icon name="arrow" /></a>
+  </div>
+</article>
+
+<article id="dice-cat" class={card} data-reveal>
+  <p class={eyebrow}>NEW · 12/24</p>
+  <h2 class={title}>新玩法：骰子貓貓五選一</h2>
+  <p class="mt-3 text-[15px] font-bold leading-7 text-ink-800">伺服器下次重開後登場，不用更新客戶端。</p>
+  <dl class="mt-5 grid gap-px overflow-hidden rounded-sm border border-gold-500/30 bg-gold-500/35 sm:grid-cols-2">
+    {DICE.map(([k, v]) => (
+      <div class="bg-paper-50 px-5 py-4">
+        <dt class="text-sm text-ink-600">{k}</dt>
+        <dd class="mt-1 text-[15px] font-bold leading-7 text-ink-900">{v}</dd>
+      </div>
+    ))}
+  </dl>
+
+  <h3 class={section}>怎麼玩</h3>
+  <ol class="mt-2 list-decimal space-y-2 pl-5 text-[15px] leading-7 text-ink-700 marker:font-bold marker:text-gold-700">
+    <li>點骰子貓貓，輸入下注金額。</li>
+    <li>從 1～5 按一個你猜的數字，按下去就直接扣天幣。</li>
+    <li>貓貓馬上開出一個數字，五個數字的機會都一樣。</li>
+  </ol>
+  <div class="mt-4 grid gap-4 sm:grid-cols-2">
+    <div class="rounded-sm border border-gold-500/70 p-5">
+      <p class="font-bold text-ink-900">猜中：拿回下注金額的 4 倍（含本金）</p>
+      <p class="mt-2 text-[15px] leading-7 text-ink-600">例如押 1,000 萬，拿回 4,000 萬，淨賺 3,000 萬。</p>
+    </div>
+    <div class="rounded-sm border border-gold-500/30 p-5">
+      <p class="font-bold text-ink-900">沒猜中：下注的天幣歸貓貓</p>
+      <p class="mt-2 text-[15px] leading-7 text-ink-600">例如押 1,000 萬，就輸 1,000 萬。</p>
+    </div>
+  </div>
+  <p class="mt-4 text-[15px] leading-7 text-ink-600">想接著玩：押完後下面會多一排「同金額再押」，直接按數字就用一樣的金額再押，不用重打。</p>
+
+  <h3 class={section}>其他規則</h3>
+  <ul class={list}>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>每注至少間隔 1 秒。</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>擺攤、交易中、死亡、奧林匹亞比賽中不能玩。</li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span>每天的獎金有限，發完會顯示「今天的獎金發完了，明天再來」，凌晨 12 點後重新開放。</li>
+  </ul>
+  <p class="mt-6 border-t border-gold-500/30 pt-5 text-[15px] font-bold leading-7 text-ink-800">小賭怡情，長期玩下來平均是輸的，請量力而為。</p>
+</article>
+
+<article id="ertheia" class={card} data-reveal>
+  <p class={eyebrow}>BALANCE · 12/24</p>
+  <h2 class={title}>翼人職業下修</h2>
+  <p class="mt-3 text-[15px] font-bold leading-7 text-ink-800">參照芙蕾雅版本的強度調整，伺服器下次重開後生效。</p>
+  <p class="mt-3 text-[15px] leading-7 text-ink-600">點職業名稱，展開主要項目的改前、改後對照。技能數字以角色 85 級學到的等級為準；標 ★ 的是 85 級之後才學得到的招式，列第 1 級的威力。</p>
+  <div class="mt-5 grid items-start gap-4 md:grid-cols-2">
+    {ERTHEIA.map((job) => (
+      <details class="group rounded-sm border border-gold-500/50 bg-paper-50">
+        <summary class="flex cursor-pointer list-none items-center justify-between gap-4 px-4 py-4 sm:px-5 [&::-webkit-details-marker]:hidden">
+          <span class="font-display text-lg font-bold tracking-[0.08em] text-ink-900">{job.name}</span>
+          <span class="inline-flex items-center gap-2 text-sm text-azure-700">
+            <span class="group-open:hidden">展開數值</span>
+            <span class="hidden group-open:inline">收合</span>
+            <Icon name="arrow" class="h-4 w-4 rotate-90 transition-transform group-open:-rotate-90" />
+          </span>
+        </summary>
+        <div class="border-t border-gold-500/30 px-3 pb-5 sm:px-5">
+          {job.tables.map((t) => (
+            <table class="mt-5 w-full table-fixed border-collapse text-left text-sm leading-6">
+              <caption class="pb-2 text-left text-[15px] font-bold text-ink-900">{t.title}</caption>
+              <thead>
+                <tr class="border-y border-gold-500/40 bg-gold-300/25 text-ink-700">
+                  <th scope="col" class="w-[36%] px-1 py-1.5 sm:px-2 font-medium">項目</th>
+                  <th scope="col" class="w-[34%] px-1 py-1.5 sm:px-2 font-medium">改前</th>
+                  <th scope="col" class="w-[30%] px-1 py-1.5 sm:px-2 font-medium">改後</th>
+                </tr>
+              </thead>
+              {t.groups.map((g) => (
+                <tbody>
+                  {g.name && (
+                    <tr class="border-b border-gold-500/20">
+                      <th scope="rowgroup" colspan="3" class="px-1 pt-3 pb-1 sm:px-2 font-bold text-gold-700">{g.name}</th>
+                    </tr>
+                  )}
+                  {g.rows.map(([item, before, after]) => (
+                    <tr class="border-b border-gold-500/20">
+                      <th scope="row" class="px-1 py-1.5 sm:px-2 font-normal text-ink-700">{item}</th>
+                      <td class="break-words px-1 py-1.5 sm:px-2 text-ink-500 tabular-nums">{before}</td>
+                      <td class="break-words px-1 py-1.5 sm:px-2 font-bold text-ink-900 tabular-nums">{after}</td>
+                    </tr>
+                  ))}
+                </tbody>
+              ))}
+            </table>
+          ))}
+        </div>
+      </details>
+    ))}
+  </div>
+</article>

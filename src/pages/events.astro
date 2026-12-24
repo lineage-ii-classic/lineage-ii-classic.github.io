@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageBanner from '../components/PageBanner.astro';
 import Icon from '../components/Icon.astro';
+import Update1224 from '../components/Update1224.astro';
 import { withBase } from '../data/site';
 
 interface Weekly {
@@ -65,6 +66,8 @@ const fmt = new Intl.DateTimeFormat('zh-TW', { timeZone: 'Asia/Taipei', month: '
   <PageBanner title="最新活動" latin="EVENTS" lead="平日每晚四場對戰活動，週末輪流攻城、領地戰。時間都是台灣時間。" image="/assets/art/banner-dragon.webp" position="100% 30%" />
 
   <section class="mx-auto max-w-5xl px-5 pt-20 md:px-8">
+    <Update1224 />
+
     <article id="trasken" class="l2-frame mb-5 scroll-mt-28 rounded-sm p-7 md:p-8" data-reveal>
       <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">WORLD BOSS · 12/23</p>
       <h2 class="mt-3 font-display text-xl font-bold tracking-[0.08em] text-ink-900 md:text-2xl">世界首領：地蟲特拉斯肯降臨亞丁大陸</h2>
