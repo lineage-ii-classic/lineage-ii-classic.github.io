@@ -1,0 +1,214 @@
+---
+import Icon from './Icon.astro';
+
+// 12/26 更新公告（羚羊給的內容；口令照 services/SiegeTalk.java，時裝價格照 CommunityChangeItemVisual*.java 核對過）
+const CHANGES = [
+  {
+    title: 'AI 隊友',
+    items: [
+      '89 級玩家使用「聯盟的協議」「指揮的權能」，可以召喚 80 級以上的 AI。',
+      '搶王區的 AI 反應更靈活，會用團隊戰術互相配合。',
+      '你選中王，AI 才會打王；宣戰盟進場時，你放掉王，AI 就改打盟戰。',
+    ],
+  },
+  {
+    title: '首領',
+    items: [
+      '五王、三王換上新的 AI，戰鬥方式更聰明。',
+      '五王新增掉落：薩哈護身符 LV1～LV10。',
+      '五王死後，掉落物保留時間延長到 30 分鐘。',
+      '五王巢穴內禁止玩家互相攻擊。',
+    ],
+  },
+  {
+    title: '翼人',
+    items: [
+      '新增翼人的裝備、武器模型，拿在手上和裝備視窗都看得到。',
+      '修復翼人的動作。',
+      '修復翼人使用靈魂彈、魔靈彈沒有效果光的問題。',
+      '修復翼人玩家的顯示問題，以及布告欄的翼人職業名稱。',
+    ],
+  },
+  {
+    title: '修正與調整',
+    items: [
+      '優化伺服器核心、客戶端核心。',
+      '修復傷害文字、功能選項的亂碼。',
+      '修復巴溫護身符的技能威力 +5%。',
+      '修復王靈魂之瓶碎片無法交易的問題。',
+      '修復時裝「卡迪拉」輕甲靴子的顯示。',
+      '召喚獸的增益時間改成跟主人一樣。',
+      '奧林匹亞競賽中不能使用變身裝備，進場也不再自動錄影。',
+    ],
+  },
+];
+
+const PACK = [
+  { title: '調整', items: ['部分道具的抽中機率提高'] },
+  { title: '新增', items: ['薩哈護身符 LV1～LV10'] },
+  { title: '移除', items: ['札肯斗篷、芙蕾雅斗篷、芙琳泰沙斗篷', 'S 級武器 12 選 1', '王朝武器 14 選 1'] },
+];
+
+const RULES = [
+  ['誰能下', '真人血盟盟主，而且血盟有登記攻方或守方'],
+  ['在哪裡打', '血盟頻道：自己盟的 AI 聽。同盟頻道：整個同盟的 AI 都聽'],
+  ['有效時間', '3 分鐘。喊新的就換新的，喊「自由打」取消'],
+  ['只派 6 個人', '前面加「來幾個」或「派人」，例如「來幾個守門」'],
+];
+
+interface Order {
+  say: string;
+  also: string;
+  does: { who?: string; text: string }[];
+}
+const both = (say: string, also: string, attack: string, defend: string): Order => ({ say, also, does: [{ who: '攻方 AI', text: attack }, { who: '守方 AI', text: defend }] });
+const one = (say: string, also: string, text: string): Order => ({ say, also, does: [{ text }] });
+const ORDERS: { title: string; list: Order[] }[] = [
+  {
+    title: '攻守雙方都能用',
+    list: [
+      one('集合', '過來、回來、靠過來、來我這', '到你喊話時站的位置'),
+      one('跟我', '跟上、跟緊、跟我走、保護我', '一直跟著你'),
+      both('打左牆／守左牆', '左牆、去左邊、堵左邊、左邊集合', '到左牆外等，牆破就進；自己盟 AI 的器具也改打左牆', '去守左牆內側'),
+      both('打右牆／守右牆', '右牆、去右邊、堵右邊、右邊集合', '到右牆外等，牆破就進；自己盟 AI 的器具也改打右牆', '去守右牆內側'),
+      both('打城門／守城門', '破門、守門、堵門、走正門', '打城門，門破就進', '去守城門內側'),
+      both('守封印', '守封印室、顧聖物、擋刻印、保護刻印', '進封印室守，內門要先破', '回封印室守'),
+      both('撤退', '退、撤、後退、撤了', '退回城外集合點', '退到封印室外面守'),
+      both('回防', '退守、回去守', '等於撤退', '等於守封印'),
+      one('自由打', '散開、解散、各自打、取消', '取消口令，AI 自己判斷'),
+    ],
+  },
+  {
+    title: '只有攻方有用',
+    list: [
+      one('衝', '上、攻、進攻、總攻、進城、推進', '從已經破的門或牆衝進去；都還沒破就繼續打門'),
+      one('拆水晶', '打水晶、拆塔、敲水晶', '去打水晶，最後一座也會打'),
+      one('顧砲', '守砲、保護砲、顧器具、保護高崙', '城外的人去守最近的攻城器具'),
+    ],
+  },
+  {
+    title: '只有守方有用',
+    list: [
+      one('守水晶', '顧水晶、守塔、顧塔', '去守還沒倒的水晶'),
+      one('拆器具', '打器具、拆高崙、拆砲、出去拆砲', '出城拆攻方器具，門或牆要先破才出得去'),
+    ],
+  },
+];
+
+const COSTUMES = [
+  { kind: '時裝', name: '系列時裝', body: '利維坦、伊格里斯、埃瑟爾、特蘭弗吉、黃金戰神，各有重甲、皮甲、法袍，共 15 套', price: '1000 豬豬幣' },
+  { kind: '時裝', name: '造型服裝', body: '聖誕禮服、禮服、吸血鬼套裝、性感泳裝 1～3（男角是泳褲）', price: '500 豬豬幣' },
+  { kind: '武器', name: '克里修納', body: '16 把', price: '1000 豬豬幣' },
+  { kind: '武器', name: '麵包、聖誕', body: '31 把', price: '2000 萬天幣' },
+];
+
+const card = 'l2-frame mb-5 scroll-mt-28 rounded-sm p-7 md:p-8';
+const eyebrow = 'font-latin text-xs font-bold tracking-[0.2em] text-gold-700';
+const title = 'mt-3 font-display text-xl font-bold tracking-[0.08em] text-ink-900 md:text-2xl';
+const lead = 'mt-3 text-[15px] font-bold leading-7 text-ink-800';
+const section = 'mt-6 border-t border-gold-500/30 pt-5 font-bold text-ink-900';
+const list = 'mt-2 space-y-2 text-[15px] leading-7 text-ink-700';
+const box = 'rounded-sm border border-gold-500/30 p-5';
+const link = 'inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700';
+---
+{/* 這篇和下一篇在手機橫拿時露出比例到不了淡入門檻，會整篇空白，所以不加 data-reveal */}
+<article id="update-1226" class={card}>
+  <p class={eyebrow}>UPDATE · 12/26</p>
+  <h2 class={title}>12/26 更新公告</h2>
+  <p class={lead}>伺服器下次重開後生效。客戶端優化、翼人、亂碼修復、奧林匹亞錄影和坐上攻城高崙這幾項，還要套新的更新檔，更新檔發佈後會再公告。</p>
+
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    {CHANGES.map((g) => (
+      <section class={box}>
+        <h3 class="font-bold text-ink-900">{g.title}</h3>
+        <ul class={list}>
+          {g.items.map((t) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>{t}</span></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+
+  <h3 class={section}>贊助包</h3>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {PACK.map((g) => (
+      <div class={box}>
+        <p class="font-bold text-ink-900">{g.title}</p>
+        <ul class={list}>
+          {g.items.map((t) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>{t}</span></li>)}
+        </ul>
+      </div>
+    ))}
+  </div>
+
+  <div class="mt-6 flex flex-wrap gap-x-8 gap-y-3 border-t border-gold-500/30 pt-5">
+    <a href="#siege-command" class={link}>攻城戰：盟主戰場指揮 <Icon name="arrow" /></a>
+    <a href="#costume" class={link}>新增時裝與武器外觀 <Icon name="arrow" /></a>
+  </div>
+</article>
+
+<article id="siege-command" class={card}>
+  <p class={eyebrow}>SIEGE · 12/26</p>
+  <h2 class={title}>攻城戰新系統：盟主戰場指揮</h2>
+  <p class={lead}>盟主在頻道打一句口令，AI 就照著做。伺服器下次重開後生效。</p>
+  <ul class="mt-4 space-y-2 text-[15px] leading-7 text-ink-700">
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>矮人召喚攻城高崙後，可以坐上高崙的肩膀操控它（要套新的更新檔）。</span></li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>修復攻城戰中的組隊系統。</span></li>
+  </ul>
+
+  <h3 class={section}>怎麼下口令</h3>
+  <dl class="mt-4 grid gap-px overflow-hidden rounded-sm border border-gold-500/30 bg-gold-500/35 sm:grid-cols-2">
+    {RULES.map(([k, v]) => (
+      <div class="bg-paper-50 px-5 py-4">
+        <dt class="text-sm text-ink-600">{k}</dt>
+        <dd class="mt-1 text-[15px] font-bold leading-7 text-ink-900">{v}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class="mt-4 text-[15px] leading-7 text-ink-600">整句只能是口令，12 個字以內，簡體、繁體都可以。前後可以加「大家、全部、快、吧、啊」，加問號就不算。</p>
+
+  {ORDERS.map((g) => (
+    <section>
+      <h3 class={section}>{g.title}</h3>
+      <ul class="mt-4 overflow-hidden rounded-sm border border-gold-500/40 bg-paper-50">
+        {g.list.map((o) => (
+          <li class="grid gap-x-6 gap-y-2 border-b border-gold-500/25 px-4 py-4 last:border-b-0 sm:px-5 md:grid-cols-[17rem_1fr]">
+            <div>
+              <p class="font-bold text-gold-700">{o.say}</p>
+              <p class="mt-1 text-sm leading-6 text-ink-600">也可以說：{o.also}</p>
+            </div>
+            <div class="space-y-1 text-[15px] leading-7 text-ink-800">
+              {o.does.map((d) => (
+                <p>{d.who && <span class="mr-2 text-sm font-bold text-azure-700">{d.who}</span>}{d.text}</p>
+              ))}
+            </div>
+          </li>
+        ))}
+      </ul>
+    </section>
+  ))}
+  <p class="mt-4 text-[15px] leading-7 text-ink-600">左右都是站在城外、面對城門看的，守方也一樣。</p>
+
+  <h3 class={section}>注意</h3>
+  <ul class={list}>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>「集合」和「跟我」要你本人活著、站在戰場上才有效。</span></li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>你隊伍裡的 AI 聽隊長的，不聽口令。</span></li>
+    <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>AI 收到會回一句；做不到時，多半會說「門還沒開 進不去啦」這類原因。</span></li>
+  </ul>
+</article>
+
+<article id="costume" class={card} data-reveal>
+  <p class={eyebrow}>COSTUME · 12/26</p>
+  <h2 class={title}>新增時裝與武器外觀</h2>
+  <p class={lead}>伺服器下次重開後，在布告欄更換。</p>
+  <div class="mt-5 grid gap-4 md:grid-cols-2">
+    {COSTUMES.map((c) => (
+      <div class={`${box} flex flex-col`}>
+        <p class="text-sm text-ink-600">{c.kind}</p>
+        <p class="mt-1 font-bold text-ink-900">{c.name}</p>
+        <p class="mt-2 text-[15px] leading-7 text-ink-700">{c.body}</p>
+        <p class="mt-auto pt-3 font-bold text-gold-700">{c.price}</p>
+      </div>
+    ))}
+  </div>
+  <p class="mt-4 text-[15px] leading-7 text-ink-600">萬聖節服裝（南瓜、骷髏、蝙蝠披風）500 豬豬幣，會在新的更新檔發佈後開放。</p>
+</article>
