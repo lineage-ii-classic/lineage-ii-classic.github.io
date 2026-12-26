@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-26T15:45:02+08:00",
+  "updated": "2026-12-26T16:45:02+08:00",
   "server": "online",
-  "online": 2105,
+  "online": 2109,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -26,10 +26,10 @@
           {"name":"Arise","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
-          {"name":"雄哥","value":41026,"sub":""},
+          {"name":"雄哥","value":41041,"sub":""},
           {"name":"之","value":11256,"sub":"前列腺組織"},
           {"name":"貓王","value":6877,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":5607,"sub":""},
+          {"name":"雄瘋","value":5617,"sub":""},
           {"name":"楊庫克","value":1948,"sub":"輝煌時代"},
           {"name":"麤","value":1755,"sub":"前列腺組織"},
           {"name":"任我行","value":1462,"sub":"中国工商银行"},
