@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-26T16:45:02+08:00",
+  "updated": "2026-12-26T17:45:02+08:00",
   "server": "online",
-  "online": 2109,
+  "online": 2104,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -26,7 +26,7 @@
           {"name":"Arise","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
-          {"name":"雄哥","value":41041,"sub":""},
+          {"name":"雄哥","value":41044,"sub":""},
           {"name":"之","value":11256,"sub":"前列腺組織"},
           {"name":"貓王","value":6877,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5617,"sub":""},
