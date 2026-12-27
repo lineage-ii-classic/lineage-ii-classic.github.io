@@ -11,7 +11,7 @@ const alliances = [
     ink: '#1a5a97',
     main: '亞丁城',
     lands: '奇岩城、歐瑞城、因納得立城',
-    note: '玩家血盟拿下亞丁城，也算這一方。',
+    note: '還沒選聯軍的玩家血盟拿下亞丁城，也算這一方。',
     clans: ['亂世皇朝', '戰盟', '血色黎明', '天下', '流域王朝', '黑石公會', '今晚打老虎', '傳奇', '天罰'],
   },
   {
@@ -20,7 +20,7 @@ const alliances = [
     ink: '#a83232',
     main: '魯因城',
     lands: '古魯丁城、高達特城、修加特城',
-    note: '玩家血盟拿下魯因城，也算這一方。',
+    note: '還沒選聯軍的玩家血盟拿下魯因城，也算這一方。',
     clans: ['皇族', '英雄無敵', '風雲天下', '弒神殿', '殺神', '風雲', '不敗神話', '幽冥帝國', '永夜降臨'],
   },
   {
@@ -38,8 +38,32 @@ const rules = [
   '自己的領地被佔領，聯軍會設法搶回來，也會進攻對方的城堡。',
   '聯軍會看戰況決定進攻或防守。主城遭到大量血盟進攻時，可能會派兵支援。',
   '中立同盟平常只守自己的城堡。如果一座城都沒有，就會挑一座玩家的城堡進攻。',
-  '玩家血盟拿下亞丁城，算亞丁聯軍的一方；拿下魯因城，算魯因聯軍的一方。',
+  '還沒選聯軍的玩家血盟，拿下亞丁城算亞丁聯軍的一方，拿下魯因城算魯因聯軍的一方。',
   '同一個玩家同盟同時拿下兩座主城時，算先拿下那座主城的陣營，另一方聯軍會設法奪回自己的主城。',
+];
+
+// 新規則上線（換核心、重開服）後，把 newRulesNote 改成空字串。
+const newRulesNote = '下次伺服器維護重開後生效。';
+const newRules = [
+  {
+    title: '選擇聯軍',
+    items: [
+      '在聊天視窗輸入「.聯軍」，可以選亞丁聯軍、魯因聯軍或獨立。',
+      '由同盟盟主選，整個同盟算同一邊。沒有同盟的由血盟盟主選。',
+      '選過之後 14 天內不能更改，攻城期間也不能選，請在攻城開始前選好。',
+      '選獨立的，只跟自己的同盟算同一邊。',
+    ],
+  },
+  {
+    title: '攻城中城堡被打下時',
+    items: [
+      '刻印成功的血盟、它的同盟、同聯軍的血盟，改當守方。',
+      '對方聯軍和沒有選邊的血盟留在攻方，可以馬上繼續搶封印。',
+      '跟新城主互相宣戰的血盟，就算同聯軍也是攻方。',
+      '原本的城主改當攻方，可以把城堡搶回來。',
+      '聯軍的 AI 血盟只會護送自己這一邊的玩家盟主。',
+    ],
+  },
 ];
 ---
 <Base title="領地勢力" description="懷舊天堂2芙蕾雅AI服的領地勢力，以及遊戲內目前各城堡的佔領血盟。">
@@ -93,6 +117,20 @@ const rules = [
       </div>
       <div class="l2-frame rounded-sm">
         <img src={withBase('/assets/art/aden-castle.webp')} alt="亞丁城全景，天堂2官方原畫" width="750" height="900" loading="lazy" decoding="async" class="block h-auto w-full" />
+      </div>
+    </div>
+    <div class="mt-12">
+      <h2 class="font-display text-2xl font-black tracking-[0.1em] text-ink-900">選聯軍與換城主的新規則</h2>
+      {newRulesNote && <p class="mt-3 text-sm font-bold leading-7 text-ink-900">{newRulesNote}</p>}
+      <div class="mt-6 grid gap-5 md:grid-cols-2">
+        {newRules.map((block) => (
+          <article class="l2-frame rounded-sm p-6">
+            <h3 class="font-display text-xl font-black tracking-[0.1em] text-ink-900">{block.title}</h3>
+            <ul class="mt-3 list-disc space-y-2 pl-5 text-[15px] leading-7 text-ink-700">
+              {block.items.map((item) => <li>{item}</li>)}
+            </ul>
+          </article>
+        ))}
       </div>
     </div>
   </section>
