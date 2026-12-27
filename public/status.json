@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-27T20:45:02+08:00",
+  "updated": "2026-12-27T21:29:10+08:00",
   "server": "online",
-  "online": 2101,
+  "online": 2090,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -9,7 +9,7 @@
     {"name":"巴溫","alive":true},
     {"name":"安塔瑞斯","alive":true},
     {"name":"巴拉卡斯","alive":true},
-    {"name":"林德拜爾","alive":false},
+    {"name":"林德拜爾","alive":true},
     {"name":"法利昂","alive":true}
   ],
   "ranks": {
@@ -27,24 +27,24 @@
     ],
     "pvp": [
           {"name":"雄哥","value":41275,"sub":""},
-          {"name":"之","value":11307,"sub":"前列腺組織"},
+          {"name":"之","value":11308,"sub":"前列腺組織"},
           {"name":"貓王","value":6888,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":5646,"sub":"歡樂"},
+          {"name":"雄瘋","value":5647,"sub":"歡樂"},
           {"name":"楊庫克","value":1948,"sub":"輝煌時代"},
           {"name":"麤","value":1755,"sub":"前列腺組織"},
           {"name":"任我行","value":1467,"sub":"中国工商银行"},
-          {"name":"小悠","value":1325,"sub":"輝煌時代"},
+          {"name":"小悠","value":1326,"sub":"輝煌時代"},
           {"name":"贔","value":741,"sub":"前列腺組織"},
           {"name":"酒醉皇帝","value":632,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":152957,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38127,"sub":"Lv 11"},
-          {"name":"夢想家","value":30547,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":9885,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7250,"sub":"Lv 11"},
-          {"name":"酒國天下","value":3012,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":2803,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":152968,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38070,"sub":"Lv 11"},
+          {"name":"夢想家","value":30514,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":7729,"sub":"Lv 11"},
+          {"name":"凌云阁","value":6780,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":5686,"sub":"Lv 11"},
+          {"name":"酒國天下","value":3138,"sub":"Lv 11"},
           {"name":"少年歌行","value":2735,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"}
@@ -65,10 +65,10 @@
     {"name":"狄恩城","clan":"深淵禁區","ally":"飆悍"},
     {"name":"奇岩城","clan":"武统众生","ally":"灵魂禁军军团"},
     {"name":"歐瑞城","clan":"流域王朝","ally":"王朝大隊"},
-    {"name":"亞丁城","clan":"戰神修羅","ally":"再造輝煌"},
+    {"name":"亞丁城","clan":"戰神修羅","ally":"再造輝煌","side":"亞丁聯軍"},
     {"name":"因納得立城","clan":"今晚打老虎","ally":"傳奇L2"},
     {"name":"高達特城","clan":"黑石公會","ally":"王朝大隊"},
-    {"name":"魯因城","clan":"酒國天下","ally":"再造輝煌"},
+    {"name":"魯因城","clan":"酒國天下","ally":"再造輝煌","side":"亞丁聯軍"},
     {"name":"修加特城","clan":"風雲","ally":"死亡聯盟"}
   ]
 }

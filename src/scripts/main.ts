@@ -140,6 +140,8 @@ interface CastleRow {
   name: string;
   clan: string;
   ally?: string;
+  /** 主城的玩家城主算哪一邊，publish-status.ps1 照遊戲規則算好 */
+  side?: string;
 }
 interface Status {
   updated: string | null;
@@ -149,7 +151,6 @@ interface Status {
   ranks: Record<string, RankRow[]>;
   castles?: CastleRow[];
   /** 兩座主城同一個玩家同盟時，算哪一方。平常沒有這一欄。 */
-  mainSide?: string;
 }
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -243,7 +244,6 @@ const RUNE_SIDE = '魯因聯軍';
 const NEUTRAL_SIDE = '中立同盟';
 const SIDES = [ADEN_SIDE, RUNE_SIDE, NEUTRAL_SIDE];
 const MAIN_CASTLE: Record<string, string> = { 亞丁城: ADEN_SIDE, 魯因城: RUNE_SIDE };
-let mainSide = '';
 const ALLIANCE_COLOR: Record<string, string> = {
   [ADEN_SIDE]: '#7eb6f2',
   [RUNE_SIDE]: '#ef8080',
@@ -281,7 +281,8 @@ function allianceOf(row: CastleRow | undefined) {
   const listed = SIDES.find((side) => rosterClans(side).includes(clan));
   if (listed) return listed;
   const own = MAIN_CASTLE[row.name];
-  return own ? mainSide || own : '';
+  if (!own) return '';
+  return row.side === ADEN_SIDE || row.side === RUNE_SIDE ? row.side : own;
 }
 
 function factionKey(row: CastleRow | undefined) {
@@ -476,7 +477,6 @@ async function loadStatus() {
 
     renderBosses(s.bosses);
     renderCastles(s.castles);
-    mainSide = s.mainSide === ADEN_SIDE || s.mainSide === RUNE_SIDE ? s.mainSide : '';
     renderMap(s.castles);
     ranks = s.ranks ?? {};
     const active = document.querySelector<HTMLButtonElement>('[data-rank-tab][aria-selected="true"]');
