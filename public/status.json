@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-27T16:45:02+08:00",
+  "updated": "2026-12-27T17:11:43+08:00",
   "server": "online",
-  "online": 2098,
+  "online": 2100,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -26,8 +26,8 @@
           {"name":"Arise","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
-          {"name":"雄哥","value":41250,"sub":"歡樂"},
-          {"name":"之","value":11306,"sub":"前列腺組織"},
+          {"name":"雄哥","value":41272,"sub":"歡樂"},
+          {"name":"之","value":11307,"sub":"前列腺組織"},
           {"name":"貓王","value":6888,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5644,"sub":""},
           {"name":"楊庫克","value":1948,"sub":"輝煌時代"},
@@ -38,16 +38,16 @@
           {"name":"酒醉皇帝","value":632,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":155903,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38238,"sub":"Lv 11"},
-          {"name":"夢想家","value":30898,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8388,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":6446,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":3254,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":152858,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38226,"sub":"Lv 11"},
+          {"name":"夢想家","value":30817,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8354,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":6614,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":3241,"sub":"Lv 11"},
+          {"name":"酒國天下","value":2780,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"聖教士","value":1325,"sub":"Lv 11"},
-          {"name":"少年歌行","value":1235,"sub":"Lv 11"}
+          {"name":"聖教士","value":1325,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"之","value":89,"sub":"前列腺組織"},
@@ -60,6 +60,7 @@
           {"name":"白夢妍","value":85,"sub":"夢想家"}
     ]
   },
+  "mainSide": "亞丁聯軍",
   "castles": [
     {"name":"古魯丁城","clan":"幽冥帝國","ally":"不敗傳說"},
     {"name":"狄恩城","clan":"深淵禁區","ally":"飆悍"},
