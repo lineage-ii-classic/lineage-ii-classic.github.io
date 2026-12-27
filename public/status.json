@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-27T15:45:02+08:00",
+  "updated": "2026-12-27T16:45:02+08:00",
   "server": "online",
-  "online": 2103,
+  "online": 2098,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -20,14 +20,14 @@
           {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
-          {"name":"雄哥","value":89,"sub":""},
+          {"name":"雄哥","value":89,"sub":"歡樂"},
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
-          {"name":"雄哥","value":41248,"sub":""},
-          {"name":"之","value":11301,"sub":"前列腺組織"},
+          {"name":"雄哥","value":41250,"sub":"歡樂"},
+          {"name":"之","value":11306,"sub":"前列腺組織"},
           {"name":"貓王","value":6888,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5644,"sub":""},
           {"name":"楊庫克","value":1948,"sub":"輝煌時代"},
@@ -38,12 +38,12 @@
           {"name":"酒醉皇帝","value":632,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":155660,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38157,"sub":"Lv 11"},
-          {"name":"夢想家","value":31355,"sub":"Lv 11"},
-          {"name":"凌云阁","value":8423,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":6046,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":3215,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":155903,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38238,"sub":"Lv 11"},
+          {"name":"夢想家","value":30898,"sub":"Lv 11"},
+          {"name":"凌云阁","value":8388,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":6446,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":3254,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1325,"sub":"Lv 11"},
@@ -63,12 +63,12 @@
   "castles": [
     {"name":"古魯丁城","clan":"幽冥帝國","ally":"不敗傳說"},
     {"name":"狄恩城","clan":"深淵禁區","ally":"飆悍"},
-    {"name":"奇岩城","clan":"滅世之刃","ally":"飆悍"},
+    {"name":"奇岩城","clan":"武统众生","ally":"灵魂禁军军团"},
     {"name":"歐瑞城","clan":"流域王朝","ally":"王朝大隊"},
     {"name":"亞丁城","clan":"輝煌時代","ally":"再造輝煌"},
     {"name":"因納得立城","clan":"皇族","ally":"皇家聯軍"},
     {"name":"高達特城","clan":"風雲天下","ally":"皇家聯軍"},
-    {"name":"魯因城","clan":"前列腺組織","ally":"灵魂禁军军团"},
+    {"name":"魯因城","clan":"酒國天下","ally":"再造輝煌"},
     {"name":"修加特城","clan":"風雲","ally":"死亡聯盟"}
   ]
 }
