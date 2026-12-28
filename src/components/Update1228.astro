@@ -1,0 +1,165 @@
+---
+import Icon from './Icon.astro';
+import { SITE, withBase } from '../data/site';
+
+// 12/28 更新公告（羚羊給的內容，名稱照遊戲裡的；細節見桌面手冊 12/28 各條）
+const TOP = [
+  ['世界王', '殄滅女王 伊絲蒂娜'],
+  ['新裝備', '新版斗篷系列'],
+  ['翼人', '奧林匹亞、副職業認證、染料 3 格'],
+  ['奇岩城鎮', '推廣員、測傷稻草人'],
+];
+
+const BOSSES = [
+  { where: '世界首領', name: '地蟲 特拉斯肯', items: ['新增 AI 智能化。', '修復動作模組。', '提高掉落率。', '修復地蟲心臟戒指的被動能力，比照官服設定。'] },
+  { where: '地獄邊界島副本王', name: '巴列斯', items: ['新增 AI 智能化。', '修復巴列斯副本。', '修復巴列斯模型。'] },
+  { where: '副本王', name: '巴爾勒', items: ['修復巴爾勒副本。', '修復巴爾勒模型。'] },
+];
+
+const CLOAKS = [
+  { from: '巴溫、林德拜爾、拉蒙娜', drops: ['王國斗篷', '斗篷強化卷軸'] },
+  { from: '安塔瑞斯、巴拉卡斯、法利昂、特拉斯肯、伊絲蒂娜', drops: ['王國斗篷', '斗篷強化卷軸'] },
+  { from: '札肯、芙蕾雅、芙琳泰沙', drops: ['三轉職業斗篷'] },
+];
+
+const GROUPS = [
+  {
+    title: '攻城戰與血盟戰',
+    parts: [
+      { name: '攻城戰', items: ['優化攻城戰 AI 邏輯。', '修復攻城戰中 AI 站著不動的問題。', '修復攻城戰玩家血盟的登記邏輯。'] },
+      { name: '野外宣戰', items: ['強化血盟野外宣戰 PVP 的 AI 邏輯。'] },
+    ],
+  },
+  {
+    title: '翼人全面更新',
+    parts: [
+      { name: '新增內容', items: ['翼人可以參加奧林匹亞。', '新增翼人的副職業認證技能。', '新增翼人染料 3 格。'] },
+      { name: '技能修正', items: ['修復鋼鐵精神、閃避回身、水之詛咒。', '修正左右、後方刺擊的位移，以及游標指定的兩招。'] },
+    ],
+  },
+  {
+    title: '新增功能',
+    parts: [
+      { name: '佈告欄商店', items: ['新增販售捕魚證、S 級寶石。'] },
+      { name: '測傷稻草人', items: ['在奇岩城鎮，可以測試自己的傷害。'] },
+      { name: '新增指令', items: ['輸入「.隱藏斗篷」，可以隱藏斗篷外觀。'] },
+    ],
+  },
+  {
+    title: '介面與效能優化',
+    parts: [
+      { name: '介面', items: ['佈告欄、遊戲介面更新優化。'] },
+      {
+        name: '自動清理記憶體計時器',
+        items: ['時間到就清理，並照設定的分鐘數循環，預設每 30 分鐘一次。', '清理時會頓一下，約 0.25～0.5 秒。', '傳送時會順便清理，並重新倒數。', '分鐘數可以自己設定，例如填 3，就會每 3 分鐘頓一次。'],
+      },
+    ],
+  },
+  {
+    title: '系統修正',
+    wide: true,
+    parts: [
+      { name: '角色與職業', items: ['修復副職業無法轉回主職業的問題。', '修復 87 級以上玩家無法降 PK 的問題。', '修復戴南瓜面具時更換副職業，技能冷卻沒有保留的問題。'] },
+      { name: '技能', items: ['修復昇華技能系統。', '修正偷取技能的 BUG，比照官服的偷取技能模式。'] },
+      { name: '交易', items: ['修復 AI 買賣地攤的問題。'] },
+    ],
+  },
+  { title: '新手村調整', wide: true, parts: [{ name: '', items: ['移除新手村 1～10 級的新手怪物。'] }] },
+];
+
+const card = 'l2-frame mb-5 scroll-mt-28 rounded-sm p-7 md:p-8';
+const eyebrow = 'font-latin text-xs font-bold tracking-[0.2em] text-gold-700';
+const title = 'mt-3 font-display text-xl font-bold tracking-[0.08em] text-ink-900 md:text-2xl';
+const lead = 'mt-3 text-[15px] leading-7 text-ink-700';
+const section = 'mt-6 border-t border-gold-500/30 pt-5 font-bold text-ink-900';
+const list = 'mt-2 space-y-2 text-[15px] leading-7 text-ink-700';
+const box = 'rounded-sm border border-gold-500/30 p-5';
+const link = 'inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700';
+---
+{/* 文章很長，手機橫拿時露出比例到不了淡入門檻會整篇空白，所以不加 data-reveal */}
+<article id="update-1228" class={card}>
+  <p class={eyebrow}>UPDATE · 12/28</p>
+  <h2 class="mt-3 font-display text-2xl font-black tracking-[0.08em] text-ink-900 md:text-3xl">殄滅女王降臨・全新斗篷・翼人全面強化</h2>
+  <p class={lead}>開放全新世界王伊絲蒂娜，新增斗篷系列與奇岩推廣員，並針對首領 AI、攻城戰、翼人職業及遊戲介面進行全面優化。</p>
+  <dl class="mt-5 grid gap-px overflow-hidden rounded-sm border border-gold-500/30 bg-gold-500/35 sm:grid-cols-2">
+    {TOP.map(([k, v]) => (
+      <div class="bg-paper-50 px-5 py-4">
+        <dt class="text-sm text-ink-600">{k}</dt>
+        <dd class="mt-1 text-[15px] font-bold leading-7 text-ink-900">{v}</dd>
+      </div>
+    ))}
+  </dl>
+  <p class={lead}>斗篷、伊絲蒂娜和地蟲的模型、動作，以及介面更新，都要套最新的更新檔才看得到。</p>
+  <p class="mt-3"><a href={withBase('/guide#update')} class={link}>看更新檔怎麼套 <Icon name="arrow" /></a></p>
+</article>
+
+<article id="istina" class={card}>
+  <p class={eyebrow}>WORLD BOSS · 12/28</p>
+  <h2 class={title}>全新世界王：殄滅女王 伊絲蒂娜</h2>
+  <p class="mt-3 text-[15px] font-bold leading-7 text-ink-800">伊絲蒂娜副本正式開放，納入世界公推王。</p>
+  <ul class={list}>
+    {['開放時間由 GM 設定，玩家報名公推後，可以請 GM 開放。', '修復伊絲蒂娜動作模組。', '提高伊絲蒂娜掉落率。'].map((t) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>{t}</span></li>)}
+  </ul>
+
+  <h3 class={section}>首領與副本更新</h3>
+  <div class="mt-4 grid gap-4 md:grid-cols-3">
+    {BOSSES.map((b) => (
+      <section class={box}>
+        <p class="text-sm text-ink-600">{b.where}</p>
+        <h4 class="mt-1 font-bold text-ink-900">{b.name}</h4>
+        <ul class={list}>
+          {b.items.map((t) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>{t}</span></li>)}
+        </ul>
+      </section>
+    ))}
+  </div>
+</article>
+
+<article id="cloak" class={card}>
+  <p class={eyebrow}>CLOAK · 12/28</p>
+  <h2 class={title}>全新斗篷系列</h2>
+  <p class={lead}>新增新版斗篷系列，並移除芙蕾雅之前版本的各類舊式斗篷。</p>
+  <h3 class={section}>打王掉落</h3>
+  <p class="mt-1 text-sm leading-7 text-ink-600">不受掉寶倍率影響。</p>
+  <ul class="mt-3 overflow-hidden rounded-sm border border-gold-500/40 bg-paper-50">
+    {CLOAKS.map((c) => (
+      <li class="grid gap-x-6 gap-y-1 border-b border-gold-500/25 px-4 py-4 text-[15px] leading-7 last:border-b-0 sm:px-5 md:grid-cols-[1fr_17rem]">
+        <span class="text-ink-800">{c.from}</span>
+        <span class="font-bold text-gold-700">{c.drops.join('、')}</span>
+      </li>
+    ))}
+  </ul>
+</article>
+
+<article id="promoter" class={card}>
+  <p class={eyebrow}>PROMOTER · 12/28</p>
+  <h2 class={title}>奇岩推廣員</h2>
+  <p class="mt-3 text-[15px] font-bold leading-7 text-ink-800">奇岩城鎮新增推廣員，推廣獎勵直接在遊戲裡領。</p>
+  <ul class={list}>
+    {['先在 DC 綁定推廣，之後就能直接找推廣員領取獎勵。', '角色需達 40 級才能領獎。'].map((t) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>{t}</span></li>)}
+  </ul>
+  <p class="mt-4"><a href={SITE.discord} target="_blank" rel="noopener" class={link}>到 Discord 綁定 <Icon name="arrow" /></a></p>
+</article>
+
+<article id="update-1228-more" class={card}>
+  <p class={eyebrow}>DETAILS · 12/28</p>
+  <h2 class={title}>攻城、翼人、功能與修正</h2>
+  <div class="mt-6 grid gap-4 md:grid-cols-2">
+    {GROUPS.map((g) => (
+      <section class={`${box} ${g.wide ? "md:col-span-2" : ""}`}>
+        <h3 class="font-bold text-ink-900">{g.title}</h3>
+        <div class={g.wide && g.parts.length > 1 ? "grid gap-x-6 md:grid-cols-3" : ""}>
+        {g.parts.map((p) => (
+          <div class="mt-3">
+            {p.name && <p class="text-sm font-bold text-gold-700">{p.name}</p>}
+            <ul class="mt-1 space-y-1 text-[15px] leading-7 text-ink-700">
+              {p.items.map((t) => <li class="flex gap-2"><span class="gem" aria-hidden="true"></span><span>{t}</span></li>)}
+            </ul>
+          </div>
+        ))}
+        </div>
+      </section>
+    ))}
+  </div>
+  <p class="mt-6 border-t border-gold-500/30 pt-5 text-[15px] font-bold leading-7 text-ink-800">殄滅女王已經甦醒，等你來戰！集合血盟，挑戰世界王，搶下全新斗篷！</p>
+</article>
