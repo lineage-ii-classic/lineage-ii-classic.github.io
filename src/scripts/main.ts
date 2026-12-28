@@ -140,7 +140,7 @@ interface CastleRow {
   name: string;
   clan: string;
   ally?: string;
-  /** 主城的玩家城主算哪一邊，publish-status.ps1 照遊戲規則算好 */
+  /** 玩家城主算哪一邊（用 .聯軍 選的，或因為拿著主城），publish-status.ps1 照遊戲規則算好 */
   side?: string;
 }
 interface Status {
@@ -150,7 +150,6 @@ interface Status {
   bosses: { name: string; alive: boolean | null }[];
   ranks: Record<string, RankRow[]>;
   castles?: CastleRow[];
-  /** 兩座主城同一個玩家同盟時，算哪一方。平常沒有這一欄。 */
 }
 
 const $ = <T extends HTMLElement>(sel: string) => document.querySelector<T>(sel);
@@ -242,6 +241,8 @@ tabs.forEach((btn) =>
 const ADEN_SIDE = '亞丁聯軍';
 const RUNE_SIDE = '魯因聯軍';
 const NEUTRAL_SIDE = '中立同盟';
+/** 玩家選了不加入任何聯軍，照血盟自己的顏色 */
+const ALONE_SIDE = '獨立';
 const SIDES = [ADEN_SIDE, RUNE_SIDE, NEUTRAL_SIDE];
 const MAIN_CASTLE: Record<string, string> = { 亞丁城: ADEN_SIDE, 魯因城: RUNE_SIDE };
 const ALLIANCE_COLOR: Record<string, string> = {
@@ -277,12 +278,12 @@ function allianceOf(row: CastleRow | undefined) {
   if (!row) return '';
   const clan = row.clan?.trim() ?? '';
   if (!clan || clan === '無主') return '';
-  // 跟遊戲一樣，先看名單，名單外的盟拿下主城才算那一方
+  // 跟遊戲一樣，先看名單，再看玩家選的，都沒有時拿下主城才算那一方
   const listed = SIDES.find((side) => rosterClans(side).includes(clan));
   if (listed) return listed;
-  const own = MAIN_CASTLE[row.name];
-  if (!own) return '';
-  return row.side === ADEN_SIDE || row.side === RUNE_SIDE ? row.side : own;
+  if (row.side === ALONE_SIDE) return '';
+  if (row.side === ADEN_SIDE || row.side === RUNE_SIDE) return row.side;
+  return MAIN_CASTLE[row.name] ?? '';
 }
 
 function factionKey(row: CastleRow | undefined) {
@@ -294,11 +295,10 @@ function factionKey(row: CastleRow | undefined) {
   return clan;
 }
 
-/** 兩座主城的名單外城主，補進他算的那一方。 */
+/** 名單外的城主算哪一方，就補進那一方的名單。 */
 function syncLords(list: CastleRow[]) {
   document.querySelectorAll('[data-roster] [data-lord]').forEach((el) => el.remove());
   for (const row of list) {
-    if (!MAIN_CASTLE[row.name]) continue;
     const clan = row.clan?.trim() ?? '';
     const side = allianceOf(row);
     if (!side || rosterClans(side).includes(clan)) continue;
