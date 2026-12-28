@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28T14:45:02+08:00",
+  "updated": "2026-12-28T15:45:02+08:00",
   "server": "online",
   "online": 2000,
   "bosses": [
@@ -38,13 +38,13 @@
           {"name":"酒醉皇帝","value":636,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":152896,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":152895,"sub":"Lv 11"},
           {"name":"中国工商银行","value":38002,"sub":"Lv 11"},
           {"name":"夢想家","value":32640,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":7774,"sub":"Lv 11"},
-          {"name":"凌云阁","value":6716,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":7775,"sub":"Lv 11"},
+          {"name":"凌云阁","value":6715,"sub":"Lv 11"},
           {"name":"戰神修羅","value":5707,"sub":"Lv 11"},
-          {"name":"酒國天下","value":3304,"sub":"Lv 11"},
+          {"name":"酒國天下","value":3305,"sub":"Lv 11"},
           {"name":"少年歌行","value":2735,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"}
