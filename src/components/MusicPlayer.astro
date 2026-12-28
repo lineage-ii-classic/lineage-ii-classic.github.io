@@ -1,0 +1,117 @@
+---
+// 背景音樂：天堂2 主題曲〈命運的呼喚〉，音檔來自遊戲客戶端 music\INTRO.ogg。
+// 瀏覽器不准網頁一打開就出聲，所以在玩家第一次點頁面（或按鍵）時開始；換頁從原本的秒數接著放。
+// 按左下角的鈕可以關，關了會記住，下次來也不會響。
+import { withBase } from '../data/site';
+---
+<button
+  type="button"
+  data-music={withBase('/assets/music/theme.ogg')}
+  data-on="false"
+  aria-pressed="false"
+  aria-label="背景音樂"
+  title="背景音樂：開／關"
+  class="music fixed bottom-4 left-4 z-30 flex h-11 w-11 items-center justify-center rounded-full border border-gold-500 bg-paper-50 text-ink-700 shadow-lg transition-colors hover:text-gold-700 data-[on=true]:text-gold-700"
+>
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" class="h-5 w-5" aria-hidden="true">
+    <path d="M9 18V5l11-2v13M9 18a3 3 0 1 1-6 0 3 3 0 0 1 6 0zM20 16a3 3 0 1 1-6 0 3 3 0 0 1 6 0z"></path>
+    <path class="slash" d="M3 3l18 18"></path>
+  </svg>
+</button>
+
+<style>
+  :global(html:not(.js)) .music { display: none; }
+  .music[data-on='true'] .slash { display: none; }
+</style>
+
+<script>
+  const btn = document.querySelector<HTMLButtonElement>('[data-music]')!;
+  const OFF = 'l2-music-off';
+  const AT = 'l2-music-at';
+  const VOLUME = 0.35;
+
+  // 有些瀏覽器會擋儲存，擋了就只是不記得
+  const get = (s: () => Storage, k: string) => {
+    try {
+      return s().getItem(k);
+    } catch {
+      return null;
+    }
+  };
+  const set = (s: () => Storage, k: string, v: string | null) => {
+    try {
+      v === null ? s().removeItem(k) : s().setItem(k, v);
+    } catch {}
+  };
+  const local = () => localStorage;
+  const session = () => sessionStorage;
+
+  const audio = new Audio();
+  audio.preload = 'none';
+  audio.loop = true;
+  audio.volume = VOLUME;
+  let wanted = get(local, OFF) !== '1';
+
+  const paint = () => {
+    const on = !audio.paused;
+    btn.dataset.on = String(on);
+    btn.setAttribute('aria-pressed', String(on));
+  };
+  audio.addEventListener('play', paint);
+  audio.addEventListener('pause', paint);
+
+  const EVENTS = ['click', 'keydown', 'touchend'] as const;
+  const listen = (on: boolean) =>
+    EVENTS.forEach((e) => (on ? document.addEventListener(e, first, true) : document.removeEventListener(e, first, true)));
+
+  const play = async () => {
+    if (!audio.src) {
+      audio.src = btn.dataset.music!;
+      const at = Number(get(session, AT)) || 0;
+      if (at) audio.addEventListener('loadedmetadata', () => (audio.currentTime = at), { once: true });
+    }
+    try {
+      await audio.play();
+      listen(false);
+    } catch {
+      // 還沒點過頁面，等玩家第一次點
+    }
+  };
+  function first(e: Event) {
+    if (btn.contains(e.target as Node)) return; // 按鈕自己處理
+    if (wanted && !document.hidden) play();
+  }
+
+  btn.addEventListener('click', () => {
+    wanted = audio.paused;
+    set(local, OFF, wanted ? null : '1');
+    if (wanted) {
+      play();
+    } else {
+      listen(false);
+      audio.pause();
+    }
+  });
+
+  const keep = () => {
+    if (!audio.paused) set(session, AT, String(audio.currentTime));
+  };
+  setInterval(keep, 1000);
+  window.addEventListener('pagehide', () => {
+    keep();
+    audio.pause();
+  });
+  // 切到別的分頁或鎖螢幕就停，回來接著放
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) audio.pause();
+    else if (wanted && audio.src) play();
+  });
+  window.addEventListener('pageshow', (e) => {
+    if (e.persisted && wanted && audio.src) play();
+  });
+
+  if (wanted) {
+    listen(true);
+    play();
+  }
+</script>
