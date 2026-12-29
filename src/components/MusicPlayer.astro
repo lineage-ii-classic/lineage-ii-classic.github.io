@@ -110,6 +110,14 @@ import { withBase } from '../data/site';
     if (e.persisted && wanted && audio.src) play();
   });
 
+  // 動畫頁開始播影片：這一頁先停，不記成「關掉」，換頁會再響
+  document.addEventListener('l2:video', () => {
+    wanted = false;
+    listen(false);
+    keep();
+    audio.pause();
+  });
+
   if (wanted) {
     listen(true);
     play();

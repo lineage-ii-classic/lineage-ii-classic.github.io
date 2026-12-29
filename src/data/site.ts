@@ -24,7 +24,7 @@ export const NAV = [
   { href: '/guide', label: '加入教學' },
   { href: '/wiki', label: '領地勢力' },
   { href: '/sponsor', label: '遊戲畫面' },
-  { href: '/contact', label: '交易市集' },
+  { href: '/videos', label: '天堂II動畫' },
 ];
 
 export function withBase(path: string): string {

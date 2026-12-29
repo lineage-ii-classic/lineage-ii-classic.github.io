@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import PageBanner from '../components/PageBanner.astro';
+import { VIDEOS } from '../data/videos';
+---
+<Base title="天堂II動畫" description="天堂2（天堂II）官方 CG 動畫、歷代章節影片與電視廣告：染血的記憶、決戰時刻、水龍法利昂、永恆之戀。">
+  <PageBanner title="天堂II動畫" latin="MOVIES" lead="官方 CG、歷代章節影片與當年的廣告。" image="/assets/art/banner-bridge.webp" position="center 45%" />
+  <section class="mx-auto max-w-7xl px-5 py-16 md:px-8">
+    <ul class="grid gap-x-5 gap-y-8 sm:grid-cols-2 lg:grid-cols-3">
+      {VIDEOS.map((v, i) => (
+        <li class:list={[i === 0 && 'sm:col-span-2 lg:row-span-2']}>
+          <div class="l2-frame rounded-sm">
+            <div class="relative aspect-video overflow-hidden bg-ink-900">
+              <a href={`https://www.youtube.com/watch?v=${v.id}`} target="_blank" rel="noopener" data-video={v.id} data-title={v.title} aria-label={`播放：${v.title}`} class="group absolute inset-0 block">
+                <img src={`https://i.ytimg.com/vi/${v.id}/${v.hd ? 'maxresdefault' : 'hqdefault'}.jpg`} alt="" loading={i < 3 ? 'eager' : 'lazy'} decoding="async" class="h-full w-full object-cover" />
+                <span class="absolute inset-0 flex items-center justify-center" aria-hidden="true">
+                  <span class="flex h-14 w-14 items-center justify-center rounded-full border border-gold-500 bg-paper-50 text-gold-700 shadow-lg transition-transform group-hover:scale-110">
+                    <svg viewBox="0 0 24 24" fill="currentColor" class="ml-1 h-6 w-6"><path d="M7 4.5v15l12-7.5z"></path></svg>
+                  </span>
+                </span>
+                <span class="absolute bottom-4 right-4 rounded-sm bg-ink-900/85 px-2 py-0.5 text-xs text-white">{v.time}</span>
+              </a>
+            </div>
+          </div>
+          <h2 class="mt-4 font-display text-lg font-bold tracking-[0.06em] text-ink-900">{v.title}</h2>
+          <p class="mt-1 text-sm text-ink-600">YouTube 頻道：{v.by}</p>
+        </li>
+      ))}
+    </ul>
+    <p class="mt-14 text-sm leading-7 text-ink-600">影片由 YouTube 播放，遊戲影像著作權屬 NCSOFT 所有。</p>
+  </section>
+</Base>
+
+<script>
+  // 點封面才載入 YouTube 播放器；一次只播一支，背景音樂先停
+  let current: { frame: HTMLIFrameElement; link: HTMLAnchorElement } | null = null;
+  document.querySelectorAll<HTMLAnchorElement>('[data-video]').forEach((link) => {
+    link.addEventListener('click', (e) => {
+      if (e.ctrlKey || e.metaKey || e.shiftKey) return; // 想另開分頁就讓它開
+      e.preventDefault();
+      document.dispatchEvent(new Event('l2:video'));
+      if (current) {
+        current.frame.remove();
+        current.link.hidden = false;
+        current.link.closest('.l2-frame')!.classList.remove('playing');
+      }
+      const frame = document.createElement('iframe');
+      frame.src = `https://www.youtube-nocookie.com/embed/${link.dataset.video}?autoplay=1&rel=0&playsinline=1`;
+      frame.title = link.dataset.title!;
+      frame.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture';
+      frame.allowFullscreen = true;
+      frame.referrerPolicy = 'strict-origin-when-cross-origin';
+      frame.className = 'absolute inset-0 h-full w-full border-0';
+      link.hidden = true;
+      link.closest('.l2-frame')!.classList.add('playing');
+      link.after(frame);
+      frame.focus();
+      current = { frame, link };
+    });
+  });
+</script>
+
+<style>
+  [data-video][hidden] { display: none; }
+  /* 播放時收起邊框四角，不蓋到 YouTube 播放器 */
+  .playing::before,
+  .playing::after { display: none; }
+</style>

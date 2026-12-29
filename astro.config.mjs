@@ -8,6 +8,8 @@ export default defineConfig({
   base: process.env.SITE_BASE || '/',
   output: 'static',
   trailingSlash: 'ignore',
+  // 交易市集頁 2026-12-29 換成天堂II動畫，舊網址轉過去
+  redirects: { '/contact': '/videos/' },
   vite: {
     plugins: [tailwindcss()],
   },
