@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30T23:45:02+08:00",
+  "updated": "2026-12-31T00:45:02+08:00",
   "server": "online",
-  "online": 2107,
+  "online": 2108,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -26,7 +26,7 @@
           {"name":"Arise","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
-          {"name":"雄哥","value":41307,"sub":""},
+          {"name":"雄哥","value":41312,"sub":""},
           {"name":"之","value":11358,"sub":"前列腺組織"},
           {"name":"貓王","value":6971,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5661,"sub":""},
@@ -38,16 +38,16 @@
           {"name":"酒醉皇帝","value":636,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":153401,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":37866,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":12468,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":10206,"sub":"Lv 11"},
-          {"name":"凌云阁","value":6451,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":153363,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":37875,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":12494,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":10199,"sub":"Lv 11"},
+          {"name":"凌云阁","value":6448,"sub":"Lv 11"},
+          {"name":"酒國天下","value":4252,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
-          {"name":"酒國天下","value":4227,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
-          {"name":"夢想家","value":1721,"sub":"Lv 11"}
+          {"name":"夢想家","value":1710,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"之","value":89,"sub":"前列腺組織"},
@@ -56,8 +56,8 @@
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"},
-          {"name":"殺手阿一","value":76,"sub":"戰神修羅"},
-          {"name":"白夢妍","value":75,"sub":"夢想家"}
+          {"name":"殺手阿一","value":78,"sub":"戰神修羅"},
+          {"name":"白夢妍","value":76,"sub":"夢想家"}
     ]
   },
   "castles": [
