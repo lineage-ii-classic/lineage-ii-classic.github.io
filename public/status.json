@@ -1,7 +1,7 @@
 {
-  "updated": "2026-12-30T19:45:02+08:00",
+  "updated": "2026-12-30T20:45:02+08:00",
   "server": "online",
-  "online": 2109,
+  "online": 2107,
   "bosses": [
     {"name":"巨蟻女王","alive":true},
     {"name":"核心","alive":false},
@@ -27,9 +27,9 @@
     ],
     "pvp": [
           {"name":"雄哥","value":41306,"sub":""},
-          {"name":"之","value":11357,"sub":"前列腺組織"},
+          {"name":"之","value":11358,"sub":"前列腺組織"},
           {"name":"貓王","value":6971,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":5652,"sub":""},
+          {"name":"雄瘋","value":5661,"sub":""},
           {"name":"楊庫克","value":1948,"sub":"輝煌時代"},
           {"name":"麤","value":1755,"sub":"前列腺組織"},
           {"name":"任我行","value":1716,"sub":"中国工商银行"},
@@ -38,13 +38,13 @@
           {"name":"酒醉皇帝","value":636,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":153508,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":37871,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":12405,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":10224,"sub":"Lv 11"},
-          {"name":"凌云阁","value":6447,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":153497,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":37872,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":12419,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":10218,"sub":"Lv 11"},
+          {"name":"凌云阁","value":6444,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
-          {"name":"酒國天下","value":4138,"sub":"Lv 11"},
+          {"name":"酒國天下","value":4150,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"},
           {"name":"聖教士","value":1425,"sub":"Lv 11"}
@@ -56,8 +56,8 @@
           {"name":"雄瘋","value":89,"sub":""},
           {"name":"閃身飛逝","value":89,"sub":"夢想家"},
           {"name":"酒醉皇帝","value":88,"sub":"酒國天下"},
-          {"name":"白夢妍","value":74,"sub":"夢想家"},
-          {"name":"殺手阿一","value":58,"sub":"戰神修羅"}
+          {"name":"白夢妍","value":75,"sub":"夢想家"},
+          {"name":"殺手阿一","value":67,"sub":"戰神修羅"}
     ]
   },
   "castles": [
