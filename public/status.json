@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-31T15:45:02+08:00",
+  "updated": "2026-12-31T16:45:02+08:00",
   "server": "online",
-  "online": 2113,
+  "online": 2111,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":true},
-    {"name":"奧爾芬","alive":true},
+    {"name":"奧爾芬","alive":false},
     {"name":"巴溫","alive":true},
     {"name":"安塔瑞斯","alive":true},
     {"name":"巴拉卡斯","alive":true},
@@ -45,8 +45,8 @@
           {"name":"凌云阁","value":6452,"sub":"Lv 11"},
           {"name":"酒國天下","value":4290,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
+          {"name":"夢想家","value":2456,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
-          {"name":"夢想家","value":1906,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"}
     ],
     "hero": [
