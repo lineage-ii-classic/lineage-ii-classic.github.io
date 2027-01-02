@@ -1,10 +1,10 @@
 {
-  "updated": "2027-01-02T21:45:02+08:00",
+  "updated": "2027-01-02T22:45:02+08:00",
   "server": "online",
-  "online": 2146,
+  "online": 2133,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
-    {"name":"核心","alive":true},
+    {"name":"核心","alive":false},
     {"name":"奧爾芬","alive":true},
     {"name":"巴溫","alive":true},
     {"name":"安塔瑞斯","alive":true},
@@ -23,29 +23,29 @@
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"},
           {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"},
-          {"name":"任我行","value":89,"sub":"中国工商银行"}
+          {"name":"貓王","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
           {"name":"雄哥","value":41588,"sub":""},
-          {"name":"之","value":11364,"sub":"前列腺組織"},
+          {"name":"之","value":11368,"sub":"前列腺組織"},
           {"name":"貓王","value":6971,"sub":"前列腺組織"},
           {"name":"雄瘋","value":5695,"sub":"歡樂"},
+          {"name":"任我行","value":2684,"sub":"中国工商银行"},
           {"name":"楊庫克","value":1988,"sub":"輝煌時代"},
-          {"name":"任我行","value":1913,"sub":"中国工商银行"},
           {"name":"麤","value":1761,"sub":"前列腺組織"},
           {"name":"小悠","value":1654,"sub":"輝煌時代"},
-          {"name":"贔","value":742,"sub":"前列腺組織"},
-          {"name":"酒醉皇帝","value":700,"sub":"酒國天下"}
+          {"name":"酒醉皇帝","value":1235,"sub":"酒國天下"},
+          {"name":"贔","value":742,"sub":"前列腺組織"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":156650,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38672,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":13001,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":10547,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7207,"sub":"Lv 11"},
-          {"name":"酒國天下","value":4879,"sub":"Lv 11"},
-          {"name":"夢想家","value":4245,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":156501,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":39082,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":13010,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":10247,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7361,"sub":"Lv 11"},
+          {"name":"酒國天下","value":4912,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
+          {"name":"夢想家","value":4089,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"}
     ],
@@ -53,8 +53,8 @@
           {"name":"Arise","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"},
-          {"name":"雄瘋","value":89,"sub":"歡樂"},
           {"name":"貓王","value":89,"sub":"前列腺組織"},
+          {"name":"雄瘋","value":89,"sub":"歡樂"},
           {"name":"雄哥","value":89,"sub":""},
           {"name":"盧三小","value":85,"sub":"戰神修羅"}
     ]
