@@ -1,5 +1,5 @@
 {
-  "updated": "2027-01-02T11:45:02+08:00",
+  "updated": "2027-01-02T12:45:02+08:00",
   "server": "online",
   "online": 2116,
   "bosses": [
@@ -39,10 +39,10 @@
     ],
     "clan": [
           {"name":"前列腺組織","value":155769,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38233,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38228,"sub":"Lv 11"},
           {"name":"輝煌時代","value":12977,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":11063,"sub":"Lv 11"},
-          {"name":"凌云阁","value":6999,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":11070,"sub":"Lv 11"},
+          {"name":"凌云阁","value":6997,"sub":"Lv 11"},
           {"name":"酒國天下","value":4891,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
           {"name":"夢想家","value":3617,"sub":"Lv 11"},
