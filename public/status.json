@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-02T23:45:04+08:00",
+  "updated": "2027-01-03T00:45:03+08:00",
   "server": "online",
-  "online": 2126,
+  "online": 2121,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -17,13 +17,13 @@
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
           {"name":"小悠","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":89,"sub":"夢想家"},
+          {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"我會跳","value":89,"sub":"輝煌時代"},
           {"name":"冷胤","value":89,"sub":"夢想家"},
           {"name":"Arise","value":89,"sub":"前列腺組織"},
-          {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"},
-          {"name":"貓王","value":89,"sub":"前列腺組織"}
+          {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"}
     ],
     "pvp": [
           {"name":"雄哥","value":41588,"sub":""},
@@ -38,25 +38,31 @@
           {"name":"贔","value":742,"sub":"前列腺組織"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":156436,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":39130,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":13050,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":11000,"sub":"Lv 11"},
-          {"name":"凌云阁","value":7384,"sub":"Lv 11"},
-          {"name":"酒國天下","value":4873,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":156408,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":39163,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":13068,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7388,"sub":"Lv 11"},
+          {"name":"酒國天下","value":4862,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
-          {"name":"夢想家","value":4079,"sub":"Lv 11"},
+          {"name":"夢想家","value":4080,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
-          {"name":"金錢豹","value":1830,"sub":"Lv 11"}
+          {"name":"金錢豹","value":1830,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":1733,"sub":"Lv 11"}
     ],
     "hero": [
           {"name":"Arise","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
-          {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"},
           {"name":"貓王","value":89,"sub":"前列腺組織"},
+          {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"},
           {"name":"雄瘋","value":89,"sub":"歡樂"},
           {"name":"雄哥","value":89,"sub":""},
           {"name":"盧三小","value":85,"sub":"戰神修羅"}
+    ],
+    "season": [
+      
+    ],
+    "seasonPlayer": [
+      
     ]
   },
   "castles": [
