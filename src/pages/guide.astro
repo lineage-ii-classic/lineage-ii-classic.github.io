@@ -12,6 +12,7 @@ interface Step {
   body: string;
   points?: string[];
   link?: { href: string; label: string };
+  link2?: { href: string; label: string };
 }
 
 const STEPS: Step[] = [
@@ -24,7 +25,11 @@ const STEPS: Step[] = [
     latin: 'DOWNLOAD',
     title: '下載客戶端',
     body: '打開 Google Drive 連結，按「下載」。檔案太大，雲端硬碟會說無法掃描病毒，按「仍要下載」就好。',
+    points: SITE.downloadMirror
+      ? ['如果出現「目前無法查看或下載這個檔案」，是下載的人太多，Google 暫時鎖住，不是檔案壞掉。改按「備用下載」就好，兩個是同一份檔案，下載一個就夠', '備用下載的檔名後面如果多了「的副本」，把「.zip」後面的字刪掉再解壓縮']
+      : undefined,
     link: { href: SITE.download, label: '打開 Google Drive' },
+    link2: SITE.downloadMirror ? { href: SITE.downloadMirror, label: '備用下載' } : undefined,
   },
   {
     latin: 'EXTRACT',
@@ -151,8 +156,13 @@ const FAQ = [
               </ul>
             )}
             {s.link && (
-              <a href={s.link.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700">
+              <a href={s.link.href} target="_blank" rel="noopener noreferrer" class:list={['mt-5 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700', s.link2 && 'mr-8']}>
                 {s.link.label} <Icon name="arrow" />
+              </a>
+            )}
+            {s.link2 && (
+              <a href={s.link2.href} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex items-center gap-2 text-sm tracking-[0.1em] text-azure-700 underline decoration-azure-700/40 underline-offset-4 transition-colors hover:text-gold-700">
+                {s.link2.label} <Icon name="arrow" />
               </a>
             )}
           </div>
@@ -169,9 +179,14 @@ const FAQ = [
       <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">CLIENT</p>
       <h2 class="mt-4 font-display text-2xl font-bold tracking-[0.1em] text-ink-900">下載客戶端</h2>
       <p class="mt-4 leading-7 text-ink-600">完整客戶端約 15GB，放在 Google Drive。打開連結後按雲端硬碟的下載。</p>
-      <a href={SITE.download} target="_blank" rel="noopener noreferrer" class="btn btn-gold mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+      <a href={SITE.download} target="_blank" rel="noopener noreferrer" class:list={['btn btn-gold mt-8 rounded-sm px-6 py-3 text-sm tracking-[0.16em]', SITE.downloadMirror && 'mr-3']}>
         <Icon name="download" /> Google Drive
       </a>
+      {SITE.downloadMirror && (
+        <a href={SITE.downloadMirror} target="_blank" rel="noopener noreferrer" class="btn btn-line mt-4 rounded-sm px-6 py-3 text-sm tracking-[0.16em]">
+          <Icon name="download" /> 備用下載
+        </a>
+      )}
     </article>
     <article class="l2-frame rounded-sm p-8" data-reveal style="--reveal-delay:90ms">
       <p class="font-latin text-xs font-bold tracking-[0.2em] text-gold-700">DISCORD</p>
