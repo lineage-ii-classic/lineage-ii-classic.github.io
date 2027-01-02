@@ -1,9 +1,9 @@
 {
-  "updated": "2027-01-02T19:45:02+08:00",
+  "updated": "2027-01-02T20:45:02+08:00",
   "server": "online",
-  "online": 2137,
+  "online": 2145,
   "bosses": [
-    {"name":"巨蟻女王","alive":true},
+    {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":true},
     {"name":"奧爾芬","alive":true},
     {"name":"巴溫","alive":true},
@@ -15,9 +15,9 @@
   "ranks": {
     "level": [
           {"name":"楊庫克","value":89,"sub":"輝煌時代"},
+          {"name":"殺手阿一","value":89,"sub":"戰神修羅"},
           {"name":"小悠","value":89,"sub":"輝煌時代"},
           {"name":"98K","value":89,"sub":"夢想家"},
-          {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
           {"name":"失敗的man","value":89,"sub":"輝煌時代"},
           {"name":"雄哥","value":89,"sub":"歡樂"},
@@ -38,13 +38,13 @@
           {"name":"酒醉皇帝","value":671,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":155732,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38214,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":12990,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":11098,"sub":"Lv 11"},
-          {"name":"凌云阁","value":6961,"sub":"Lv 11"},
-          {"name":"酒國天下","value":4941,"sub":"Lv 11"},
-          {"name":"夢想家","value":4263,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":156700,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38281,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":13007,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":11028,"sub":"Lv 11"},
+          {"name":"凌云阁","value":7044,"sub":"Lv 11"},
+          {"name":"酒國天下","value":4875,"sub":"Lv 11"},
+          {"name":"夢想家","value":4264,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"}
@@ -52,9 +52,10 @@
     "hero": [
           {"name":"Arise","value":89,"sub":"前列腺組織"},
           {"name":"之","value":89,"sub":"前列腺組織"},
-          {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"雄哥","value":89,"sub":"歡樂"},
+          {"name":"黑月露琦亞","value":89,"sub":"前列腺組織"},
           {"name":"雄瘋","value":89,"sub":"歡樂"},
+          {"name":"貓王","value":89,"sub":"前列腺組織"},
           {"name":"盧三小","value":85,"sub":"戰神修羅"}
     ]
   },
