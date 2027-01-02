@@ -1,7 +1,7 @@
 {
-  "updated": "2027-01-02T07:45:02+08:00",
+  "updated": "2027-01-02T08:45:02+08:00",
   "server": "online",
-  "online": 2105,
+  "online": 2102,
   "bosses": [
     {"name":"巨蟻女王","alive":false},
     {"name":"核心","alive":false},
@@ -38,14 +38,14 @@
           {"name":"酒醉皇帝","value":671,"sub":"酒國天下"}
     ],
     "clan": [
-          {"name":"前列腺組織","value":155777,"sub":"Lv 11"},
-          {"name":"中国工商银行","value":38047,"sub":"Lv 11"},
-          {"name":"輝煌時代","value":12971,"sub":"Lv 11"},
-          {"name":"戰神修羅","value":11091,"sub":"Lv 11"},
-          {"name":"凌云阁","value":6827,"sub":"Lv 11"},
-          {"name":"酒國天下","value":4795,"sub":"Lv 11"},
+          {"name":"前列腺組織","value":155782,"sub":"Lv 11"},
+          {"name":"中国工商银行","value":38097,"sub":"Lv 11"},
+          {"name":"輝煌時代","value":12972,"sub":"Lv 11"},
+          {"name":"戰神修羅","value":11085,"sub":"Lv 11"},
+          {"name":"凌云阁","value":6948,"sub":"Lv 11"},
+          {"name":"酒國天下","value":4814,"sub":"Lv 11"},
           {"name":"少年歌行","value":4235,"sub":"Lv 11"},
-          {"name":"夢想家","value":3941,"sub":"Lv 11"},
+          {"name":"夢想家","value":3851,"sub":"Lv 11"},
           {"name":"情緒化血盟","value":2040,"sub":"Lv 11"},
           {"name":"金錢豹","value":1830,"sub":"Lv 11"}
     ],
