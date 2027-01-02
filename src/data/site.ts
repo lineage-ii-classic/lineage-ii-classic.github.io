@@ -14,7 +14,7 @@ export const SITE = {
   // 完整客戶端的備用下載（雲端副本，檔名要跟原檔一樣）；空字串就不顯示按鈕和說明
   downloadMirror: 'https://drive.google.com/file/d/1-UzV6sku18rUztdqXwBk_pA0D52D8Rg6/view?usp=sharing',
   // 給 12/21 完整客戶端用的更新檔（GitHub Releases 標籤 client）
-  update: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_update_20261228.zip',
+  update: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_update_20270103.zip',
   // 快取大小三選一，只有 system_R/l2.ini；後面接 256.zip、512.zip、1024.zip
   cache: 'https://github.com/lineage-ii-classic/lineage-ii-classic.github.io/releases/download/client/L2_cache_',
 };
